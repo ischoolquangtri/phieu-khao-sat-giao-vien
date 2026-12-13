@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797149321285,
+  "configRevision": 1797149886236,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -615,10 +615,28 @@ window.SURVEY_CONFIG = {
             },
             {
               "id": "gv-1797141128902",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Mỹ Thuật ",
+              "name": "Trần Thị Hoàng Yến",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-02b31aed5733.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797149442578",
+              "role": "GV Bộ môn Aerobic ",
+              "name": "Đỗ Huyền ",
+              "phone": "",
+              "avatarUrl": "images/gv-e1bd2967b950.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797149450230",
+              "role": "GV Bộ môn Thể Dục ",
+              "name": "Trần Quang Nghĩa",
+              "phone": "",
+              "avatarUrl": "images/gv-ccdbf12a98dc.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -1320,5 +1338,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T08:08:41.285Z"
+  "configUpdatedAt": "2026-12-13T08:18:06.236Z"
 };
