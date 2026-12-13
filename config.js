@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797139840778,
+  "configRevision": 1797140589665,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -436,9 +436,9 @@ window.SURVEY_CONFIG = {
             {
               "id": "kindy-3-2-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 1 - KINDY 3.2",
-              "phone": "",
-              "avatarUrl": "",
+              "name": "Nguyễn Thái Khánh Hoàng ",
+              "phone": "0947241468",
+              "avatarUrl": "images/gv-f180ec751af3.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
@@ -446,12 +446,66 @@ window.SURVEY_CONFIG = {
             {
               "id": "kindy-3-2-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - KINDY 3.2",
+              "name": "Hồ Thị Chinh ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-63ec11d6822d.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
+            },
+            {
+              "id": "gv-1797140359569",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Villanueva Mel Calirner",
+              "phone": "",
+              "avatarUrl": "images/gv-fba307f1df9f.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797140362362",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Đào Tiên ",
+              "phone": "",
+              "avatarUrl": "images/gv-be172a1071cd.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797140365554",
+              "role": "GV Bộ môn Âm Nhạc ",
+              "name": "Nguyễn Thế Vũ ",
+              "phone": "",
+              "avatarUrl": "images/gv-f31504d0d067.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797140371419",
+              "role": "GV Bộ môn Aerobic ",
+              "name": "Đỗ Huyền ",
+              "phone": "",
+              "avatarUrl": "images/gv-e1bd2967b950.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797140376738",
+              "role": "GV Bộ môn Thể Dục ",
+              "name": "Lê Ngọc Tuấn ",
+              "phone": "0981368845",
+              "avatarUrl": "images/gv-8b95bfcd0466.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797140383844",
+              "role": "GV Bộ môn Mỹ Thuật ",
+              "name": "Trần Thị Hoàng Yến ",
+              "phone": "0915034016",
+              "avatarUrl": "images/gv-02b31aed5733.jpg",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1203,5 +1257,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T05:30:40.778Z"
+  "configUpdatedAt": "2026-12-13T05:43:09.665Z"
 };
