@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797149886236,
+  "configRevision": 1797151096540,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -625,7 +625,7 @@ window.SURVEY_CONFIG = {
             {
               "id": "gv-1797149442578",
               "role": "GV Bộ môn Aerobic ",
-              "name": "Đỗ Huyền ",
+              "name": "Đỗ  Thị Huyền ",
               "phone": "",
               "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
@@ -1338,5 +1338,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T08:18:06.236Z"
+  "configUpdatedAt": "2026-12-13T08:38:16.540Z"
 };
