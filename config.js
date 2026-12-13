@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797139294014,
+  "configRevision": 1797139504325,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -250,9 +250,9 @@ window.SURVEY_CONFIG = {
             {
               "id": "nursery-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 1 - NURSERY 1",
+              "name": "Trần Thị Mỹ Tâm ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-bb7ea19d24ee.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
@@ -260,9 +260,9 @@ window.SURVEY_CONFIG = {
             {
               "id": "nursery-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - NURSERY 1",
-              "phone": "",
-              "avatarUrl": "",
+              "name": "Nguyễn Thị Thu Xây ",
+              "phone": "0914143203",
+              "avatarUrl": "images/gv-074af84826a4.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
@@ -270,12 +270,30 @@ window.SURVEY_CONFIG = {
             {
               "id": "nursery-1-gv-3",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 3 - NURSERY 1",
-              "phone": "",
-              "avatarUrl": "",
+              "name": "Cao Thị Kim Ngân ",
+              "phone": "0369360148",
+              "avatarUrl": "images/gv-cf84f7ba028a.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
+            },
+            {
+              "id": "gv-1797139403550",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Villanueva Mel Calirner",
+              "phone": "",
+              "avatarUrl": "images/gv-fba307f1df9f.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797139450567",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Đào Tiên ",
+              "phone": "",
+              "avatarUrl": "images/gv-be172a1071cd.jpg",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1131,5 +1149,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T05:21:34.014Z"
+  "configUpdatedAt": "2026-12-13T05:25:04.325Z"
 };
