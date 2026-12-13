@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797153741650,
+  "configRevision": 1797154011038,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -763,6 +763,18 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-mxln02x5pb65",
+              "role": "GV Chủ Nhiệm ",
+              "criteriaType": "homeroom",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxln2gtbk5bh",
+              "role": "GV Chủ Nhiệm ",
+              "criteriaType": "homeroom",
+              "required": true
             }
           ]
         }
@@ -1117,7 +1129,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:22:21.650Z",
+  "configUpdatedAt": "2026-12-13T09:26:51.038Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1454,6 +1466,18 @@ window.SURVEY_CONFIG = {
       "name": "GV Bộ môn 3 - 5A",
       "phone": "",
       "avatarUrl": ""
+    },
+    {
+      "id": "gv-mxln02x5pb65",
+      "name": "Phan Thị Thùy Trang ",
+      "phone": "",
+      "avatarUrl": "images/gv-58d4ef14c9d0.jpg"
+    },
+    {
+      "id": "gv-mxln2gtbk5bh",
+      "name": "Nguyễn Thị Thúy Hiền ",
+      "phone": "",
+      "avatarUrl": "images/gv-3a9fe0964c19.jpg"
     }
   ]
 };
