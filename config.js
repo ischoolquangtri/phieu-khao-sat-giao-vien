@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797138090883,
+  "configRevision": 1797139134757,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -127,9 +127,9 @@ window.SURVEY_CONFIG = {
             {
               "id": "sunshine-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 1 - SUNSHINE 1",
-              "phone": "",
-              "avatarUrl": "",
+              "name": "Nguyễn Thị Thảo ",
+              "phone": "0345041590",
+              "avatarUrl": "images/gv-c6b276b0acbc.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
@@ -137,20 +137,20 @@ window.SURVEY_CONFIG = {
             {
               "id": "sunshine-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - SUNSHINE 1",
-              "phone": "",
-              "avatarUrl": "",
+              "name": "Nguyễn Thị Dạ Hương ",
+              "phone": "0989116518",
+              "avatarUrl": "images/gv-b0ef6b8d628c.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
             },
             {
               "id": "sunshine-1-gv-3",
-              "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 3 - SUNSHINE 1",
-              "phone": "",
+              "role": "Nhân Viên Bảo Mẫu ",
+              "name": "Dương Thị Minh Thủy ",
+              "phone": "0915043957",
               "avatarUrl": "",
-              "criteriaType": "homeroom",
+              "criteriaType": "subject",
               "required": true,
               "avatar": ""
             }
@@ -1079,9 +1079,9 @@ window.SURVEY_CONFIG = {
     {
       "id": "sunshine-1-gv-1",
       "role": "GV Chủ nhiệm",
-      "name": "GV Chủ nhiệm 1 - SUNSHINE 1",
-      "phone": "",
-      "avatarUrl": "",
+      "name": "Nguyễn Thị Thảo ",
+      "phone": "0345041590",
+      "avatarUrl": "images/gv-c6b276b0acbc.jpg",
       "criteriaType": "homeroom",
       "required": true,
       "avatar": ""
@@ -1089,20 +1089,20 @@ window.SURVEY_CONFIG = {
     {
       "id": "sunshine-1-gv-2",
       "role": "GV Chủ nhiệm",
-      "name": "GV Chủ nhiệm 2 - SUNSHINE 1",
-      "phone": "",
-      "avatarUrl": "",
+      "name": "Nguyễn Thị Dạ Hương ",
+      "phone": "0989116518",
+      "avatarUrl": "images/gv-b0ef6b8d628c.jpg",
       "criteriaType": "homeroom",
       "required": true,
       "avatar": ""
     },
     {
       "id": "sunshine-1-gv-3",
-      "role": "GV Chủ nhiệm",
-      "name": "GV Chủ nhiệm 3 - SUNSHINE 1",
-      "phone": "",
+      "role": "Nhân Viên Bảo Mẫu ",
+      "name": "Dương Thị Minh Thủy ",
+      "phone": "0915043957",
       "avatarUrl": "",
-      "criteriaType": "homeroom",
+      "criteriaType": "subject",
       "required": true,
       "avatar": ""
     }
@@ -1112,6 +1112,6 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "giang",
-  "configUpdatedAt": "2026-12-13T05:01:30.883Z"
+  "configUpdatedBy": "Trà Giang",
+  "configUpdatedAt": "2026-12-13T05:18:54.757Z"
 };
