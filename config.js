@@ -8,13 +8,13 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797152079588,
+  "configRevision": 1797152745772,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
     "title": "PHIẾU KHẢO SÁT ĐỘ HÀI LÒNG CỦA PHỤ HUYNH VỀ GIÁO VIÊN",
     "className": "LỚP SUNSHINE 1",
-    "term": "HKI • NĂM HỌC 2026 - 2027",
+    "term": "HKI • NĂM HỌC 2026-2027",
     "logoText": "iS",
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
@@ -685,12 +685,75 @@ window.SURVEY_CONFIG = {
             {
               "id": "kindy-4-2-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - KINDY 4.2",
+              "name": "Hoàng Thị Diệu hảo ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-8acacf70c27e.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
+            },
+            {
+              "id": "gv-1797151124831",
+              "role": "GV Chủ Nhiệm ",
+              "name": "Trần Thị Nguyên Hoa ",
+              "phone": "",
+              "avatarUrl": "images/gv-8a721ff49f17.jpg",
+              "criteriaType": "homeroom",
+              "required": true
+            },
+            {
+              "id": "gv-1797151127863",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Villanueva Mel Calirner",
+              "phone": "",
+              "avatarUrl": "images/gv-fba307f1df9f.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797151131676",
+              "role": "GV Bộ môn",
+              "name": "Giáo viên mới",
+              "phone": "",
+              "avatarUrl": "",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797151135136",
+              "role": "GV Bộ môn",
+              "name": "Giáo viên mới",
+              "phone": "",
+              "avatarUrl": "",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797151138563",
+              "role": "GV Bộ môn",
+              "name": "Giáo viên mới",
+              "phone": "",
+              "avatarUrl": "",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797151142268",
+              "role": "GV Bộ môn",
+              "name": "Giáo viên mới",
+              "phone": "",
+              "avatarUrl": "",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797151146791",
+              "role": "GV Bộ môn",
+              "name": "Giáo viên mới",
+              "phone": "",
+              "avatarUrl": "",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1337,6 +1400,6 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "giang",
-  "configUpdatedAt": "2026-12-13T08:54:39.588Z"
+  "configUpdatedBy": "Trà Giang",
+  "configUpdatedAt": "2026-12-13T09:05:45.772Z"
 };
