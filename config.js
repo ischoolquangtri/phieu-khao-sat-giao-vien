@@ -31,7 +31,7 @@ window.SURVEY_CONFIG = {
     "thankYouMessage": "Ý kiến đóng góp quý báu của Quý phụ huynh đã được ghi nhận. Đây là động lực để nhà trường và đội ngũ giáo viên ngày càng hoàn thiện chất lượng chăm sóc và giảng dạy."
   },
   "submission": {
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbwtXqFaRnaK9tU1IsqpNJq-dUXOvtVUDpZwP8hDu4L2LqElJe7hWO-cj0zeRvdxpEmq/exec"
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbzHLhEl1dQijY_kDxTRr-6S-9t1pApe6ZZWnsGYMwzzHCK1sQS4PrryK1Zn-1TeGb-TnQ/exec"
   },
   "ratingScale": [
     {
