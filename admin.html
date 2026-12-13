@@ -183,13 +183,27 @@
       <div class="modal-header">
         <div>
           <h2 id="adminModalTitle">Quản lý thông tin phiếu & Giáo viên</h2>
-          <p class="modal-subtitle">Thay đổi có hiệu lực ngay trên trình duyệt. Bạn có thể xuất file <code>config.js</code> để cập nhật vĩnh viễn.</p>
+          <p class="modal-subtitle">Bấm <b>Lưu &amp; đồng bộ GitHub</b> để cập nhật cho tất cả các máy (phụ huynh sẽ thấy sau khoảng 1–2 phút). Ảnh giáo viên tự được lưu vào thư mục <code>images/</code>.</p>
         </div>
         <button type="button" class="btn-close" id="closeAdminBtn" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
+      </div>
+
+      <div class="sync-bar">
+        <div class="sync-bar-fields">
+          <div class="field">
+            <label for="syncEditorName">Tên người chỉnh sửa</label>
+            <input type="text" id="syncEditorName" placeholder="VD: Cô Hà" maxlength="60" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="syncPassword">Mật khẩu quản trị</label>
+            <input type="password" id="syncPassword" placeholder="Mật khẩu do quản trị viên cấp" autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden></div>
       </div>
 
       <div class="modal-tabs">
@@ -255,7 +269,7 @@
             <textarea id="adminCriteriaSubject" class="criteria-textarea" rows="10"></textarea>
           </div>
           <div class="field" style="margin-top:10px;">
-            <small>Bộ câu hỏi chỉ áp dụng cho lớp đang chọn. Mỗi giáo viên được gắn "GV Chủ nhiệm" hoặc "GV Bộ môn" ở tab Khối, Lớp & Giáo viên. Bấm "Lưu thay đổi" để áp dụng trên trình duyệt này, hoặc "Tải config.js" rồi đưa lên GitHub để áp dụng cho tất cả phụ huynh.</small>
+            <small>Bộ câu hỏi chỉ áp dụng cho lớp đang chọn. Mỗi giáo viên được gắn "GV Chủ nhiệm" hoặc "GV Bộ môn" ở tab Khối, Lớp & Giáo viên. Bấm "Lưu &amp; đồng bộ GitHub" để áp dụng cho tất cả phụ huynh.</small>
           </div>
         </div>
 
@@ -299,12 +313,12 @@
 
       <div class="modal-footer">
         <div class="modal-footer-left">
-          <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDefaultConfigBtn">Khôi phục mặc định</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="exportConfigJsBtn">Tải config.js</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDefaultConfigBtn">Tải lại bản mới nhất</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="exportConfigJsBtn" title="Chỉ dùng để lưu dự phòng khi không đồng bộ được">Tải config.js (dự phòng)</button>
         </div>
         <div class="modal-footer-right">
           <button type="button" class="btn btn-secondary" id="cancelAdminBtn">Hủy</button>
-          <button type="button" class="btn btn-primary" id="saveAdminBtn">Lưu thay đổi</button>
+          <button type="button" class="btn btn-primary" id="saveAdminBtn">Lưu &amp; đồng bộ GitHub</button>
         </div>
       </div>
     </div>
@@ -312,7 +326,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261220"></script>
-  <script src="app.js?v=20261220"></script>
+  <script>
+    // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
+    (function () {
+      var v = Math.floor(Date.now() / 60000);
+      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261221"><\/script>');
+    })();
+  </script>
 </body>
 </html>

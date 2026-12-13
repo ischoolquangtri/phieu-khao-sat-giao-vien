@@ -131,3 +131,13 @@ Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
 - Đổi `submission.webhookUrl` trong `config.js` sang Web App URL mới `.../AKfycbwtXqFaRnaK9tU1IsqpNJq-dUXOvtVUDpZwP8hDu4L2LqElJe7hWO-cj0zeRvdxpEmq/exec` (thay URL cũ `AKfycbzFPhu...`).
 - Tăng `configVersion` từ 3 lên 4 để trình duyệt đã lưu cấu hình cũ tự bỏ URL cũ và nạp lại `config.js`.
 - Lưu ý: link chỉnh sửa dự án Apps Script ở mục 1 có thể là của dự án cũ, cần cập nhật nếu URL mới thuộc dự án khác.
+
+---
+
+## Cập nhật 13/12/2026 - Tự động đồng bộ admin -> GitHub
+- **Vấn đề:** admin chỉ lưu cấu hình vào `localStorage` của từng trình duyệt nên máy khác không thấy; ảnh giáo viên nằm dạng base64 trong trình duyệt, không có file trong `images/`.
+- **Giải pháp:** nút **Lưu & đồng bộ GitHub** gửi cấu hình + ảnh tới Google Apps Script (`action=saveConfig`); script xác thực mật khẩu (`ADMIN_PASSWORDS`), dùng `GITHUB_TOKEN` (Script properties) để tạo 1 commit gồm `config.js` mới và `images/gv-<mã>.jpg` qua Git Data API, xóa ảnh cũ không còn dùng.
+- **Nhiều người sửa:** `config.js` có `configRevision`, `configUpdatedBy`, `configUpdatedAt`. Mở admin sẽ tải bản mới nhất từ GitHub (`action=getConfig`); lưu với `baseRevision` cũ sẽ báo xung đột (có thể ghi đè). Ref GitHub cập nhật không-force nên 2 lần lưu cùng lúc không đè nhau.
+- **`app.js`:** bản lưu cục bộ chỉ được ưu tiên khi `configRevision` mới hơn `config.js` (khoảng 1–2 phút sau khi lưu, lúc Pages chưa kịp deploy). `index.html` và `admin.html` nạp `config.js?v=<phút>` để không bị cache cũ.
+- **Cần làm một lần:** xem [HUONG-DAN-DONG-BO-GITHUB.md](./HUONG-DAN-DONG-BO-GITHUB.md) (tạo token, dán lại `google-apps-script.gs`, khai báo Script properties, chạy `kiemTraKetNoiGitHub`, Deploy phiên bản mới).
+

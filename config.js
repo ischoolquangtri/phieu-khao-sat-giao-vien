@@ -5,13 +5,14 @@
  * - Mỗi lớp có bộ câu hỏi riêng tại gradeLevels[].classes[].criteria
  *     { homeroom: [...câu hỏi cho GV chủ nhiệm...], subject: [...câu hỏi cho GV bộ môn...] }
  *   Nếu một lớp không có mục "criteria" thì dùng bộ câu hỏi chung criteriaSets bên dưới.
- * - Có thể sửa trực tiếp file này, hoặc dùng admin.html -> Khối, Lớp & Giáo viên /
- *   Câu hỏi khảo sát rồi bấm "Tải config.js".
- * - Khi đổi cấu trúc lớn, tăng configVersion để trình duyệt bỏ cấu hình cũ đã lưu.
+ * - Dùng admin.html -> Khối, Lớp & Giáo viên / Câu hỏi khảo sát rồi bấm
+ *   "Lưu & đồng bộ GitHub": file này sẽ được tự động ghi lại (kèm ảnh trong images/).
+ * - configRevision do hệ thống tự cập nhật mỗi lần lưu; không cần sửa tay.
  */
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
+  "configRevision": 0,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",

@@ -1103,6 +1103,54 @@ body {
   background: var(--border);
 }
 
+.sync-bar {
+  padding: 12px 24px;
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.sync-bar-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sync-bar .field {
+  margin: 0;
+}
+
+.sync-status {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.sync-status[data-kind="pending"] {
+  background: var(--c-amber-bg);
+  border-color: var(--c-amber-border);
+  color: #92400e;
+}
+
+.sync-status[data-kind="error"] {
+  background: var(--c-rose-bg);
+  border-color: var(--c-rose-border);
+  color: #9f1239;
+}
+
+@media (max-width: 600px) {
+  .sync-bar {
+    padding: 12px 16px;
+  }
+  .sync-bar-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-tabs {
   display: flex;
   gap: 4px;

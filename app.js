@@ -82,8 +82,12 @@
         const parsed = JSON.parse(saved);
         const savedVersion = Number(parsed && parsed.configVersion) || 0;
         const currentVersion = Number(DEFAULT_CONFIG.configVersion) || 0;
-        if (savedVersion < currentVersion) {
-          // Cấu hình lưu trên trình duyệt đã cũ so với config.js -> dùng config.js mới
+        const savedRevision = Number(parsed && parsed.configRevision) || 0;
+        const currentRevision = Number(DEFAULT_CONFIG.configRevision) || 0;
+        if (savedVersion < currentVersion || savedRevision <= currentRevision) {
+          // config.js (đã đồng bộ từ GitHub) mới hơn hoặc bằng bản lưu trên trình duyệt -> dùng config.js.
+          // Bản lưu cục bộ chỉ được ưu tiên trong khoảng 1-2 phút đầu sau khi vừa lưu,
+          // lúc GitHub Pages chưa kịp cập nhật config.js.
           localStorage.removeItem(STORAGE_KEYS.CONFIG);
           return structuredClone(DEFAULT_CONFIG);
         }
@@ -881,7 +885,7 @@
     renderAdminCriteria();
   }
 
-  function openAdminModal() {
+  function fillAdminModal() {
     state.draftGradeLevels = structuredClone(config.gradeLevels || []);
     state.adminGradeId = state.selectedGradeId || state.draftGradeLevels[0]?.id || "";
     state.adminClassId = state.selectedClassId || getDraftGrade()?.classes?.[0]?.id || "";
@@ -895,6 +899,23 @@
     renderAdminClassSelectors();
     renderAdminTeacherList();
     renderLocalResponses();
+  }
+
+  const isAdminPage = document.body.dataset.page === "admin";
+
+  async function openAdminModal() {
+    if (isAdminPage) {
+      showToast("Đang tải dữ liệu mới nhất từ GitHub...");
+      try {
+        await pullLatestConfig();
+        setSyncStatus("", "");
+      } catch (err) {
+        console.warn("Không tải được cấu hình mới nhất:", err);
+        setSyncStatus("Không tải được bản mới nhất từ GitHub: " + (err.message || err) + " Bạn vẫn có thể xem, nhưng cần xử lý lỗi này trước khi lưu.", "error");
+      }
+    }
+    restoreSyncCredentials();
+    fillAdminModal();
     if ($("adminModal")) $("adminModal").hidden = false;
   }
 
@@ -1320,7 +1341,168 @@
     if (notifyMessage) showToast(notifyMessage);
   }
 
-  $("saveAdminBtn")?.addEventListener("click", () => {
+  // ---------------- ĐỒNG BỘ CẤU HÌNH LÊN GITHUB (qua Google Apps Script) ----------------
+  const EDITOR_NAME_KEY = "ischool_survey_editor_name_v1";
+  const EDITOR_PASSWORD_KEY = "ischool_survey_editor_password_v1"; // sessionStorage: mất khi đóng tab
+
+  function getWebhookUrl() {
+    return (config.submission && config.submission.webhookUrl) || DEFAULT_CONFIG.submission?.webhookUrl || "";
+  }
+
+  function setSyncStatus(message, kind) {
+    const el = $("syncStatus");
+    if (!el) return;
+    el.textContent = message || "";
+    el.dataset.kind = kind || "";
+    el.hidden = !message;
+  }
+
+  function restoreSyncCredentials() {
+    try {
+      if ($("syncEditorName") && !$("syncEditorName").value) {
+        $("syncEditorName").value = localStorage.getItem(EDITOR_NAME_KEY) || "";
+      }
+      if ($("syncPassword") && !$("syncPassword").value) {
+        $("syncPassword").value = sessionStorage.getItem(EDITOR_PASSWORD_KEY) || "";
+      }
+    } catch (_) {}
+  }
+
+  async function scriptRequest(url, options, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: ctrl.signal });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error("Google Apps Script trả về dữ liệu không hợp lệ. Hãy kiểm tra đã Deploy phiên bản mới của script chưa.");
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") throw new Error("Hết thời gian chờ phản hồi từ Google Apps Script.");
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function scriptGet(action) {
+    const url = getWebhookUrl();
+    if (!url) return Promise.reject(new Error("Chưa cấu hình Webhook URL."));
+    const sep = url.includes("?") ? "&" : "?";
+    return scriptRequest(`${url}${sep}action=${action}&t=${Date.now()}`, { method: "GET" }, 15000);
+  }
+
+  function scriptPost(payload) {
+    const url = getWebhookUrl();
+    if (!url) return Promise.reject(new Error("Chưa cấu hình Webhook URL."));
+    return scriptRequest(
+      url,
+      { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) },
+      120000
+    );
+  }
+
+  const NO_SYNC_SUPPORT_MSG =
+    "Google Apps Script chưa phải bản mới hỗ trợ đồng bộ GitHub. Hãy dán lại google-apps-script.gs, thêm Script properties và Deploy phiên bản mới.";
+
+  // Lấy cấu hình mới nhất trên GitHub (config.js). Nếu mới hơn bản đang có thì dùng bản đó.
+  async function pullLatestConfig() {
+    const data = await scriptGet("getConfig");
+    if (!data || !data.ok || !data.config) {
+      throw new Error((data && data.error) || NO_SYNC_SUPPORT_MSG);
+    }
+    const latest = ensureGradeLevels(data.config);
+    latest.configRevision = Number(data.revision) || Number(latest.configRevision) || 0;
+    if (latest.configRevision > (Number(config.configRevision) || 0)) {
+      applyConfigToPages(latest);
+      return true;
+    }
+    return false;
+  }
+
+  async function shortHash(text) {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+    } catch (_) {
+      let h = 5381;
+      for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0;
+      return (h >>> 0).toString(16).padStart(8, "0") + text.length.toString(16);
+    }
+  }
+
+  function collectDataUrls(node, found) {
+    if (typeof node === "string") {
+      if (node.startsWith("data:image/")) found.add(node);
+    } else if (Array.isArray(node)) {
+      node.forEach((n) => collectDataUrls(n, found));
+    } else if (node && typeof node === "object") {
+      Object.values(node).forEach((n) => collectDataUrls(n, found));
+    }
+  }
+
+  function replaceDataUrls(node, map) {
+    if (typeof node === "string") return map.has(node) ? map.get(node) : node;
+    if (Array.isArray(node)) return node.map((n) => replaceDataUrls(n, map));
+    if (node && typeof node === "object") {
+      const out = {};
+      Object.keys(node).forEach((k) => {
+        out[k] = replaceDataUrls(node[k], map);
+      });
+      return out;
+    }
+    return node;
+  }
+
+  // Tách ảnh base64 ra khỏi cấu hình: mỗi ảnh thành file images/gv-<mã>.jpg trên GitHub.
+  async function extractPhotosForSync(cfg) {
+    const found = new Set();
+    collectDataUrls(cfg, found);
+    const map = new Map();
+    const photos = [];
+    for (const dataUrl of found) {
+      const m = /^data:image\/(jpeg|png|webp|gif);base64,/.exec(dataUrl);
+      if (!m) throw new Error("Có ảnh định dạng không hỗ trợ. Chỉ nhận JPG, PNG, WEBP hoặc GIF.");
+      const ext = m[1] === "jpeg" ? "jpg" : m[1];
+      const path = `images/gv-${await shortHash(dataUrl)}.${ext}`;
+      map.set(dataUrl, path);
+      photos.push({ path, dataUrl });
+    }
+    return { config: replaceDataUrls(cfg, map), photos };
+  }
+
+  let isSyncing = false;
+
+  $("saveAdminBtn")?.addEventListener("click", async () => {
+    if (isSyncing) return;
+
+    if (!$("syncEditorName") || !$("syncPassword")) {
+      showToast("Vui lòng chỉnh sửa và đồng bộ tại trang admin.html.");
+      return;
+    }
+    const editor = $("syncEditorName").value.trim();
+    const password = $("syncPassword").value;
+    if (!getWebhookUrl()) {
+      showToast("Chưa cấu hình Webhook URL (tab Thông tin chung).");
+      return;
+    }
+    if (!editor) {
+      showToast("Vui lòng nhập tên người chỉnh sửa.");
+      $("syncEditorName").focus();
+      return;
+    }
+    if (!password) {
+      showToast("Vui lòng nhập mật khẩu quản trị.");
+      $("syncPassword").focus();
+      return;
+    }
+    try {
+      localStorage.setItem(EDITOR_NAME_KEY, editor);
+      sessionStorage.setItem(EDITOR_PASSWORD_KEY, password);
+    } catch (_) {}
+
     const updated = buildUpdatedConfigFromModal();
     const activeGrade = updated.gradeLevels.find((g) => g.id === state.adminGradeId) || updated.gradeLevels[0];
     const activeClass = activeGrade?.classes?.find((c) => c.id === state.adminClassId) || activeGrade?.classes?.[0];
@@ -1330,10 +1512,100 @@
       saveSelectedClass();
     }
 
-    applyConfigToPages(updated, {
-      notifyMessage: `Đã lưu cấu hình các Khối, Lớp & Giáo viên!`
-    });
-    closeAdminModal();
+    const localCopy = structuredClone(updated); // giữ ảnh base64 để hiển thị ngay, chưa cần chờ GitHub Pages
+    let prepared;
+    try {
+      prepared = await extractPhotosForSync(updated);
+    } catch (err) {
+      showToast(err.message || "Không xử lý được ảnh.");
+      return;
+    }
+
+    const btn = $("saveAdminBtn");
+    const oldLabel = btn.textContent;
+    const baseRevision = Number(config.configRevision) || 0;
+    isSyncing = true;
+    btn.disabled = true;
+    btn.textContent = "Đang đồng bộ lên GitHub...";
+    setSyncStatus("Đang gửi dữ liệu lên GitHub, vui lòng đợi (có thể mất 10-30 giây, đừng đóng trang)...", "pending");
+
+    const send = (force) =>
+      scriptPost({
+        action: "saveConfig",
+        password,
+        editor,
+        baseRevision,
+        force: !!force,
+        config: prepared.config,
+        photos: prepared.photos
+      });
+
+    try {
+      // Kiểm tra script đã là bản mới trước khi gửi (bản cũ sẽ ghi nhầm dữ liệu vào Google Sheets)
+      const pre = await scriptGet("getConfig");
+      if (!pre || !pre.ok || !pre.config) throw new Error((pre && pre.error) || NO_SYNC_SUPPORT_MSG);
+
+      let res;
+      try {
+        res = await send(false);
+      } catch (netErr) {
+        // Không đọc được phản hồi: kiểm tra xem GitHub đã nhận chưa
+        await new Promise((r) => setTimeout(r, 4000));
+        const check = await scriptGet("getConfig");
+        if (check && check.ok && check.config && Number(check.revision) > baseRevision && check.config.configUpdatedBy === editor) {
+          res = { ok: true, revision: check.revision, config: check.config };
+        } else {
+          throw netErr;
+        }
+      }
+
+      if (res && res.code === "conflict") {
+        const who = res.updatedBy
+          ? ` (${res.updatedBy}${res.updatedAt ? ", " + new Date(res.updatedAt).toLocaleString("vi-VN") : ""})`
+          : "";
+        const overwrite = window.confirm(
+          `Có người khác${who} vừa lưu thay đổi mới hơn bản bạn đang mở.\n\n` +
+            `Bấm OK để GHI ĐÈ bằng bản của bạn (thay đổi của họ sẽ mất).\n` +
+            `Bấm Hủy để giữ nguyên, sau đó bấm "Tải lại bản mới nhất" và chỉnh lại.`
+        );
+        if (!overwrite) {
+          setSyncStatus("Chưa lưu: có người khác đã cập nhật trước. Bấm \"Tải lại bản mới nhất\" rồi chỉnh sửa lại.", "error");
+          return;
+        }
+        res = await send(true);
+      }
+
+      if (!res || !res.ok) {
+        if (res && (res.code === "auth" || res.code === "locked")) {
+          sessionStorage.removeItem(EDITOR_PASSWORD_KEY);
+          $("syncPassword").value = "";
+          $("syncPassword").focus();
+        }
+        setSyncStatus((res && res.error) || "Không lưu được. Vui lòng thử lại.", "error");
+        return;
+      }
+
+      localCopy.configRevision = Number(res.revision) || Date.now();
+      localCopy.configUpdatedBy = (res.config && res.config.configUpdatedBy) || editor;
+      localCopy.configUpdatedAt = (res.config && res.config.configUpdatedAt) || new Date().toISOString();
+      applyConfigToPages(localCopy, {
+        notifyMessage: res.unchanged
+          ? "Không có thay đổi nào so với bản trên GitHub."
+          : "Đã đồng bộ lên GitHub! Các máy khác sẽ thấy thay đổi sau khoảng 1-2 phút."
+      });
+      setSyncStatus("", "");
+      closeAdminModal();
+    } catch (err) {
+      console.error("Lỗi đồng bộ GitHub:", err);
+      setSyncStatus(
+        "Không đồng bộ được: " + (err.message || err) + " Dữ liệu của bạn chưa mất; có thể bấm \"Tải config.js\" để lưu dự phòng.",
+        "error"
+      );
+    } finally {
+      isSyncing = false;
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }
   });
 
   $("exportConfigJsBtn")?.addEventListener("click", () => {
@@ -1343,19 +1615,17 @@
     showToast("Đã tải xuống file config.js mới!");
   });
 
-  $("resetDefaultConfigBtn")?.addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_KEYS.CONFIG);
-    config = ensureGradeLevels(structuredClone(DEFAULT_CONFIG));
-    state.selectedGradeId = config.defaultGradeLevelId;
-    state.selectedClassId = config.defaultClassId;
-    saveSelectedClass();
-    renderHeaderAndCover();
-    if (state.currentView === "survey") {
-      state.currentStep = 0;
-      renderStep();
+  $("resetDefaultConfigBtn")?.addEventListener("click", async () => {
+    if (!window.confirm("Bỏ các chỉnh sửa chưa lưu và tải lại bản mới nhất từ GitHub?")) return;
+    setSyncStatus("Đang tải bản mới nhất từ GitHub...", "pending");
+    try {
+      await pullLatestConfig();
+      fillAdminModal();
+      setSyncStatus("", "");
+      showToast("Đã tải lại bản mới nhất từ GitHub.");
+    } catch (err) {
+      setSyncStatus("Không tải được bản mới nhất: " + (err.message || err), "error");
     }
-    openAdminModal();
-    showToast("Đã khôi phục cấu hình mặc định!");
   });
 
   $("exportResponsesBtn")?.addEventListener("click", () => {
