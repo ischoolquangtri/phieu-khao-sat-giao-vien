@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797154289899,
+  "configRevision": 1797154384960,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -747,20 +747,8 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
-              "teacherId": "kindy-4-2-gv-1",
-              "role": "GV Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
               "teacherId": "gv-1797139403550",
               "role": "GV Tiếng Anh Nước Ngoài",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149450230",
-              "role": "GV Thể dục",
               "criteriaType": "subject",
               "required": true
             },
@@ -809,6 +797,12 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797149442578",
               "role": "GV Bộ môn Aerobic ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxlnalzrhqcw",
+              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1165,7 +1159,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:31:29.899Z",
+  "configUpdatedAt": "2026-12-13T09:33:04.960Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1514,6 +1508,12 @@ window.SURVEY_CONFIG = {
       "name": "Nguyễn Thị Thúy Hiền ",
       "phone": "",
       "avatarUrl": "images/gv-3a9fe0964c19.jpg"
+    },
+    {
+      "id": "gv-mxlnalzrhqcw",
+      "name": "Lê Cảnh Thúy Phương ",
+      "phone": "",
+      "avatarUrl": ""
     }
   ]
 };
