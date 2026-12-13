@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797155592360,
+  "configRevision": 1797156879341,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -19,7 +19,7 @@ window.SURVEY_CONFIG = {
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
     "welcomeParagraphs": [
-      "Trường Hội nhập Quốc tế iSchool Quảng Trị chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
+      "Hệ thống trường Hội nhập Quốc tế iSchool chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
       "Bên cạnh vai trò rất lớn của trường học, gia đình cũng có tầm hưởng nhất định đến sự nghiệp giáo dục thế hệ trẻ. Vì vậy, nhà trường thực hiện bảng khảo sát độ hài lòng của phụ huynh học sinh về giáo viên đứng lớp nhằm cải thiện và nâng cao hơn nữa chất lượng chăm sóc và giáo dục trẻ.",
       "Nhà trường kính mong Quý phụ huynh dành ít phút thời gian quý báu để hoàn thành phiếu khảo sát này. Chân thành cảm ơn Quý phụ huynh và kính chúc Quý phụ huynh sức khỏe, thành công!"
     ],
@@ -1182,8 +1182,8 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:53:12.360Z",
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-13T10:14:39.341Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
