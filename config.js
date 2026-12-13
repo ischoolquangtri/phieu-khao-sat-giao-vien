@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797141257454,
+  "configRevision": 1797149321285,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -200,7 +200,7 @@ window.SURVEY_CONFIG = {
               "role": "GV Chủ nhiệm",
               "name": "Trần Thị Tuyết Trinh",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-1a46d193a889.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
@@ -208,12 +208,30 @@ window.SURVEY_CONFIG = {
             {
               "id": "sunny-3-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - SUNNY 3",
+              "name": "Trần Thị Hồng Diễm",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-2412e1a03927.jpg",
               "criteriaType": "homeroom",
               "required": true,
               "avatar": ""
+            },
+            {
+              "id": "gv-1797149273447",
+              "role": "GV Bộ môn Aerobic",
+              "name": "Đỗ Huyền",
+              "phone": "",
+              "avatarUrl": "images/gv-e1bd2967b950.jpg",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "id": "gv-1797149277588",
+              "role": "GV Bộ môn Thể Dục ",
+              "name": "Trần Văn Khang ",
+              "phone": "",
+              "avatarUrl": "images/gv-bcd3c45d51b9.jpg",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1302,5 +1320,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T05:54:17.454Z"
+  "configUpdatedAt": "2026-12-13T08:08:41.285Z"
 };
