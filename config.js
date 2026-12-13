@@ -1,23 +1,19 @@
 /**
  * CẤU HÌNH PHIẾU KHẢO SÁT ĐÁNH GIÁ GIÁO VIÊN
  * -------------------------------------------------------------------------
- * - Khối: chỉ còn Mầm non và Tiểu học.
- * - Mỗi lớp có bộ câu hỏi riêng tại gradeLevels[].classes[].criteria
- *     { homeroom: [...câu hỏi cho GV chủ nhiệm...], subject: [...câu hỏi cho GV bộ môn...] }
- *   Nếu một lớp không có mục "criteria" thì dùng bộ câu hỏi chung criteriaSets bên dưới.
- * - Dùng admin.html -> Khối, Lớp & Giáo viên / Câu hỏi khảo sát rồi bấm
- *   "Lưu & đồng bộ GitHub": file này sẽ được tự động ghi lại (kèm ảnh trong images/).
- * - configRevision do hệ thống tự cập nhật mỗi lần lưu; không cần sửa tay.
+ * File này được TỰ ĐỘNG GHI bởi trang admin.html (qua Google Apps Script) mỗi khi
+ * bấm "Lưu & đồng bộ GitHub". Ảnh giáo viên nằm trong thư mục images/.
+ * Nếu sửa tay, hãy giữ nguyên định dạng JSON (khóa và chuỗi trong dấu nháy kép).
  */
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 0,
+  "configRevision": 1797137701132,
   "school": {
     "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
     "badge": "Khảo sát chất lượng giáo dục",
     "title": "PHIẾU KHẢO SÁT ĐỘ HÀI LÒNG CỦA PHỤ HUYNH VỀ GIÁO VIÊN",
-    "className": "LỚP KINDY 5.2",
+    "className": "LỚP SUNSHINE 1",
     "term": "HKI • NĂM HỌC 2023 - 2024",
     "logoText": "iS",
     "logoUrl": "",
@@ -1081,81 +1077,41 @@ window.SURVEY_CONFIG = {
   ],
   "teachers": [
     {
-      "id": "gv-1",
+      "id": "sunshine-1-gv-1",
       "role": "GV Chủ nhiệm",
-      "name": "Nguyễn Thị Hoài Thương",
-      "phone": "0763.606.484",
-      "avatarUrl": "images/gv-1.jpg",
+      "name": "GV Chủ nhiệm 1 - SUNSHINE 1",
+      "phone": "",
+      "avatarUrl": "",
       "criteriaType": "homeroom",
-      "required": true
+      "required": true,
+      "avatar": ""
     },
     {
-      "id": "gv-2",
+      "id": "sunshine-1-gv-2",
       "role": "GV Chủ nhiệm",
-      "name": "Cao Thị Thủy",
-      "phone": "0384.423.737",
-      "avatarUrl": "images/gv-2.jpg",
+      "name": "GV Chủ nhiệm 2 - SUNSHINE 1",
+      "phone": "",
+      "avatarUrl": "",
       "criteriaType": "homeroom",
-      "required": true
+      "required": true,
+      "avatar": ""
     },
     {
-      "id": "gv-3",
-      "role": "GVBM Tiếng Anh",
-      "name": "Đoàn Lệ Thủy",
-      "phone": "0702.466.440",
-      "avatarUrl": "images/gv-3.jpg",
-      "criteriaType": "subject",
-      "required": true
-    },
-    {
-      "id": "gv-4",
-      "role": "GV Tiếng Anh Nước Ngoài",
-      "name": "Villanueva Mel Calirner",
-      "phone": "0396.925.174",
-      "avatarUrl": "images/gv-4.jpg",
-      "criteriaType": "subject",
-      "required": true
-    },
-    {
-      "id": "gv-5",
-      "role": "GV Mỹ thuật",
-      "name": "Lê Tiến Duật",
-      "phone": "0935.128.767",
-      "avatarUrl": "images/gv-5.jpg",
-      "criteriaType": "subject",
-      "required": true
-    },
-    {
-      "id": "gv-6",
-      "role": "GV Thể dục",
-      "name": "Phạm Chí Thanh",
-      "phone": "0935.784.767",
-      "avatarUrl": "images/gv-6.jpg",
-      "criteriaType": "subject",
-      "required": true
-    },
-    {
-      "id": "gv-7",
-      "role": "GV Thể dục",
-      "name": "Trần Quang Nghĩa",
-      "phone": "0935.414.246",
-      "avatarUrl": "images/gv-7.jpg",
-      "criteriaType": "subject",
-      "required": true
-    },
-    {
-      "id": "gv-8",
-      "role": "GV Âm nhạc",
-      "name": "Nguyễn Thế Vũ",
-      "phone": "0889.900.332",
-      "avatarUrl": "images/gv-8.jpg",
-      "criteriaType": "subject",
-      "required": true
+      "id": "sunshine-1-gv-3",
+      "role": "GV Chủ nhiệm",
+      "name": "GV Chủ nhiệm 3 - SUNSHINE 1",
+      "phone": "",
+      "avatarUrl": "",
+      "criteriaType": "homeroom",
+      "required": true,
+      "avatar": ""
     }
   ],
   "feedbackQuestion": {
     "label": "Góp ý cụ thể của Quý phụ huynh để nâng cao chất lượng chăm sóc và giáo dục tại Trường (nếu có):",
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
-  }
+  },
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-13T04:55:01.132Z"
 };
