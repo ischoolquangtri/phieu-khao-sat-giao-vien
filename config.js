@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797153610816,
+  "configRevision": 1797153741650,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -723,20 +723,8 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-3",
-              "role": "GVBM Tiếng Anh",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
               "teacherId": "gv-1797139403550",
               "role": "GV Tiếng Anh Nước Ngoài",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-5",
-              "role": "GV Mỹ thuật",
               "criteriaType": "subject",
               "required": true
             },
@@ -761,6 +749,18 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797139652355",
               "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797140376738",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797153091027",
+              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1117,7 +1117,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:20:10.816Z",
+  "configUpdatedAt": "2026-12-13T09:22:21.650Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1310,18 +1310,6 @@ window.SURVEY_CONFIG = {
       "name": "Amy Ruiz",
       "phone": "",
       "avatarUrl": "images/gv-17ee39323602.jpg"
-    },
-    {
-      "id": "gv-3",
-      "name": "Đoàn Lệ Thủy",
-      "phone": "0702.466.440",
-      "avatarUrl": "images/gv-3.jpg"
-    },
-    {
-      "id": "gv-5",
-      "name": "Lê Tiến Duật",
-      "phone": "0935.128.767",
-      "avatarUrl": "images/gv-5.jpg"
     },
     {
       "id": "lop-1a-gv-1",
