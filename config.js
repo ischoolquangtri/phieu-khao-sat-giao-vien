@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797155107034,
+  "configRevision": 1797155476253,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -858,13 +858,19 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "lop-1a-gv-3",
-              "role": "GV Bộ môn",
+              "role": "GV Bộ môn Tiếng Trung",
               "criteriaType": "subject",
               "required": true
             },
             {
               "teacherId": "lop-1a-gv-4",
               "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797153091027",
+              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -921,6 +927,12 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "lop-2a-gv-4",
               "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-3",
+              "role": "GV Bộ môn Tiếng Trung",
               "criteriaType": "subject",
               "required": true
             }
@@ -1159,7 +1171,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:45:07.034Z",
+  "configUpdatedAt": "2026-12-13T09:51:16.253Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1367,9 +1379,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-1a-gv-3",
-      "name": "GV Bộ môn 2 - 1A",
+      "name": "Lương Thị Minh Phương ",
       "phone": "",
-      "avatarUrl": ""
+      "avatarUrl": "images/gv-5b6bd2141ad4.jpg"
     },
     {
       "id": "lop-1a-gv-4",
