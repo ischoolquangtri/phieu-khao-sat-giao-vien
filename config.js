@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797162785781,
+  "configRevision": 1797162937396,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -19,8 +19,8 @@ window.SURVEY_CONFIG = {
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
     "welcomeParagraphs": [
-      "Trường Hội nhập Quốc tế iSchool Quảng Trị chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool để đồng hành cùng quý phụ huynh trong việc chăm sóc và giáo dục con trẻ.",
-      "Bên cạnh vai trò rất lớn của trường học, gia đình cũng có tầm ảnh hưởng nhất định đến sự nghiệp giáo dục thế hệ trẻ. Vì vậy, nhà trường thực hiện bảng khảo sát độ hài lòng của phụ huynh học sinh về giáo viên đứng lớp nhằm cải thiện và nâng cao hơn nữa chất lượng chăm sóc và giáo dục trẻ.",
+      "Hệ thống trường Hội nhập Quốc tế iSchool chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
+      "Bên cạnh vai trò rất lớn của trường học, gia đình cũng có tầm hưởng nhất định đến sự nghiệp giáo dục thế hệ trẻ. Vì vậy, nhà trường thực hiện bảng khảo sát độ hài lòng của phụ huynh học sinh về giáo viên đứng lớp nhằm cải thiện và nâng cao hơn nữa chất lượng chăm sóc và giáo dục trẻ.",
       "Nhà trường kính mong Quý phụ huynh dành ít phút thời gian quý báu để hoàn thành phiếu khảo sát này. Chân thành cảm ơn Quý phụ huynh và kính chúc Quý phụ huynh sức khỏe, thành công!"
     ],
     "thankYouTitle": "Xin chân thành cảm ơn Quý phụ huynh!",
@@ -137,14 +137,14 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-1797139180281",
-              "role": "GV Bộ môn Tiếng Anh ",
+              "teacherId": "sunshine-1-gv-3",
+              "role": "Nhân Viên Bảo Mẫu ",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "sunshine-1-gv-3",
-              "role": "Nhân Viên Bảo Mẫu ",
+              "teacherId": "gv-1797139180281",
+              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -201,12 +201,6 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797149277588",
               "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
               "criteriaType": "subject",
               "required": true
             }
@@ -351,12 +345,6 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
-            },
-            {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
-              "criteriaType": "subject",
-              "required": true
             }
           ]
         },
@@ -437,12 +425,6 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
-            },
-            {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
-              "criteriaType": "subject",
-              "required": true
             }
           ]
         },
@@ -519,12 +501,6 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
               "teacherId": "gv-1797149450230",
               "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
@@ -595,12 +571,6 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797139180281",
               "role": "GV Bộ môn Tiếng Anh ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
               "criteriaType": "subject",
               "required": true
             },
@@ -697,12 +667,6 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-1797149442578",
-              "role": "GV Bộ môn Aerobic ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
               "teacherId": "gv-1797139664802",
               "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
@@ -747,12 +711,6 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
-              "teacherId": "gv-1797139403550",
-              "role": "GV Tiếng Anh Nước Ngoài",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
               "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm nhạc ",
               "criteriaType": "subject",
@@ -790,12 +748,6 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149273447",
-              "role": "GV Bộ môn Aerobic ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149442578",
               "role": "GV Bộ môn Aerobic ",
               "criteriaType": "subject",
               "required": true
@@ -945,6 +897,12 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm nhạc ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139403550",
+              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1182,8 +1140,8 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "giang",
-  "configUpdatedAt": "2026-12-13T11:53:05.781Z",
+  "configUpdatedBy": "Trà Giang",
+  "configUpdatedAt": "2026-12-13T11:55:37.396Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1328,12 +1286,6 @@ window.SURVEY_CONFIG = {
       "name": "Nguyễn Thị Hằng Mơ",
       "phone": "",
       "avatarUrl": "images/gv-1a4f8b39d4bc.jpg"
-    },
-    {
-      "id": "gv-1797149442578",
-      "name": "Đỗ  Thị Huyền ",
-      "phone": "",
-      "avatarUrl": "images/gv-e1bd2967b950.jpg"
     },
     {
       "id": "gv-1797149450230",
