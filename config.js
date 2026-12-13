@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797152745772,
+  "configRevision": 1797153062536,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -19,7 +19,7 @@ window.SURVEY_CONFIG = {
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
     "welcomeParagraphs": [
-      "Trường Hội nhập Quốc tế iSchool Quảng Trị chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
+      "Hệ thống trường Hội nhập Quốc tế iSchool chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
       "Bên cạnh vai trò rất lớn của trường học, gia đình cũng có tầm hưởng nhất định đến sự nghiệp giáo dục thế hệ trẻ. Vì vậy, nhà trường thực hiện bảng khảo sát độ hài lòng của phụ huynh học sinh về giáo viên đứng lớp nhằm cải thiện và nâng cao hơn nữa chất lượng chăm sóc và giáo dục trẻ.",
       "Nhà trường kính mong Quý phụ huynh dành ít phút thời gian quý báu để hoàn thành phiếu khảo sát này. Chân thành cảm ơn Quý phụ huynh và kính chúc Quý phụ huynh sức khỏe, thành công!"
     ],
@@ -712,46 +712,46 @@ window.SURVEY_CONFIG = {
             },
             {
               "id": "gv-1797151131676",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "name": "Phan Thị Quỳnh Trang",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-478514687ac7.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
               "id": "gv-1797151135136",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Aerobic ",
+              "name": "Đỗ Thị Huyền ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
               "id": "gv-1797151138563",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Âm Nhạc ",
+              "name": "Nguyễn Thế Vũ ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-f31504d0d067.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
               "id": "gv-1797151142268",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Mỹ Thuật ",
+              "name": "Trần Thị Hoàng Yến ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-02b31aed5733.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
               "id": "gv-1797151146791",
-              "role": "GV Bộ môn",
-              "name": "Giáo viên mới",
+              "role": "GV Bộ môn Thể Dục ",
+              "name": "Trần Quang Nghĩa ",
               "phone": "",
-              "avatarUrl": "",
+              "avatarUrl": "images/gv-ccdbf12a98dc.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -1401,5 +1401,5 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:05:45.772Z"
+  "configUpdatedAt": "2026-12-13T09:11:02.536Z"
 };
