@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261220" />
+  <link rel="stylesheet" href="styles.css?v=20261221" />
 </head>
 <body>
   <div class="bg-decoration" aria-hidden="true">
@@ -207,98 +207,13 @@
     </section>
   </main>
 
-  <!-- ADMIN / TEACHER EDITOR MODAL -->
-  <div class="modal-backdrop" id="adminModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-      <div class="modal-header">
-        <div>
-          <h2 id="adminModalTitle">Quản lý thông tin phiếu & Giáo viên</h2>
-          <p class="modal-subtitle">Thay đổi có hiệu lực ngay trên trình duyệt. Bạn có thể xuất file <code>config.js</code> để cập nhật vĩnh viễn.</p>
-        </div>
-        <button type="button" class="btn-close" id="closeAdminBtn" aria-label="Đóng">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-tabs">
-        <button type="button" class="modal-tab active" data-tab="teachers">Danh sách giáo viên</button>
-        <button type="button" class="modal-tab" data-tab="general">Thông tin chung & Webhook</button>
-        <button type="button" class="modal-tab" data-tab="responses">Phản hồi cục bộ (<span id="localRespCount">0</span>)</button>
-      </div>
-
-      <div class="modal-body">
-        <!-- Tab 1: Teachers -->
-        <div class="tab-panel active" id="tab-teachers">
-          <div class="panel-toolbar">
-            <span class="muted-text">Kéo hoặc bấm mũi tên để đổi thứ tự hiển thị</span>
-            <button type="button" class="btn btn-primary btn-sm" id="addTeacherBtn">+ Thêm giáo viên</button>
-          </div>
-          <div class="admin-teacher-list" id="adminTeacherList"></div>
-        </div>
-
-        <!-- Tab 2: General Info -->
-        <div class="tab-panel" id="tab-general">
-          <div class="form-grid">
-            <div class="field">
-              <label for="cfgSchoolName">Tên trường / Hệ thống</label>
-              <input type="text" id="cfgSchoolName" />
-            </div>
-            <div class="field">
-              <label for="cfgTitle">Tiêu đề phiếu khảo sát</label>
-              <input type="text" id="cfgTitle" />
-            </div>
-            <div class="field">
-              <label for="cfgClassName">Tên lớp</label>
-              <input type="text" id="cfgClassName" placeholder="VD: LỚP KINDY 5.2" />
-            </div>
-            <div class="field">
-              <label for="cfgTerm">Học kỳ & Năm học</label>
-              <input type="text" id="cfgTerm" placeholder="VD: HKI • NĂM HỌC 2023 - 2024" />
-            </div>
-            <div class="field field-full">
-              <label for="cfgWebhookUrl">Webhook / Google Apps Script URL (tùy chọn)</label>
-              <input type="url" id="cfgWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-              <small>Nếu để trống, kết quả sẽ được lưu tạm trên trình duyệt (tab Phản hồi cục bộ) để bạn kiểm thử.</small>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Local Responses -->
-        <div class="tab-panel" id="tab-responses">
-          <div class="panel-toolbar">
-            <span class="muted-text">Các lượt gửi thử trên trình duyệt này</span>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="exportResponsesBtn">Xuất CSV/JSON</button>
-              <button type="button" class="btn btn-danger-ghost btn-sm" id="clearResponsesBtn">Xóa tất cả</button>
-            </div>
-          </div>
-          <div id="localResponsesList" class="responses-list"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div class="modal-footer-left">
-          <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDefaultConfigBtn">Khôi phục mặc định</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="exportConfigJsBtn">Tải config.js</button>
-        </div>
-        <div class="modal-footer-right">
-          <button type="button" class="btn btn-secondary" id="cancelAdminBtn">Hủy</button>
-          <button type="button" class="btn btn-primary" id="saveAdminBtn">Lưu thay đổi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
     (function () {
       var v = Math.floor(Date.now() / 60000);
-      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261221"><\/script>');
+      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261302"><\/script>');
     })();
   </script>
 </body>

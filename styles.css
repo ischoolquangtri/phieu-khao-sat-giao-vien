@@ -2261,3 +2261,425 @@ body {
   font-weight: 600;
   color: var(--ink-muted);
 }
+
+
+/* ---- Danh bạ giáo viên & phân công vào lớp ---- */
+.admin-help {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.dir-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dir-toolbar-right input[type="search"] {
+  min-width: 200px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.assign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.assign-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(150px, 1.4fr) minmax(150px, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.assign-row select,
+.assign-row input {
+  min-width: 0;
+  width: 100%;
+}
+
+.assign-meta {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.assign-required {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .assign-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.assign-meta .avatar-preview-thumb {
+  width: 44px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+/* ======================================================================
+   Form quản lý giáo viên: toàn màn hình + ảnh nhỏ gọn (ảnh lớn chỉ ở trang phụ huynh)
+   Các luật dưới đây gắn với #adminModal nên không ảnh hưởng index.html
+   ====================================================================== */
+#adminModal.modal-backdrop {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+#adminModal .modal-dialog.modal-fullscreen {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+#adminModal .modal-header {
+  padding: 12px 20px;
+}
+
+#adminModal .modal-header h2 {
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+
+#adminModal .sync-bar {
+  padding: 8px 20px;
+}
+
+#adminModal .sync-bar-fields {
+  max-width: 720px;
+}
+
+#adminModal .sync-bar .field input {
+  padding: 6px 10px;
+}
+
+#adminModal .sync-status {
+  margin-top: 6px;
+  padding: 6px 10px;
+}
+
+.sync-status[data-kind="success"] {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+#adminModal .modal-tabs {
+  padding: 0 20px;
+}
+
+#adminModal .modal-tab {
+  padding: 9px 14px;
+}
+
+#adminModal .modal-body {
+  padding: 14px 20px 24px;
+}
+
+#adminModal .modal-footer {
+  padding: 10px 20px;
+}
+
+#adminModal .admin-help {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+/* Thanh tìm kiếm luôn dính ở đầu danh sách khi cuộn */
+#adminModal .dir-toolbar {
+  position: sticky;
+  top: -14px;
+  z-index: 5;
+  margin: 0 0 10px;
+  padding: 14px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#adminModal .dir-toolbar-right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+#adminModal .dir-toolbar-right input[type="search"] {
+  flex: 1 1 280px;
+  max-width: 460px;
+}
+
+#adminModal .dir-toolbar-right select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  background: #fff;
+  max-width: 240px;
+}
+
+/* Ảnh xem trước nhỏ (bấm vào để xem ảnh lớn) */
+#adminModal .avatar-preview-thumb {
+  width: 52px;
+  height: 68px;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+#adminModal .assign-meta .avatar-preview-thumb {
+  width: 40px;
+  height: 52px;
+}
+
+/* Mỗi giáo viên: [ảnh + họ tên/SĐT/ảnh] | [phân công lớp] | [xóa] */
+#adminModal .admin-teacher-list {
+  gap: 8px;
+}
+
+#adminModal .dir-row {
+  grid-template-columns: minmax(340px, 5fr) minmax(380px, 6fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+#adminModal .dir-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+#adminModal .dir-person-fields {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 160px);
+  gap: 6px 8px;
+}
+
+#adminModal .dir-avatar-field {
+  grid-column: 1 / -1;
+}
+
+#adminModal .dir-row .field {
+  gap: 3px;
+}
+
+#adminModal .dir-row .field label {
+  font-size: 11.5px;
+}
+
+#adminModal .dir-row .field input,
+#adminModal .dir-row .field select {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+#adminModal .dir-row .avatar-upload-row {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+#adminModal .dir-row .avatar-upload-row input[type="text"] {
+  flex: 1 1 auto;
+  text-overflow: ellipsis;
+}
+
+#adminModal .dir-assigns-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+#adminModal .dir-assigns-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+#adminModal .dir-row .assign-list {
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+#adminModal .dir-row .assign-row {
+  padding: 5px 6px;
+  gap: 6px;
+}
+
+#adminModal .dir-row .assign-row select,
+#adminModal .dir-row .assign-row input {
+  padding: 5px 8px;
+  font-size: 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  background: #fff;
+}
+
+#adminModal .dir-row .muted-text {
+  margin: 0;
+}
+
+/* Tab Lớp & Phân công: dòng gọn hơn */
+#adminModal #adminAssignList .admin-teacher-row {
+  padding: 10px 12px;
+}
+
+@media (max-width: 1100px) {
+  #adminModal .dir-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #adminModal .dir-assigns {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+  #adminModal .dir-row > .admin-teacher-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  #adminModal .dir-person {
+    flex-direction: row;
+  }
+  #adminModal .dir-person-fields {
+    grid-template-columns: 1fr;
+  }
+  #adminModal .dir-toolbar-right {
+    justify-content: stretch;
+  }
+  #adminModal .dir-toolbar-right input[type="search"],
+  #adminModal .dir-toolbar-right select {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* Tinh chỉnh: thu gọn phần đầu form và cho mỗi giáo viên 1 dòng thấp trên màn hình rộng */
+#adminModal .sync-bar-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  max-width: none;
+}
+
+#adminModal .sync-bar .field {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+#adminModal .sync-bar .field label {
+  white-space: nowrap;
+}
+
+#adminModal .sync-bar .field input {
+  width: 240px;
+  padding: 5px 10px;
+}
+
+#adminModal .admin-help {
+  font-size: 12px;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  line-height: 1.45;
+}
+
+#adminModal .dir-toolbar {
+  padding-top: 10px;
+  top: -14px;
+}
+
+@media (min-width: 1360px) {
+  #adminModal .dir-row {
+    grid-template-columns: minmax(640px, 6fr) minmax(400px, 5fr) auto;
+  }
+  #adminModal .dir-person-fields {
+    grid-template-columns: minmax(150px, 1.2fr) minmax(110px, 0.8fr) minmax(200px, 1.6fr);
+  }
+  #adminModal .dir-avatar-field {
+    grid-column: auto;
+  }
+  #adminModal .dir-row .avatar-upload-btn {
+    padding: 6px 10px;
+  }
+}
+
+#adminModal .dir-row .assign-row {
+  grid-template-columns: minmax(120px, 1fr) minmax(110px, 1fr) minmax(175px, 1.1fr) auto;
+}
+
+@media (max-width: 720px) {
+  #adminModal .dir-row .assign-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  #adminModal .dir-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #adminModal .dir-person-fields input,
+  #adminModal .dir-person-fields .field {
+    min-width: 0;
+    width: 100%;
+  }
+  #adminModal .sync-bar .field {
+    flex: 1 1 100%;
+  }
+  #adminModal .sync-bar .field input {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+  }
+  #adminModal .modal-tabs {
+    overflow-x: auto;
+  }
+  #adminModal .modal-tab {
+    white-space: nowrap;
+  }
+  #adminModal .modal-subtitle {
+    display: none;
+  }
+  #adminModal .dir-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #adminModal .modal-footer {
+    gap: 8px;
+  }
+}
