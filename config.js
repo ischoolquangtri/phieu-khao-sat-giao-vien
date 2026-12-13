@@ -7,8 +7,8 @@
  */
 
 window.SURVEY_CONFIG = {
-  "configVersion": 4,
-  "configRevision": 1797153062536,
+  "configVersion": 5,
+  "configRevision": 1797153285478,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -123,43 +123,28 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "sunshine-1-gv-1",
+              "teacherId": "sunshine-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thị Thảo ",
-              "phone": "0345041590",
-              "avatarUrl": "images/gv-c6b276b0acbc.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "sunshine-1-gv-2",
+              "teacherId": "sunshine-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thị Dạ Hương ",
-              "phone": "0989116518",
-              "avatarUrl": "images/gv-b0ef6b8d628c.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "sunshine-1-gv-3",
+              "teacherId": "sunshine-1-gv-3",
               "role": "Nhân Viên Bảo Mẫu ",
-              "name": "Dương Thị Minh Thủy ",
-              "phone": "0915043957",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797139180281",
+              "teacherId": "gv-1797139180281",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Phan Thị Quỳnh Trang",
-              "phone": "0947086355",
-              "avatarUrl": "images/gv-478514687ac7.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -194,42 +179,28 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "sunny-3-gv-1",
+              "teacherId": "sunny-3-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Trần Thị Tuyết Trinh",
-              "phone": "",
-              "avatarUrl": "images/gv-1a46d193a889.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "sunny-3-gv-2",
+              "teacherId": "sunny-3-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Trần Thị Hồng Diễm",
-              "phone": "",
-              "avatarUrl": "images/gv-2412e1a03927.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797149273447",
+              "teacherId": "gv-1797149273447",
               "role": "GV Bộ môn Aerobic",
-              "name": "Đỗ Huyền",
-              "phone": "",
-              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797149277588",
+              "teacherId": "gv-1797149277588",
               "role": "GV Bộ môn Thể Dục ",
-              "name": "Trần Văn Khang ",
-              "phone": "",
-              "avatarUrl": "images/gv-bcd3c45d51b9.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -264,52 +235,34 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "nursery-1-gv-1",
+              "teacherId": "nursery-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Trần Thị Mỹ Tâm ",
-              "phone": "",
-              "avatarUrl": "images/gv-bb7ea19d24ee.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "nursery-1-gv-2",
+              "teacherId": "nursery-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thị Thu Xây ",
-              "phone": "0914143203",
-              "avatarUrl": "images/gv-074af84826a4.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "nursery-1-gv-3",
+              "teacherId": "nursery-1-gv-3",
               "role": "GV Chủ nhiệm",
-              "name": "Cao Thị Kim Ngân ",
-              "phone": "0369360148",
-              "avatarUrl": "images/gv-cf84f7ba028a.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797139403550",
+              "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Villanueva Mel Calirner",
-              "phone": "",
-              "avatarUrl": "images/gv-fba307f1df9f.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139450567",
+              "teacherId": "gv-1797139450567",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Đào Tiên ",
-              "phone": "",
-              "avatarUrl": "images/gv-be172a1071cd.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -344,78 +297,52 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "kindy-3-1-gv-1",
+              "teacherId": "kindy-3-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thị Hương Chi ",
-              "phone": "",
-              "avatarUrl": "images/gv-983086531374.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "kindy-3-1-gv-2",
+              "teacherId": "kindy-3-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Ngô Thị Thúy ",
-              "phone": "",
-              "avatarUrl": "images/gv-4fed4375d968.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797139642418",
+              "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Villanueva Mel Calirner",
-              "phone": "",
-              "avatarUrl": "images/gv-fba307f1df9f.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139645655",
+              "teacherId": "gv-1797139450567",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Đào Tiên ",
-              "phone": "",
-              "avatarUrl": "images/gv-be172a1071cd.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139652355",
+              "teacherId": "gv-1797139652355",
               "role": "GV Bộ môn Mỹ Thuật ",
-              "name": "Trần Thị Hoàng Yến ",
-              "phone": "0915034016",
-              "avatarUrl": "images/gv-02b31aed5733.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139655858",
+              "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm Nhạc ",
-              "name": "Nguyễn Thế Vũ ",
-              "phone": "",
-              "avatarUrl": "images/gv-f31504d0d067.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139661012",
+              "teacherId": "gv-1797149273447",
               "role": "GV Bộ môn Aerobic ",
-              "name": "Đỗ Huyền ",
-              "phone": "",
-              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797139664802",
+              "teacherId": "gv-1797139664802",
               "role": "GV Bộ môn Thể Dục ",
-              "name": "Phạm Chí Thanh ",
-              "phone": "0935784767",
-              "avatarUrl": "images/gv-46df6ba27b2e.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -450,78 +377,52 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "kindy-3-2-gv-1",
+              "teacherId": "kindy-3-2-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thái Khánh Hoàng ",
-              "phone": "0947241468",
-              "avatarUrl": "images/gv-f180ec751af3.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "kindy-3-2-gv-2",
+              "teacherId": "kindy-3-2-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Hồ Thị Chinh ",
-              "phone": "",
-              "avatarUrl": "images/gv-63ec11d6822d.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797140359569",
+              "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Villanueva Mel Calirner",
-              "phone": "",
-              "avatarUrl": "images/gv-fba307f1df9f.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797140362362",
+              "teacherId": "gv-1797139450567",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Đào Tiên ",
-              "phone": "",
-              "avatarUrl": "images/gv-be172a1071cd.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797140365554",
+              "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm Nhạc ",
-              "name": "Nguyễn Thế Vũ ",
-              "phone": "",
-              "avatarUrl": "images/gv-f31504d0d067.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797140371419",
+              "teacherId": "gv-1797149273447",
               "role": "GV Bộ môn Aerobic ",
-              "name": "Đỗ Huyền ",
-              "phone": "",
-              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797140376738",
+              "teacherId": "gv-1797140376738",
               "role": "GV Bộ môn Thể Dục ",
-              "name": "Lê Ngọc Tuấn ",
-              "phone": "0981368845",
-              "avatarUrl": "images/gv-8b95bfcd0466.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797140383844",
+              "teacherId": "gv-1797139652355",
               "role": "GV Bộ môn Mỹ Thuật ",
-              "name": "Trần Thị Hoàng Yến ",
-              "phone": "0915034016",
-              "avatarUrl": "images/gv-02b31aed5733.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -556,87 +457,58 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "kindy-4-1-gv-1",
+              "teacherId": "kindy-4-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Võ Thị Thu Hồng ",
-              "phone": "",
-              "avatarUrl": "images/gv-bdf4091a50f7.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "kindy-4-1-gv-2",
+              "teacherId": "kindy-4-1-gv-2",
               "role": "GV Chủ nhiệm ",
-              "name": "Nguyễn Thị Hoài Thương ",
-              "phone": "",
-              "avatarUrl": "images/gv-45344c583dc7.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797141114606",
+              "teacherId": "gv-1797141114606",
               "role": "GV Chủ Nhiệm ",
-              "name": "Nguyễn Thị Hằng Mơ",
-              "phone": "",
-              "avatarUrl": "images/gv-1a4f8b39d4bc.jpg",
               "criteriaType": "homeroom",
               "required": true
             },
             {
-              "id": "gv-1797141116877",
+              "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Villanueva Mel Calirner",
-              "phone": "",
-              "avatarUrl": "images/gv-fba307f1df9f.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797141120013",
+              "teacherId": "gv-1797139180281",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Phan Thị Quỳnh Trang ",
-              "phone": "0947086355",
-              "avatarUrl": "images/gv-478514687ac7.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797141125222",
+              "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm Nhạc ",
-              "name": "Nguyễn Thế Vũ ",
-              "phone": "",
-              "avatarUrl": "images/gv-f31504d0d067.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797141128902",
+              "teacherId": "gv-1797139652355",
               "role": "GV Bộ môn Mỹ Thuật ",
-              "name": "Trần Thị Hoàng Yến",
-              "phone": "",
-              "avatarUrl": "images/gv-02b31aed5733.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797149442578",
+              "teacherId": "gv-1797149442578",
               "role": "GV Bộ môn Aerobic ",
-              "name": "Đỗ  Thị Huyền ",
-              "phone": "",
-              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797149450230",
+              "teacherId": "gv-1797149450230",
               "role": "GV Bộ môn Thể Dục ",
-              "name": "Trần Quang Nghĩa",
-              "phone": "",
-              "avatarUrl": "images/gv-ccdbf12a98dc.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -671,87 +543,58 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "kindy-4-2-gv-1",
+              "teacherId": "kindy-4-2-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "Cao Thị Thủy",
-              "phone": "",
-              "avatarUrl": "images/gv-b88c88f757e4.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "kindy-4-2-gv-2",
+              "teacherId": "kindy-4-2-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "Hoàng Thị Diệu hảo ",
-              "phone": "",
-              "avatarUrl": "images/gv-8acacf70c27e.jpg",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "gv-1797151124831",
+              "teacherId": "gv-1797151124831",
               "role": "GV Chủ Nhiệm ",
-              "name": "Trần Thị Nguyên Hoa ",
-              "phone": "",
-              "avatarUrl": "images/gv-8a721ff49f17.jpg",
               "criteriaType": "homeroom",
               "required": true
             },
             {
-              "id": "gv-1797151127863",
+              "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Villanueva Mel Calirner",
-              "phone": "",
-              "avatarUrl": "images/gv-fba307f1df9f.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797151131676",
+              "teacherId": "gv-1797139180281",
               "role": "GV Bộ môn Tiếng Anh ",
-              "name": "Phan Thị Quỳnh Trang",
-              "phone": "",
-              "avatarUrl": "images/gv-478514687ac7.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797151135136",
+              "teacherId": "gv-1797149442578",
               "role": "GV Bộ môn Aerobic ",
-              "name": "Đỗ Thị Huyền ",
-              "phone": "",
-              "avatarUrl": "images/gv-e1bd2967b950.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797151138563",
+              "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm Nhạc ",
-              "name": "Nguyễn Thế Vũ ",
-              "phone": "",
-              "avatarUrl": "images/gv-f31504d0d067.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797151142268",
+              "teacherId": "gv-1797139652355",
               "role": "GV Bộ môn Mỹ Thuật ",
-              "name": "Trần Thị Hoàng Yến ",
-              "phone": "",
-              "avatarUrl": "images/gv-02b31aed5733.jpg",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "id": "gv-1797151146791",
+              "teacherId": "gv-1797149450230",
               "role": "GV Bộ môn Thể Dục ",
-              "name": "Trần Quang Nghĩa ",
-              "phone": "",
-              "avatarUrl": "images/gv-ccdbf12a98dc.jpg",
               "criteriaType": "subject",
               "required": true
             }
@@ -786,106 +629,24 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "kindy-5-1-gv-1",
+              "teacherId": "kindy-5-1-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 1 - KINDY 5.1",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "kindy-5-1-gv-2",
+              "teacherId": "kindy-5-1-gv-2",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm 2 - KINDY 5.1",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
         {
           "id": "kindy-5-2",
           "name": "LỚP KINDY 5.2",
-          "teachers": [
-            {
-              "id": "gv-1",
-              "role": "GV Chủ nhiệm",
-              "name": "Nguyễn Thị Hoài Thương",
-              "phone": "0763.606.484",
-              "avatarUrl": "images/gv-1.jpg",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
-              "id": "gv-2",
-              "role": "GV Chủ nhiệm",
-              "name": "Cao Thị Thủy",
-              "phone": "0384.423.737",
-              "avatarUrl": "images/gv-2.jpg",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
-              "id": "gv-3",
-              "role": "GVBM Tiếng Anh",
-              "name": "Đoàn Lệ Thủy",
-              "phone": "0702.466.440",
-              "avatarUrl": "images/gv-3.jpg",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "id": "gv-4",
-              "role": "GV Tiếng Anh Nước Ngoài",
-              "name": "Villanueva Mel Calirner",
-              "phone": "0396.925.174",
-              "avatarUrl": "images/gv-4.jpg",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "id": "gv-5",
-              "role": "GV Mỹ thuật",
-              "name": "Lê Tiến Duật",
-              "phone": "0935.128.767",
-              "avatarUrl": "images/gv-5.jpg",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "id": "gv-6",
-              "role": "GV Thể dục",
-              "name": "Phạm Chí Thanh",
-              "phone": "0935.784.767",
-              "avatarUrl": "images/gv-6.jpg",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "id": "gv-7",
-              "role": "GV Thể dục",
-              "name": "Trần Quang Nghĩa",
-              "phone": "0935.414.246",
-              "avatarUrl": "images/gv-7.jpg",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "id": "gv-8",
-              "role": "GV Âm nhạc",
-              "name": "Nguyễn Thế Vũ",
-              "phone": "0889.900.332",
-              "avatarUrl": "images/gv-8.jpg",
-              "criteriaType": "subject",
-              "required": true
-            }
-          ],
           "criteria": {
             "homeroom": [
               "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
@@ -911,7 +672,57 @@ window.SURVEY_CONFIG = {
               "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
-          }
+          },
+          "assignments": [
+            {
+              "teacherId": "kindy-4-1-gv-2",
+              "role": "GV Chủ nhiệm",
+              "criteriaType": "homeroom",
+              "required": true
+            },
+            {
+              "teacherId": "kindy-4-2-gv-1",
+              "role": "GV Chủ nhiệm",
+              "criteriaType": "homeroom",
+              "required": true
+            },
+            {
+              "teacherId": "gv-3",
+              "role": "GVBM Tiếng Anh",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139403550",
+              "role": "GV Tiếng Anh Nước Ngoài",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-5",
+              "role": "GV Mỹ thuật",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139664802",
+              "role": "GV Thể dục",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797149450230",
+              "role": "GV Thể dục",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139655858",
+              "role": "GV Âm nhạc",
+              "criteriaType": "subject",
+              "required": true
+            }
+          ]
         }
       ]
     },
@@ -948,46 +759,30 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-1a-gv-1",
+              "teacherId": "lop-1a-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 1A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-1a-gv-2",
+              "teacherId": "lop-1a-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 1A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-1a-gv-3",
+              "teacherId": "lop-1a-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 1A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-1a-gv-4",
+              "teacherId": "lop-1a-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 1A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
@@ -1020,46 +815,30 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-2a-gv-1",
+              "teacherId": "lop-2a-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 2A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-2a-gv-2",
+              "teacherId": "lop-2a-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 2A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-2a-gv-3",
+              "teacherId": "lop-2a-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 2A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-2a-gv-4",
+              "teacherId": "lop-2a-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 2A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
@@ -1092,46 +871,30 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-3a-gv-1",
+              "teacherId": "lop-3a-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 3A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3a-gv-2",
+              "teacherId": "lop-3a-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 3A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3a-gv-3",
+              "teacherId": "lop-3a-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 3A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3a-gv-4",
+              "teacherId": "lop-3a-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 3A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
@@ -1164,46 +927,30 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-3b-gv-1",
+              "teacherId": "lop-3b-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 3B",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3b-gv-2",
+              "teacherId": "lop-3b-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 3B",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3b-gv-3",
+              "teacherId": "lop-3b-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 3B",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-3b-gv-4",
+              "teacherId": "lop-3b-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 3B",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
@@ -1236,46 +983,30 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-4a-gv-1",
+              "teacherId": "lop-4a-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 4A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-4a-gv-2",
+              "teacherId": "lop-4a-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 4A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-4a-gv-3",
+              "teacherId": "lop-4a-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 4A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-4a-gv-4",
+              "teacherId": "lop-4a-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 4A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         },
@@ -1308,91 +1039,34 @@ window.SURVEY_CONFIG = {
               "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
             ]
           },
-          "teachers": [
+          "assignments": [
             {
-              "id": "lop-5a-gv-1",
+              "teacherId": "lop-5a-gv-1",
               "role": "GV Chủ nhiệm",
-              "name": "GV Chủ nhiệm - 5A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "homeroom",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-5a-gv-2",
+              "teacherId": "lop-5a-gv-2",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 1 - 5A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-5a-gv-3",
+              "teacherId": "lop-5a-gv-3",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 2 - 5A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             },
             {
-              "id": "lop-5a-gv-4",
+              "teacherId": "lop-5a-gv-4",
               "role": "GV Bộ môn",
-              "name": "GV Bộ môn 3 - 5A",
-              "phone": "",
-              "avatarUrl": "",
               "criteriaType": "subject",
-              "required": true,
-              "avatar": ""
+              "required": true
             }
           ]
         }
       ]
-    }
-  ],
-  "teachers": [
-    {
-      "id": "sunshine-1-gv-1",
-      "role": "GV Chủ nhiệm",
-      "name": "Nguyễn Thị Thảo ",
-      "phone": "0345041590",
-      "avatarUrl": "images/gv-c6b276b0acbc.jpg",
-      "criteriaType": "homeroom",
-      "required": true,
-      "avatar": ""
-    },
-    {
-      "id": "sunshine-1-gv-2",
-      "role": "GV Chủ nhiệm",
-      "name": "Nguyễn Thị Dạ Hương ",
-      "phone": "0989116518",
-      "avatarUrl": "images/gv-b0ef6b8d628c.jpg",
-      "criteriaType": "homeroom",
-      "required": true,
-      "avatar": ""
-    },
-    {
-      "id": "sunshine-1-gv-3",
-      "role": "Nhân Viên Bảo Mẫu ",
-      "name": "Dương Thị Minh Thủy ",
-      "phone": "0915043957",
-      "avatarUrl": "",
-      "criteriaType": "subject",
-      "required": true,
-      "avatar": ""
-    },
-    {
-      "id": "gv-1797139180281",
-      "role": "GV Bộ môn Tiếng Anh ",
-      "name": "Phan Thị Quỳnh Trang",
-      "phone": "0947086355",
-      "avatarUrl": "images/gv-478514687ac7.jpg",
-      "criteriaType": "subject",
-      "required": true
     }
   ],
   "feedbackQuestion": {
@@ -1400,6 +1074,350 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T09:11:02.536Z"
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-13T09:14:45.478Z",
+  "teacherDirectory": [
+    {
+      "id": "sunshine-1-gv-1",
+      "name": "Nguyễn Thị Thảo ",
+      "phone": "0345041590",
+      "avatarUrl": "images/gv-c6b276b0acbc.jpg"
+    },
+    {
+      "id": "sunshine-1-gv-2",
+      "name": "Nguyễn Thị Dạ Hương ",
+      "phone": "0989116518",
+      "avatarUrl": "images/gv-b0ef6b8d628c.jpg"
+    },
+    {
+      "id": "sunshine-1-gv-3",
+      "name": "Dương Thị Minh Thủy ",
+      "phone": "0915043957",
+      "avatarUrl": ""
+    },
+    {
+      "id": "gv-1797139180281",
+      "name": "Phan Thị Quỳnh Trang",
+      "phone": "0947086355",
+      "avatarUrl": "images/gv-478514687ac7.jpg"
+    },
+    {
+      "id": "sunny-3-gv-1",
+      "name": "Trần Thị Tuyết Trinh",
+      "phone": "",
+      "avatarUrl": "images/gv-1a46d193a889.jpg"
+    },
+    {
+      "id": "sunny-3-gv-2",
+      "name": "Trần Thị Hồng Diễm",
+      "phone": "",
+      "avatarUrl": "images/gv-2412e1a03927.jpg"
+    },
+    {
+      "id": "gv-1797149273447",
+      "name": "Đỗ Huyền",
+      "phone": "",
+      "avatarUrl": "images/gv-e1bd2967b950.jpg"
+    },
+    {
+      "id": "gv-1797149277588",
+      "name": "Trần Văn Khang ",
+      "phone": "",
+      "avatarUrl": "images/gv-bcd3c45d51b9.jpg"
+    },
+    {
+      "id": "nursery-1-gv-1",
+      "name": "Trần Thị Mỹ Tâm ",
+      "phone": "",
+      "avatarUrl": "images/gv-bb7ea19d24ee.jpg"
+    },
+    {
+      "id": "nursery-1-gv-2",
+      "name": "Nguyễn Thị Thu Xây ",
+      "phone": "0914143203",
+      "avatarUrl": "images/gv-074af84826a4.jpg"
+    },
+    {
+      "id": "nursery-1-gv-3",
+      "name": "Cao Thị Kim Ngân ",
+      "phone": "0369360148",
+      "avatarUrl": "images/gv-cf84f7ba028a.jpg"
+    },
+    {
+      "id": "gv-1797139403550",
+      "name": "Villanueva Mel Calirner",
+      "phone": "0396.925.174",
+      "avatarUrl": "images/gv-fba307f1df9f.jpg"
+    },
+    {
+      "id": "gv-1797139450567",
+      "name": "Đào Tiên ",
+      "phone": "",
+      "avatarUrl": "images/gv-be172a1071cd.jpg"
+    },
+    {
+      "id": "kindy-3-1-gv-1",
+      "name": "Nguyễn Thị Hương Chi ",
+      "phone": "",
+      "avatarUrl": "images/gv-983086531374.jpg"
+    },
+    {
+      "id": "kindy-3-1-gv-2",
+      "name": "Ngô Thị Thúy ",
+      "phone": "",
+      "avatarUrl": "images/gv-4fed4375d968.jpg"
+    },
+    {
+      "id": "gv-1797139652355",
+      "name": "Trần Thị Hoàng Yến ",
+      "phone": "0915034016",
+      "avatarUrl": "images/gv-02b31aed5733.jpg"
+    },
+    {
+      "id": "gv-1797139655858",
+      "name": "Nguyễn Thế Vũ ",
+      "phone": "0889.900.332",
+      "avatarUrl": "images/gv-f31504d0d067.jpg"
+    },
+    {
+      "id": "gv-1797139664802",
+      "name": "Phạm Chí Thanh ",
+      "phone": "0935784767",
+      "avatarUrl": "images/gv-46df6ba27b2e.jpg"
+    },
+    {
+      "id": "kindy-3-2-gv-1",
+      "name": "Nguyễn Thái Khánh Hoàng ",
+      "phone": "0947241468",
+      "avatarUrl": "images/gv-f180ec751af3.jpg"
+    },
+    {
+      "id": "kindy-3-2-gv-2",
+      "name": "Hồ Thị Chinh ",
+      "phone": "",
+      "avatarUrl": "images/gv-63ec11d6822d.jpg"
+    },
+    {
+      "id": "gv-1797140376738",
+      "name": "Lê Ngọc Tuấn ",
+      "phone": "0981368845",
+      "avatarUrl": "images/gv-8b95bfcd0466.jpg"
+    },
+    {
+      "id": "kindy-4-1-gv-1",
+      "name": "Võ Thị Thu Hồng ",
+      "phone": "",
+      "avatarUrl": "images/gv-bdf4091a50f7.jpg"
+    },
+    {
+      "id": "kindy-4-1-gv-2",
+      "name": "Nguyễn Thị Hoài Thương ",
+      "phone": "0763.606.484",
+      "avatarUrl": "images/gv-45344c583dc7.jpg"
+    },
+    {
+      "id": "gv-1797141114606",
+      "name": "Nguyễn Thị Hằng Mơ",
+      "phone": "",
+      "avatarUrl": "images/gv-1a4f8b39d4bc.jpg"
+    },
+    {
+      "id": "gv-1797149442578",
+      "name": "Đỗ  Thị Huyền ",
+      "phone": "",
+      "avatarUrl": "images/gv-e1bd2967b950.jpg"
+    },
+    {
+      "id": "gv-1797149450230",
+      "name": "Trần Quang Nghĩa",
+      "phone": "0935.414.246",
+      "avatarUrl": "images/gv-ccdbf12a98dc.jpg"
+    },
+    {
+      "id": "kindy-4-2-gv-1",
+      "name": "Cao Thị Thủy",
+      "phone": "0384.423.737",
+      "avatarUrl": "images/gv-b88c88f757e4.jpg"
+    },
+    {
+      "id": "kindy-4-2-gv-2",
+      "name": "Hoàng Thị Diệu hảo ",
+      "phone": "",
+      "avatarUrl": "images/gv-8acacf70c27e.jpg"
+    },
+    {
+      "id": "gv-1797151124831",
+      "name": "Trần Thị Nguyên Hoa ",
+      "phone": "",
+      "avatarUrl": "images/gv-8a721ff49f17.jpg"
+    },
+    {
+      "id": "kindy-5-1-gv-1",
+      "name": "GV Chủ nhiệm 1 - KINDY 5.1",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "kindy-5-1-gv-2",
+      "name": "GV Chủ nhiệm 2 - KINDY 5.1",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "gv-3",
+      "name": "Đoàn Lệ Thủy",
+      "phone": "0702.466.440",
+      "avatarUrl": "images/gv-3.jpg"
+    },
+    {
+      "id": "gv-5",
+      "name": "Lê Tiến Duật",
+      "phone": "0935.128.767",
+      "avatarUrl": "images/gv-5.jpg"
+    },
+    {
+      "id": "lop-1a-gv-1",
+      "name": "GV Chủ nhiệm - 1A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-1a-gv-2",
+      "name": "GV Bộ môn 1 - 1A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-1a-gv-3",
+      "name": "GV Bộ môn 2 - 1A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-1a-gv-4",
+      "name": "GV Bộ môn 3 - 1A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-2a-gv-1",
+      "name": "GV Chủ nhiệm - 2A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-2a-gv-2",
+      "name": "GV Bộ môn 1 - 2A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-2a-gv-3",
+      "name": "GV Bộ môn 2 - 2A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-2a-gv-4",
+      "name": "GV Bộ môn 3 - 2A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3a-gv-1",
+      "name": "GV Chủ nhiệm - 3A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3a-gv-2",
+      "name": "GV Bộ môn 1 - 3A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3a-gv-3",
+      "name": "GV Bộ môn 2 - 3A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3a-gv-4",
+      "name": "GV Bộ môn 3 - 3A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3b-gv-1",
+      "name": "GV Chủ nhiệm - 3B",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3b-gv-2",
+      "name": "GV Bộ môn 1 - 3B",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3b-gv-3",
+      "name": "GV Bộ môn 2 - 3B",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-3b-gv-4",
+      "name": "GV Bộ môn 3 - 3B",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-4a-gv-1",
+      "name": "GV Chủ nhiệm - 4A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-4a-gv-2",
+      "name": "GV Bộ môn 1 - 4A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-4a-gv-3",
+      "name": "GV Bộ môn 2 - 4A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-4a-gv-4",
+      "name": "GV Bộ môn 3 - 4A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-5a-gv-1",
+      "name": "GV Chủ nhiệm - 5A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-5a-gv-2",
+      "name": "GV Bộ môn 1 - 5A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-5a-gv-3",
+      "name": "GV Bộ môn 2 - 5A",
+      "phone": "",
+      "avatarUrl": ""
+    },
+    {
+      "id": "lop-5a-gv-4",
+      "name": "GV Bộ môn 3 - 5A",
+      "phone": "",
+      "avatarUrl": ""
+    }
+  ]
 };
