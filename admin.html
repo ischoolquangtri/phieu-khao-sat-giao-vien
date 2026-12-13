@@ -207,14 +207,32 @@
       </div>
 
       <div class="modal-tabs">
-        <button type="button" class="modal-tab active" data-tab="teachers">Khối, Lớp & Giáo viên</button>
+        <button type="button" class="modal-tab active" data-tab="teachers">Danh sách giáo viên</button>
+        <button type="button" class="modal-tab" data-tab="classes">Lớp & Phân công</button>
         <button type="button" class="modal-tab" data-tab="criteria">Câu hỏi khảo sát</button>
         <button type="button" class="modal-tab" data-tab="general">Thông tin chung & Webhook</button>
         <button type="button" class="modal-tab" data-tab="responses">Phản hồi cục bộ (<span id="localRespCount">0</span>)</button>
       </div>
 
       <div class="modal-body">
+        <!-- Tab 1: Danh bạ giáo viên - tạo mỗi giáo viên MỘT lần, gán vào nhiều lớp -->
         <div class="tab-panel active" id="tab-teachers">
+          <div class="admin-help">
+            Tạo mỗi giáo viên <b>một lần duy nhất</b> (họ tên, SĐT, ảnh), sau đó bấm <b>"+ Gán vào lớp"</b> để chọn lớp, chức danh
+            và bộ câu hỏi (GV Chủ nhiệm / GV Bộ môn) cho từng lớp giáo viên đó đứng. Sửa họ tên, SĐT hoặc ảnh một lần là áp dụng cho mọi lớp.
+          </div>
+          <div class="panel-toolbar">
+            <span class="muted-text" id="adminDirCount">0 giáo viên</span>
+            <div class="dir-toolbar-right">
+              <input type="search" id="adminDirSearch" placeholder="Tìm theo tên hoặc SĐT..." autocomplete="off" />
+              <button type="button" class="btn btn-primary btn-sm" id="addDirTeacherBtn">+ Thêm giáo viên</button>
+            </div>
+          </div>
+          <div class="admin-teacher-list" id="adminDirList"></div>
+        </div>
+
+        <!-- Tab 2: Lớp & Phân công - chọn giáo viên có sẵn cho từng lớp, sắp xếp thứ tự hiển thị -->
+        <div class="tab-panel" id="tab-classes">
           <div class="admin-class-manager">
             <div class="admin-class-row">
               <div class="field">
@@ -237,10 +255,10 @@
           </div>
 
           <div class="panel-toolbar">
-            <span class="muted-text" id="adminTeacherToolbarTitle">Danh sách giáo viên của lớp</span>
-            <button type="button" class="btn btn-primary btn-sm" id="addTeacherBtn">+ Thêm giáo viên</button>
+            <span class="muted-text" id="adminTeacherToolbarTitle">Giáo viên được phân công vào lớp</span>
+            <button type="button" class="btn btn-primary btn-sm" id="addAssignBtn">+ Gán giáo viên</button>
           </div>
-          <div class="admin-teacher-list" id="adminTeacherList"></div>
+          <div class="admin-teacher-list" id="adminAssignList"></div>
         </div>
 
         <div class="tab-panel" id="tab-criteria">
@@ -269,7 +287,7 @@
             <textarea id="adminCriteriaSubject" class="criteria-textarea" rows="10"></textarea>
           </div>
           <div class="field" style="margin-top:10px;">
-            <small>Bộ câu hỏi chỉ áp dụng cho lớp đang chọn. Mỗi giáo viên được gắn "GV Chủ nhiệm" hoặc "GV Bộ môn" ở tab Khối, Lớp & Giáo viên. Bấm "Lưu &amp; đồng bộ GitHub" để áp dụng cho tất cả phụ huynh.</small>
+            <small>Bộ câu hỏi chỉ áp dụng cho lớp đang chọn. Mỗi lượt phân công giáo viên vào lớp được gắn "Bộ câu hỏi GV Chủ nhiệm" hoặc "GV Bộ môn" (ở tab Danh sách giáo viên hoặc Lớp & Phân công). Bấm "Lưu &amp; đồng bộ GitHub" để áp dụng cho tất cả phụ huynh.</small>
           </div>
         </div>
 
@@ -330,7 +348,7 @@
     // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
     (function () {
       var v = Math.floor(Date.now() / 60000);
-      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261221"><\/script>');
+      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261301"><\/script>');
     })();
   </script>
 </body>

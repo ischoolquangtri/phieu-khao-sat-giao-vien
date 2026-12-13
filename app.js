@@ -10,7 +10,108 @@
 
   const DEFAULT_CONFIG = structuredClone(window.SURVEY_CONFIG);
 
+  // ---------------- DANH BẠ GIÁO VIÊN + PHÂN CÔNG VÀO LỚP ----------------
+  // Mô hình dữ liệu:
+  //   config.teacherDirectory = [{ id, name, phone, avatarUrl }]            (mỗi giáo viên chỉ tạo MỘT lần)
+  //   lớp.assignments        = [{ teacherId, role, criteriaType, required }] (chức danh + bộ câu hỏi theo từng lớp)
+  //   lớp.teachers           = danh sách đã ghép sẵn lúc chạy (KHÔNG lưu vào config.js) để phần khảo sát/thống kê dùng.
+  function normalizeTeacherName(name) {
+    return String(name || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function guessCriteriaType(role) {
+    return /chủ nhiệm|gvcn/i.test(String(role || "")) ? "homeroom" : "subject";
+  }
+
+  function newTeacherId(used) {
+    let id;
+    do {
+      id = "gv-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    } while (used && used.has(id));
+    return id;
+  }
+
+  // Cấu hình cũ (mỗi lớp tự giữ mảng teachers) -> danh bạ + phân công. Gộp giáo viên trùng tên.
+  function migrateToTeacherDirectory(cfg) {
+    if (!cfg || !Array.isArray(cfg.gradeLevels)) return cfg;
+    if (!Array.isArray(cfg.teacherDirectory)) cfg.teacherDirectory = [];
+    const dir = cfg.teacherDirectory;
+    const byId = new Map(dir.map((t) => [t.id, t]));
+    const byName = new Map();
+    dir.forEach((t) => {
+      const k = normalizeTeacherName(t.name);
+      if (k && !byName.has(k)) byName.set(k, t);
+    });
+
+    cfg.gradeLevels.forEach((g) =>
+      (g.classes || []).forEach((cls) => {
+        if (Array.isArray(cls.assignments)) return;
+        const seen = new Set();
+        cls.assignments = [];
+        (Array.isArray(cls.teachers) ? cls.teachers : []).forEach((t) => {
+          if (!t || !String(t.name || "").trim()) return;
+          const key = normalizeTeacherName(t.name);
+          let entry = byName.get(key);
+          if (!entry) {
+            const id = t.id && !byId.has(t.id) ? t.id : newTeacherId(byId);
+            entry = { id, name: t.name, phone: t.phone || "", avatarUrl: t.avatarUrl || "" };
+            dir.push(entry);
+            byId.set(id, entry);
+            byName.set(key, entry);
+          } else {
+            if (!entry.phone && t.phone) entry.phone = t.phone;
+            if (!entry.avatarUrl && t.avatarUrl) entry.avatarUrl = t.avatarUrl;
+          }
+          if (seen.has(entry.id)) return; // một giáo viên chỉ có 1 phân công trong mỗi lớp
+          seen.add(entry.id);
+          cls.assignments.push({
+            teacherId: entry.id,
+            role: t.role || "",
+            criteriaType: t.criteriaType === "homeroom" ? "homeroom" : "subject",
+            required: t.required !== false
+          });
+        });
+      })
+    );
+    return cfg;
+  }
+
+  // Ghép phân công + danh bạ thành cls.teachers (cùng định dạng cũ nên mọi nơi khác không phải sửa).
+  function resolveClassTeachers(cfg) {
+    if (!cfg || !Array.isArray(cfg.gradeLevels)) return cfg;
+    const dirMap = new Map((cfg.teacherDirectory || []).map((t) => [t.id, t]));
+    cfg.gradeLevels.forEach((g) =>
+      (g.classes || []).forEach((cls) => {
+        const seen = new Set();
+        cls.teachers = (cls.assignments || [])
+          .map((a) => {
+            const t = a && dirMap.get(a.teacherId);
+            if (!t || seen.has(t.id)) return null;
+            seen.add(t.id);
+            return {
+              id: t.id,
+              name: t.name,
+              phone: t.phone || "",
+              avatarUrl: t.avatarUrl || "",
+              role: a.role || "",
+              criteriaType: a.criteriaType === "homeroom" ? "homeroom" : "subject",
+              required: a.required !== false
+            };
+          })
+          .filter(Boolean);
+      })
+    );
+    return cfg;
+  }
+
   function ensureGradeLevels(cfg) {
+    const out = ensureGradeLevelsBase(cfg);
+    migrateToTeacherDirectory(out);
+    resolveClassTeachers(out);
+    return out;
+  }
+
+  function ensureGradeLevelsBase(cfg) {
     if (!cfg) return structuredClone(DEFAULT_CONFIG);
     if (!Array.isArray(cfg.gradeLevels) || cfg.gradeLevels.length === 0) {
       cfg.gradeLevels = structuredClone(DEFAULT_CONFIG.gradeLevels || []);
@@ -64,6 +165,7 @@
     feedback: loadDraftFeedback(),
     lastSubmission: null,
     draftGradeLevels: [],
+    draftTeachers: [],
     adminGradeId: "",
     adminClassId: "",
     statsGradeFilter: "all",
@@ -847,6 +949,35 @@
     return g.classes.find((c) => c.id === state.adminClassId) || g.classes[0];
   }
 
+  function listDraftClasses() {
+    const out = [];
+    state.draftGradeLevels.forEach((g) => (g.classes || []).forEach((c) => out.push({ grade: g, cls: c })));
+    return out;
+  }
+
+  function getDraftTeacher(id) {
+    return state.draftTeachers.find((t) => t.id === id) || null;
+  }
+
+  function getDraftAssignments(cls) {
+    if (!cls) return [];
+    if (!Array.isArray(cls.assignments)) cls.assignments = [];
+    return cls.assignments;
+  }
+
+  function getTeacherAssignments(teacherId) {
+    const out = [];
+    listDraftClasses().forEach(({ grade, cls }) => {
+      const a = getDraftAssignments(cls).find((x) => x.teacherId === teacherId);
+      if (a) out.push({ grade, cls, a });
+    });
+    return out;
+  }
+
+  function teacherLabel(t) {
+    return (t && String(t.name || "").trim()) || "(chưa đặt tên)";
+  }
+
   function renderAdminClassSelectors() {
     const gradeSel = $("adminGradeSelect");
     const classSel = $("adminClassSelect");
@@ -867,7 +998,7 @@
 
     const classes = (activeGrade && activeGrade.classes) || [];
     classSel.innerHTML = classes
-      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.teachers.length} GV)</option>`)
+      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${getDraftAssignments(c).length} GV)</option>`)
       .join("");
 
     const activeClass = getDraftClass();
@@ -875,7 +1006,7 @@
       state.adminClassId = activeClass.id;
       classSel.value = activeClass.id;
       if (nameInput) nameInput.value = activeClass.name || "";
-      if (toolbarTitle) toolbarTitle.textContent = `Danh sách giáo viên của ${activeClass.name}`;
+      if (toolbarTitle) toolbarTitle.textContent = `Giáo viên được phân công vào ${activeClass.name}`;
     } else {
       if (nameInput) nameInput.value = "";
       if (toolbarTitle) toolbarTitle.textContent = "Chưa có lớp nào";
@@ -887,6 +1018,13 @@
 
   function fillAdminModal() {
     state.draftGradeLevels = structuredClone(config.gradeLevels || []);
+    state.draftGradeLevels.forEach((g) =>
+      (g.classes || []).forEach((c) => {
+        c.assignments = Array.isArray(c.assignments) ? c.assignments : [];
+        delete c.teachers; // bản ghép sẵn lúc chạy, không chỉnh trực tiếp
+      })
+    );
+    state.draftTeachers = structuredClone(config.teacherDirectory || []);
     state.adminGradeId = state.selectedGradeId || state.draftGradeLevels[0]?.id || "";
     state.adminClassId = state.selectedClassId || getDraftGrade()?.classes?.[0]?.id || "";
 
@@ -895,6 +1033,7 @@
     if ($("cfgClassName")) $("cfgClassName").value = getActiveClassName() || config.school.className || "";
     if ($("cfgTerm")) $("cfgTerm").value = config.school.term || "";
     if ($("cfgWebhookUrl")) $("cfgWebhookUrl").value = (config.submission && config.submission.webhookUrl) || "";
+    if ($("adminDirSearch")) $("adminDirSearch").value = "";
 
     renderAdminClassSelectors();
     renderAdminTeacherList();
@@ -923,26 +1062,71 @@
     if ($("adminModal")) $("adminModal").hidden = true;
   }
 
-  function renderAdminTeacherList() {
-    const list = $("adminTeacherList");
-    if (!list) return;
-    const activeClass = getDraftClass();
-    const teachers = activeClass ? activeClass.teachers : [];
+  function classOptionsHtml(selectedId, disabledIds) {
+    return state.draftGradeLevels
+      .map(
+        (g) =>
+          `<optgroup label="${escapeHtml(g.name)}">` +
+          (g.classes || [])
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? "selected" : ""} ${
+                  disabledIds && disabledIds.has(c.id) && c.id !== selectedId ? "disabled" : ""
+                }>${escapeHtml(c.name)}</option>`
+            )
+            .join("") +
+          `</optgroup>`
+      )
+      .join("");
+  }
 
-    if (teachers.length === 0) {
-      list.innerHTML = `<p class="muted-text">Lớp này chưa có giáo viên nào. Bấm "+ Thêm giáo viên" để tạo mới.</p>`;
+  function criteriaTypeOptionsHtml(value) {
+    return `<option value="homeroom" ${value === "homeroom" ? "selected" : ""}>Bộ câu hỏi GV Chủ nhiệm</option>
+            <option value="subject" ${value !== "homeroom" ? "selected" : ""}>Bộ câu hỏi GV Bộ môn</option>`;
+  }
+
+  // Một hàm gọi lại cả hai danh sách (danh bạ giáo viên + phân công của lớp đang chọn)
+  function renderAdminTeacherList() {
+    renderAdminDirectory();
+    renderAdminAssignList();
+  }
+
+  // ----- Tab "Danh sách giáo viên": tạo giáo viên một lần, rồi gán vào nhiều lớp -----
+  function renderAdminDirectory() {
+    const list = $("adminDirList");
+    if (!list) return;
+    const q = normalizeTeacherName($("adminDirSearch")?.value || "");
+    const all = state.draftTeachers;
+    if ($("adminDirCount")) $("adminDirCount").textContent = `${all.length} giáo viên`;
+
+    const shown = all.filter((t) => !q || normalizeTeacherName(t.name).includes(q) || String(t.phone || "").includes(q));
+    if (all.length === 0) {
+      list.innerHTML = `<p class="muted-text">Chưa có giáo viên nào. Bấm "+ Thêm giáo viên" để tạo mới.</p>`;
+      return;
+    }
+    if (shown.length === 0) {
+      list.innerHTML = `<p class="muted-text">Không tìm thấy giáo viên nào khớp "${escapeHtml($("adminDirSearch").value)}".</p>`;
       return;
     }
 
-    list.innerHTML = teachers
-      .map(
-        (t, idx) => `
-      <div class="admin-teacher-row" data-idx="${idx}">
+    list.innerHTML = shown
+      .map((t) => {
+        const assigns = getTeacherAssignments(t.id);
+        const takenClassIds = new Set(assigns.map((x) => x.cls.id));
+        const rows = assigns
+          .map(
+            ({ cls, a }) => `
+          <div class="assign-row" data-class-id="${escapeHtml(cls.id)}">
+            <select data-assign="class" title="Lớp">${classOptionsHtml(cls.id, takenClassIds)}</select>
+            <input type="text" data-assign="role" value="${escapeHtml(a.role)}" placeholder="Chức danh / bộ môn tại lớp này" />
+            <select data-assign="type" title="Bộ câu hỏi áp dụng">${criteriaTypeOptionsHtml(a.criteriaType)}</select>
+            <button type="button" class="mini-btn danger" data-action="unassign" title="Bỏ gán khỏi lớp này">✕</button>
+          </div>`
+          )
+          .join("");
+        return `
+      <div class="admin-teacher-row dir-row" data-id="${escapeHtml(t.id)}">
         <div class="admin-teacher-fields">
-          <div class="field">
-            <label>Chức danh / Bộ môn</label>
-            <input type="text" data-field="role" value="${escapeHtml(t.role)}" placeholder="VD: GV Chủ nhiệm" />
-          </div>
           <div class="field">
             <label>Họ và tên giáo viên</label>
             <input type="text" data-field="name" value="${escapeHtml(t.name)}" placeholder="VD: Nguyễn Văn A" />
@@ -962,15 +1146,75 @@
               </label>
             </div>
           </div>
+          <div class="field field-full">
+            <label>Phân công: đang đứng lớp tại ${assigns.length} lớp</label>
+            <div class="assign-list">${rows || `<p class="muted-text">Chưa gán vào lớp nào.</p>`}</div>
+            <div><button type="button" class="btn btn-secondary btn-sm" data-action="add-assign">+ Gán vào lớp</button></div>
+          </div>
+        </div>
+        <div class="admin-teacher-controls">
+          <button type="button" class="mini-btn danger" data-action="delete-teacher" title="Xóa giáo viên khỏi danh sách (và mọi lớp)">✕</button>
+        </div>
+      </div>`;
+      })
+      .join("");
+  }
+
+  // ----- Tab "Lớp & Phân công": chọn giáo viên đã có sẵn cho từng lớp, sắp xếp thứ tự hiển thị -----
+  function renderAdminAssignList() {
+    const list = $("adminAssignList");
+    if (!list) return;
+    const cls = getDraftClass();
+    if (!cls) {
+      list.innerHTML = `<p class="muted-text">Chưa có lớp nào.</p>`;
+      return;
+    }
+    const assigns = getDraftAssignments(cls);
+    if (assigns.length === 0) {
+      list.innerHTML = `<p class="muted-text">Lớp này chưa có giáo viên. Bấm "+ Gán giáo viên" để chọn từ danh sách giáo viên đã tạo.</p>`;
+      return;
+    }
+    const taken = new Set(assigns.map((a) => a.teacherId));
+
+    list.innerHTML = assigns
+      .map((a, idx) => {
+        const t = getDraftTeacher(a.teacherId);
+        const options = state.draftTeachers
+          .map(
+            (x) =>
+              `<option value="${escapeHtml(x.id)}" ${x.id === a.teacherId ? "selected" : ""} ${
+                taken.has(x.id) && x.id !== a.teacherId ? "disabled" : ""
+              }>${escapeHtml(teacherLabel(x))}</option>`
+          )
+          .join("");
+        return `
+      <div class="admin-teacher-row" data-idx="${idx}">
+        <div class="admin-teacher-fields">
+          <div class="field">
+            <label>Giáo viên</label>
+            <select data-assign="teacher">${options}</select>
+          </div>
+          <div class="field">
+            <label>Chức danh / Bộ môn tại lớp này</label>
+            <input type="text" data-assign="role" value="${escapeHtml(a.role)}" placeholder="VD: GV Chủ nhiệm" />
+          </div>
+          <div class="field">
+            <label>Bộ câu hỏi áp dụng</label>
+            <select data-assign="type">${criteriaTypeOptionsHtml(a.criteriaType)}</select>
+          </div>
+          <div class="field assign-meta">
+            <div class="avatar-preview-thumb">${renderTeacherAvatarImg(t)}</div>
+            <span class="muted-text">${escapeHtml((t && t.phone) || "Chưa có SĐT")}</span>
+            <label class="assign-required"><input type="checkbox" data-assign="required" ${a.required !== false ? "checked" : ""} /> Bắt buộc đánh giá</label>
+          </div>
         </div>
         <div class="admin-teacher-controls">
           <button type="button" class="mini-btn" data-action="up" title="Đưa lên" ${idx === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" class="mini-btn" data-action="down" title="Đưa xuống" ${idx === teachers.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" class="mini-btn danger" data-action="delete" title="Xóa">✕</button>
+          <button type="button" class="mini-btn" data-action="down" title="Đưa xuống" ${idx === assigns.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="mini-btn danger" data-action="unassign" title="Bỏ giáo viên này khỏi lớp (không xóa giáo viên)">✕</button>
         </div>
-      </div>
-    `
-      )
+      </div>`;
+      })
       .join("");
   }
 
@@ -1085,10 +1329,11 @@
     if (!activeClass) return;
     activeClass.name = e.target.value;
     const opt = $("adminClassSelect")?.querySelector(`option[value="${CSS.escape(activeClass.id)}"]`);
-    if (opt) opt.textContent = `${activeClass.name || "(Chưa đặt tên)"} (${activeClass.teachers.length} GV)`;
+    if (opt) opt.textContent = `${activeClass.name || "(Chưa đặt tên)"} (${getDraftAssignments(activeClass).length} GV)`;
     if ($("adminTeacherToolbarTitle")) {
-      $("adminTeacherToolbarTitle").textContent = `Danh sách giáo viên của ${activeClass.name || "lớp"}`;
+      $("adminTeacherToolbarTitle").textContent = `Giáo viên được phân công vào ${activeClass.name || "lớp"}`;
     }
+    renderAdminDirectory(); // tên lớp hiện trong ô chọn lớp ở tab Danh sách giáo viên
   });
 
   $("addClassBtn")?.addEventListener("click", () => {
@@ -1104,17 +1349,7 @@
         homeroom: [...(config.criteriaSets?.homeroom || [])],
         subject: [...(config.criteriaSets?.subject || [])]
       },
-      teachers: [
-        {
-          id: `gv-${Date.now()}`,
-          role: "GV Chủ nhiệm",
-          name: "Giáo viên Chủ nhiệm",
-          phone: "",
-          avatarUrl: "",
-          criteriaType: "homeroom",
-          required: true
-        }
-      ]
+      assignments: []
     });
     state.adminClassId = newId;
     renderAdminClassSelectors();
@@ -1163,85 +1398,214 @@
     });
   }
 
-  $("adminTeacherList")?.addEventListener("change", async (e) => {
-    if (!e.target.classList.contains("avatar-file-input")) return;
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const row = e.target.closest(".admin-teacher-row");
-    const activeClass = getDraftClass();
-    if (!row || !activeClass) return;
-    const idx = Number(row.dataset.idx);
-    try {
-      const dataUrl = await compressImageToDataUrl(file);
-      activeClass.teachers[idx].avatarUrl = dataUrl;
-      const textInput = row.querySelector('input[data-field="avatarUrl"]');
-      if (textInput) textInput.value = dataUrl;
-      const thumb = row.querySelector(".avatar-preview-thumb");
-      if (thumb) thumb.innerHTML = renderTeacherAvatarImg(activeClass.teachers[idx]);
-      showToast(`Đã tải ảnh cho ${activeClass.teachers[idx].name}! Bấm "Lưu thay đổi" để áp dụng.`);
-    } catch (err) {
-      console.error(err);
-      showToast("Không thể đọc file ảnh này.");
-    }
-  });
+  // ----- Sự kiện: danh bạ giáo viên -----
+  function refreshAfterAssignmentChange() {
+    renderAdminClassSelectors(); // cập nhật số GV ở ô chọn lớp
+    renderAdminTeacherList();
+  }
 
-  $("adminTeacherList")?.addEventListener("input", (e) => {
-    const row = e.target.closest(".admin-teacher-row");
-    const activeClass = getDraftClass();
-    if (!row || !activeClass) return;
-    const idx = Number(row.dataset.idx);
-    const field = e.target.dataset.field;
-    if (field && activeClass.teachers[idx]) {
-      activeClass.teachers[idx][field] = e.target.value;
-      if (field === "role") {
-        activeClass.teachers[idx].criteriaType = /chủ nhiệm|gvcn/i.test(e.target.value) ? "homeroom" : "subject";
+  $("adminDirSearch")?.addEventListener("input", renderAdminDirectory);
+
+  $("adminDirList")?.addEventListener("change", async (e) => {
+    const row = e.target.closest(".dir-row");
+    if (!row) return;
+    const teacher = getDraftTeacher(row.dataset.id);
+    if (!teacher) return;
+
+    if (e.target.classList.contains("avatar-file-input")) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file);
+        teacher.avatarUrl = dataUrl;
+        const textInput = row.querySelector('input[data-field="avatarUrl"]');
+        if (textInput) textInput.value = dataUrl;
+        const thumb = row.querySelector(".avatar-preview-thumb");
+        if (thumb) thumb.innerHTML = renderTeacherAvatarImg(teacher);
+        showToast(`Đã tải ảnh cho ${teacherLabel(teacher)}! Ảnh áp dụng cho mọi lớp của giáo viên này.`);
+      } catch (err) {
+        console.error(err);
+        showToast("Không thể đọc file ảnh này.");
       }
+      return;
+    }
+
+    const assignRow = e.target.closest(".assign-row");
+    if (!assignRow) return;
+    const oldClassId = assignRow.dataset.classId;
+    const oldEntry = listDraftClasses().find((x) => x.cls.id === oldClassId);
+    if (!oldEntry) return;
+    const aIdx = getDraftAssignments(oldEntry.cls).findIndex((x) => x.teacherId === teacher.id);
+    if (aIdx === -1) return;
+    const a = getDraftAssignments(oldEntry.cls)[aIdx];
+
+    if (e.target.dataset.assign === "type") {
+      a.criteriaType = e.target.value === "homeroom" ? "homeroom" : "subject";
+    } else if (e.target.dataset.assign === "class") {
+      const target = listDraftClasses().find((x) => x.cls.id === e.target.value);
+      if (!target || target.cls.id === oldClassId) return;
+      if (getDraftAssignments(target.cls).some((x) => x.teacherId === teacher.id)) {
+        showToast("Giáo viên này đã được gán vào lớp đó.");
+        renderAdminDirectory();
+        return;
+      }
+      getDraftAssignments(oldEntry.cls).splice(aIdx, 1);
+      getDraftAssignments(target.cls).push(a);
+      refreshAfterAssignmentChange();
     }
   });
 
-  $("adminTeacherList")?.addEventListener("click", (e) => {
+  $("adminDirList")?.addEventListener("input", (e) => {
+    const row = e.target.closest(".dir-row");
+    if (!row) return;
+    const teacher = getDraftTeacher(row.dataset.id);
+    if (!teacher) return;
+
+    const field = e.target.dataset.field;
+    if (field) {
+      teacher[field] = e.target.value;
+      if (field === "avatarUrl") {
+        const thumb = row.querySelector(".avatar-preview-thumb");
+        if (thumb) thumb.innerHTML = renderTeacherAvatarImg(teacher);
+      }
+      return;
+    }
+
+    if (e.target.dataset.assign === "role") {
+      const assignRow = e.target.closest(".assign-row");
+      const entry = listDraftClasses().find((x) => x.cls.id === assignRow?.dataset.classId);
+      const a = entry && getDraftAssignments(entry.cls).find((x) => x.teacherId === teacher.id);
+      if (!a) return;
+      a.role = e.target.value;
+      a.criteriaType = guessCriteriaType(a.role); // tự gợi ý bộ câu hỏi theo chức danh, vẫn chỉnh tay được
+      const typeSel = assignRow.querySelector('select[data-assign="type"]');
+      if (typeSel) typeSel.value = a.criteriaType;
+    }
+  });
+
+  $("adminDirList")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]");
-    const activeClass = getDraftClass();
-    if (!btn || !activeClass) return;
-    const row = btn.closest(".admin-teacher-row");
-    const idx = Number(row.dataset.idx);
+    const row = btn && btn.closest(".dir-row");
+    if (!btn || !row) return;
+    const teacher = getDraftTeacher(row.dataset.id);
+    if (!teacher) return;
+    const action = btn.dataset.action;
+
+    if (action === "unassign") {
+      const classId = btn.closest(".assign-row")?.dataset.classId;
+      const entry = listDraftClasses().find((x) => x.cls.id === classId);
+      if (!entry) return;
+      entry.cls.assignments = getDraftAssignments(entry.cls).filter((x) => x.teacherId !== teacher.id);
+      refreshAfterAssignmentChange();
+    } else if (action === "add-assign") {
+      const taken = new Set(getTeacherAssignments(teacher.id).map((x) => x.cls.id));
+      const all = listDraftClasses();
+      const target = all.find((x) => x.cls.id === state.adminClassId && !taken.has(x.cls.id)) || all.find((x) => !taken.has(x.cls.id));
+      if (!target) {
+        showToast("Giáo viên này đã được gán vào tất cả các lớp.");
+        return;
+      }
+      getDraftAssignments(target.cls).push({ teacherId: teacher.id, role: "GV Bộ môn", criteriaType: "subject", required: true });
+      refreshAfterAssignmentChange();
+      showToast(`Đã gán ${teacherLabel(teacher)} vào ${target.cls.name}. Hãy chọn lớp, chức danh và bộ câu hỏi ở dòng vừa thêm.`);
+    } else if (action === "delete-teacher") {
+      const n = getTeacherAssignments(teacher.id).length;
+      const msg = n
+        ? `Xóa "${teacherLabel(teacher)}" khỏi danh sách? Giáo viên này sẽ bị bỏ khỏi ${n} lớp đang được gán.`
+        : `Xóa "${teacherLabel(teacher)}" khỏi danh sách?`;
+      if (!window.confirm(msg)) return;
+      state.draftTeachers = state.draftTeachers.filter((t) => t.id !== teacher.id);
+      listDraftClasses().forEach(({ cls }) => {
+        cls.assignments = getDraftAssignments(cls).filter((x) => x.teacherId !== teacher.id);
+      });
+      refreshAfterAssignmentChange();
+    }
+  });
+
+  $("addDirTeacherBtn")?.addEventListener("click", () => {
+    const used = new Set(state.draftTeachers.map((t) => t.id));
+    const t = { id: newTeacherId(used), name: "", phone: "", avatarUrl: "" };
+    state.draftTeachers.push(t);
+    if ($("adminDirSearch")) $("adminDirSearch").value = "";
+    renderAdminDirectory();
+    const row = $("adminDirList")?.querySelector(`.dir-row[data-id="${CSS.escape(t.id)}"]`);
+    row?.scrollIntoView({ behavior: "smooth", block: "center" });
+    row?.querySelector('input[data-field="name"]')?.focus();
+  });
+
+  // ----- Sự kiện: phân công của lớp đang chọn -----
+  $("adminAssignList")?.addEventListener("change", (e) => {
+    const row = e.target.closest(".admin-teacher-row");
+    const cls = getDraftClass();
+    if (!row || !cls) return;
+    const a = getDraftAssignments(cls)[Number(row.dataset.idx)];
+    if (!a) return;
+    const kind = e.target.dataset.assign;
+    if (kind === "teacher") {
+      if (getDraftAssignments(cls).some((x, i) => i !== Number(row.dataset.idx) && x.teacherId === e.target.value)) {
+        showToast("Giáo viên này đã có trong lớp.");
+        renderAdminAssignList();
+        return;
+      }
+      a.teacherId = e.target.value;
+      renderAdminAssignList();
+    } else if (kind === "type") {
+      a.criteriaType = e.target.value === "homeroom" ? "homeroom" : "subject";
+    } else if (kind === "required") {
+      a.required = e.target.checked;
+    }
+  });
+
+  $("adminAssignList")?.addEventListener("input", (e) => {
+    if (e.target.dataset.assign !== "role") return;
+    const row = e.target.closest(".admin-teacher-row");
+    const cls = getDraftClass();
+    if (!row || !cls) return;
+    const a = getDraftAssignments(cls)[Number(row.dataset.idx)];
+    if (!a) return;
+    a.role = e.target.value;
+    a.criteriaType = guessCriteriaType(a.role); // tự gợi ý bộ câu hỏi theo chức danh, vẫn chỉnh tay được
+    const typeSel = row.querySelector('select[data-assign="type"]');
+    if (typeSel) typeSel.value = a.criteriaType;
+  });
+
+  $("adminAssignList")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    const cls = getDraftClass();
+    if (!btn || !cls) return;
+    const idx = Number(btn.closest(".admin-teacher-row").dataset.idx);
+    const list = getDraftAssignments(cls);
     const action = btn.dataset.action;
 
     if (action === "up" && idx > 0) {
-      [activeClass.teachers[idx - 1], activeClass.teachers[idx]] = [
-        activeClass.teachers[idx],
-        activeClass.teachers[idx - 1]
-      ];
-      renderAdminTeacherList();
-    } else if (action === "down" && idx < activeClass.teachers.length - 1) {
-      [activeClass.teachers[idx + 1], activeClass.teachers[idx]] = [
-        activeClass.teachers[idx],
-        activeClass.teachers[idx + 1]
-      ];
-      renderAdminTeacherList();
-    } else if (action === "delete") {
-      activeClass.teachers.splice(idx, 1);
-      renderAdminClassSelectors();
-      renderAdminTeacherList();
+      [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+      renderAdminAssignList();
+    } else if (action === "down" && idx < list.length - 1) {
+      [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+      renderAdminAssignList();
+    } else if (action === "unassign") {
+      list.splice(idx, 1);
+      refreshAfterAssignmentChange();
     }
   });
 
-  $("addTeacherBtn")?.addEventListener("click", () => {
-    const activeClass = getDraftClass();
-    if (!activeClass) return;
-    activeClass.teachers.push({
-      id: "gv-" + Date.now(),
-      role: "GV Bộ môn",
-      name: "Giáo viên mới",
-      phone: "",
-      avatarUrl: "",
-      criteriaType: "subject",
-      required: true
-    });
-    renderAdminClassSelectors();
-    renderAdminTeacherList();
-    const list = $("adminTeacherList");
-    list.lastElementChild?.scrollIntoView({ behavior: "smooth" });
+  $("addAssignBtn")?.addEventListener("click", () => {
+    const cls = getDraftClass();
+    if (!cls) return;
+    const list = getDraftAssignments(cls);
+    const taken = new Set(list.map((a) => a.teacherId));
+    const next = state.draftTeachers.find((t) => String(t.name || "").trim() && !taken.has(t.id));
+    if (!next) {
+      showToast(
+        state.draftTeachers.length === 0
+          ? 'Chưa có giáo viên nào. Hãy tạo giáo viên ở tab "Danh sách giáo viên" trước.'
+          : "Tất cả giáo viên đã có trong lớp này. Hãy tạo thêm giáo viên ở tab \"Danh sách giáo viên\"."
+      );
+      return;
+    }
+    list.push({ teacherId: next.id, role: "GV Bộ môn", criteriaType: "subject", required: true });
+    refreshAfterAssignmentChange();
+    $("adminAssignList")?.lastElementChild?.scrollIntoView({ behavior: "smooth" });
   });
 
   function renderLocalResponses() {
@@ -1293,25 +1657,49 @@
     updated.submission = updated.submission || {};
     updated.submission.webhookUrl = $("cfgWebhookUrl")?.value.trim() || "";
 
+    // Danh bạ giáo viên: bỏ dòng chưa nhập tên
+    const directory = state.draftTeachers
+      .filter((t) => String(t.name || "").trim() !== "")
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        phone: t.phone || "",
+        avatarUrl: t.avatarUrl || ""
+      }));
+    const validIds = new Set(directory.map((t) => t.id));
+
     const cleanedGrades = structuredClone(state.draftGradeLevels).map((g) => ({
       ...g,
-      classes: (g.classes || []).map((c) => ({
-        ...c,
-        name: (c.name || "").trim() || "Lớp chưa đặt tên",
-        criteria: {
-          homeroom: cleanCriteriaList(c.criteria?.homeroom),
-          subject: cleanCriteriaList(c.criteria?.subject)
-        },
-        teachers: (c.teachers || []).filter((t) => (t.name || "").trim() !== "")
-      }))
+      classes: (g.classes || []).map((c) => {
+        const seen = new Set();
+        const assignments = (c.assignments || [])
+          .filter((a) => a && validIds.has(a.teacherId) && !seen.has(a.teacherId) && seen.add(a.teacherId))
+          .map((a) => ({
+            teacherId: a.teacherId,
+            role: a.role || "",
+            criteriaType: a.criteriaType === "homeroom" ? "homeroom" : "subject",
+            required: a.required !== false
+          }));
+        const cleaned = {
+          ...c,
+          name: (c.name || "").trim() || "Lớp chưa đặt tên",
+          criteria: {
+            homeroom: cleanCriteriaList(c.criteria?.homeroom),
+            subject: cleanCriteriaList(c.criteria?.subject)
+          },
+          assignments
+        };
+        delete cleaned.teachers; // bản ghép sẵn lúc chạy, không lưu vào config.js
+        return cleaned;
+      })
     }));
 
+    updated.configVersion = Math.max(5, Number(updated.configVersion) || 0);
+    updated.teacherDirectory = directory;
     updated.gradeLevels = cleanedGrades;
+    delete updated.teachers; // danh sách giáo viên trùng lặp kiểu cũ
     const defaultCls = cleanedGrades[0]?.classes?.[0];
-    if (defaultCls) {
-      updated.school.className = defaultCls.name;
-      updated.teachers = structuredClone(defaultCls.teachers);
-    }
+    if (defaultCls) updated.school.className = defaultCls.name;
     return updated;
   }
 
@@ -1646,6 +2034,7 @@
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       tab.classList.add("active");
       $(`tab-${tab.dataset.tab}`)?.classList.add("active");
+      if (tab.dataset.tab === "teachers" || tab.dataset.tab === "classes") renderAdminTeacherList();
     });
   });
 
@@ -1902,7 +2291,15 @@
     const allowed = getStatsScopeClassNames();
     const records = new Map(); // key: tên giáo viên -> Map(lớp -> {count, sum})
 
+    // Gộp các cách viết khác nhau (thừa dấu cách, hoa/thường) của cùng một giáo viên về tên trong danh bạ.
+    const canonicalByNorm = new Map();
+    (config.teacherDirectory || []).forEach((t) => {
+      const k = normalizeTeacherName(t.name);
+      if (k && !canonicalByNorm.has(k)) canonicalByNorm.set(k, t.name);
+    });
+
     function add(teacherName, className, count, sum) {
+      if (teacherName) teacherName = canonicalByNorm.get(normalizeTeacherName(teacherName)) || teacherName;
       if (!teacherName || !count) return;
       if (!records.has(teacherName)) records.set(teacherName, new Map());
       const byClass = records.get(teacherName);
@@ -2401,7 +2798,7 @@
     switchView("stats");
     loadAndRenderStats();
   } else if (params.get("admin") === "1") {
-    openAdminModal();
+    window.location.replace("admin.html?edit=1");
   } else if (params.get("stats") === "1") {
     switchView("stats");
     loadAndRenderStats();

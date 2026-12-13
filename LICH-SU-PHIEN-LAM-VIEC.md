@@ -141,3 +141,14 @@ Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
 - **`app.js`:** bản lưu cục bộ chỉ được ưu tiên khi `configRevision` mới hơn `config.js` (khoảng 1–2 phút sau khi lưu, lúc Pages chưa kịp deploy). `index.html` và `admin.html` nạp `config.js?v=<phút>` để không bị cache cũ.
 - **Cần làm một lần:** xem [HUONG-DAN-DONG-BO-GITHUB.md](./HUONG-DAN-DONG-BO-GITHUB.md) (tạo token, dán lại `google-apps-script.gs`, khai báo Script properties, chạy `kiemTraKetNoiGitHub`, Deploy phiên bản mới).
 
+
+
+---
+
+## Cập nhật 13/12/2026 - Danh bạ giáo viên dùng chung + phân công vào lớp
+- **Vấn đề:** mỗi lớp giữ mảng `teachers` riêng nên giáo viên dạy nhiều lớp phải tạo lại ở từng lớp (dữ liệu trùng, ảnh/SĐT lệch nhau, dễ chọn nhầm bộ câu hỏi).
+- **Mô hình mới (`configVersion: 5`):** `config.teacherDirectory = [{id, name, phone, avatarUrl}]`; mỗi lớp có `assignments = [{teacherId, role, criteriaType, required}]`. `criteriaType` (`homeroom`/`subject`) quyết định bộ câu hỏi lấy từ `cls.criteria` của lớp đó. Một giáo viên chỉ có 1 phân công trong mỗi lớp (vì đáp án được lưu theo `teacher.id` trong từng lớp).
+- **`app.js`:** `ensureGradeLevels()` tự chuyển cấu hình cũ sang mô hình mới (`migrateToTeacherDirectory`, gộp theo tên không phân biệt dấu cách thừa/hoa thường) rồi ghép `cls.teachers` lúc chạy (`resolveClassTeachers`) nên phần khảo sát, thống kê, payload gửi Google Sheets giữ nguyên định dạng cũ (`id/name/role/phone/criteriaType`). `cls.teachers` và `config.teachers` KHÔNG còn được ghi vào `config.js`. Thống kê gộp tên cũ khác dấu cách về tên trong danh bạ (`canonicalByNorm`).
+- **`admin.html`:** tab mới **Danh sách giáo viên** (tạo, tìm, xóa, ảnh, gán vào nhiều lớp) và **Lớp & Phân công** (chọn giáo viên có sẵn, chức danh, bộ câu hỏi, bắt buộc, sắp xếp thứ tự). Đổi chức danh tự gợi ý bộ câu hỏi (có chữ "chủ nhiệm"/"GVCN" -> Chủ nhiệm), vẫn chỉnh tay được.
+- **`index.html`:** bỏ khung chỉnh sửa cũ không còn dùng; `index.html?admin=1` chuyển sang `admin.html?edit=1`.
+- **Không cần đổi `google-apps-script.gs`** (chỉ kiểm tra có `school` + `gradeLevels`).
