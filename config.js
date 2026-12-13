@@ -8,13 +8,13 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 4,
-  "configRevision": 1797151096540,
+  "configRevision": 1797152079588,
   "school": {
-    "name": "Hệ thống trường Hội nhập Quốc tế iSchool",
+    "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
     "title": "PHIẾU KHẢO SÁT ĐỘ HÀI LÒNG CỦA PHỤ HUYNH VỀ GIÁO VIÊN",
     "className": "LỚP SUNSHINE 1",
-    "term": "HKI • NĂM HỌC 2023 - 2024",
+    "term": "HKI • NĂM HỌC 2026 - 2027",
     "logoText": "iS",
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
@@ -1337,6 +1337,6 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-13T08:38:16.540Z"
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-13T08:54:39.588Z"
 };
