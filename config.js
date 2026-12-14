@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797225872277,
+  "configRevision": 1797225965989,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -1051,6 +1051,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Tin học",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-1797149273447",
+              "role": "GV Aerobic",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1353,7 +1359,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T05:24:32.277Z",
+  "configUpdatedAt": "2026-12-14T05:26:05.989Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
