@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797217253385,
+  "configRevision": 1797219873464,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -957,26 +957,62 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "lop-3a-gv-2",
-              "role": "GV Bộ môn",
+              "teacherId": "lop-2a-gv-2",
+              "role": "GV Tiểu học",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "lop-3a-gv-3",
-              "role": "GV Bộ môn",
+              "teacherId": "gv-1797139403550",
+              "role": "GV Tiếng Anh NNN",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "lop-3a-gv-4",
-              "role": "GV Bộ môn",
+              "teacherId": "gv-1797139655858",
+              "role": "GV Âm nhạc",
               "criteriaType": "subject",
               "required": true
             },
             {
               "teacherId": "gv-mxlnalzrhqcw",
               "role": "GV Bộ môn Tiếng Anh ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797149277588",
+              "role": "GV Thể dục",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139664802",
+              "role": "GV Thể dục",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797140376738",
+              "role": "GV Thể dục",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxmna1ld725e",
+              "role": "GV Giáo dục cảm xúc",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139652355",
+              "role": "GV Mỹ thuật",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "sunshine-1-gv-2",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             }
@@ -1227,7 +1263,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T03:00:53.385Z",
+  "configUpdatedAt": "2026-12-14T03:44:33.464Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
