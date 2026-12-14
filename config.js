@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797241624646,
+  "configRevision": 1797243124570,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -200,7 +200,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             }
@@ -699,14 +699,14 @@ window.SURVEY_CONFIG = {
             "subject": [
               "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
               "Giao tiếp, ứng xử với học sinh một cách mẫu mực, ân cần, tình cảm, tôn trọng, công bằng.",
-              "Tạo mối quan hệ thân thiện giữa thầy và trò.",
+              "Tạo mối quan hệ thân thiện giữa giáo viên và học sinh.",
               "Môi trường giáo dục thân thiện, luôn sáng tạo, học sinh ham học, yêu thích trường, lớp.",
               "Tổ chức các hoạt động học tập trong lớp, ngoài trời đa dạng, phong phú, luôn tạo hứng khởi cho các em trong quá trình học (PH cảm nhận qua HS).",
               "Giáo viên áp dụng công nghệ thông tin vào giảng dạy và học tập một cách có hiệu quả (PH cảm nhận qua học sinh).",
               "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
               "Phối hợp GVCN tổ chức cho học sinh tham gia chương trình ngoại khóa hiệu quả.",
               "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
+              "Phối hợp với Phụ huynh nhắc nhở học sinh rèn luyện ý thức học tập, lễ phép."
             ]
           },
           "assignments": [
@@ -768,7 +768,7 @@ window.SURVEY_CONFIG = {
       "classes": [
         {
           "id": "lop-1a",
-          "name": "LỚP 4B",
+          "name": "LỚP 1A",
           "criteria": {
             "homeroom": [
               "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
@@ -797,14 +797,26 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
-              "teacherId": "gv-mxmk5s9ae2o6",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
+              "teacherId": "lop-1a-gv-1",
+              "role": "GV Chủ nhiệm",
+              "criteriaType": "homeroom",
               "required": true
             },
             {
               "teacherId": "lop-1a-gv-2",
               "role": "GV Bộ môn Tiếng Anh ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-3",
+              "role": "GV Bộ môn Tiếng Trung",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-4",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
@@ -815,56 +827,8 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-mxmnc747f6iy",
+              "teacherId": "gv-1797139655858",
               "role": "GV Bộ môn Âm nhạc ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-4a-gv-1",
-              "role": "GV Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-4",
-              "role": "GV Tin/AI",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Giáo dục cảm xúc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149273447",
-              "role": "GV Aerobic",
               "criteriaType": "subject",
               "required": true
             }
@@ -907,6 +871,18 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
+              "teacherId": "lop-2a-gv-2",
+              "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "lop-2a-gv-3",
+              "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
               "teacherId": "lop-2a-gv-4",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
@@ -927,36 +903,6 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "gv-1797139403550",
               "role": "GV Bộ môn Tiếng Anh ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-2",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Bộ môn GDCX",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmnc747f6iy",
-              "role": "GV Bộ môn Âm Nhạc ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             }
@@ -999,74 +945,20 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "lop-2a-gv-2",
-              "role": "GV Tiểu học",
+              "teacherId": "lop-3a-gv-2",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "gv-1797139403550",
-              "role": "GV Bộ môn Tiếng Anh",
+              "teacherId": "lop-3a-gv-3",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "gv-1797139655858",
-              "role": "GV Âm nhạc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxlnalzrhqcw",
-              "role": "GV Bộ môn Tiếng Anh ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Giáo dục cảm xúc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-4",
-              "role": "GV Tin học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149273447",
-              "role": "GV Aerobic",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-3",
-              "role": "GV Tiểu học",
+              "teacherId": "lop-3a-gv-4",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             }
@@ -1159,80 +1051,26 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
-              "teacherId": "gv-mxmk5s9ae2o6",
+              "teacherId": "lop-4a-gv-1",
               "role": "GV Chủ nhiệm",
               "criteriaType": "homeroom",
               "required": true
             },
             {
-              "teacherId": "gv-1797153091027",
-              "role": "GV Tiếng Anh NNN",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmnc747f6iy",
-              "role": "GV Âm nhạc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-2",
+              "teacherId": "lop-4a-gv-2",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
+              "teacherId": "lop-4a-gv-3",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "lop-2a-gv-2",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-4",
-              "role": "GV Tin/AI",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149273447",
-              "role": "GV Aerobic",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-3",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Giáo dục cảm xúc",
+              "teacherId": "lop-4a-gv-4",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             }
@@ -1275,148 +1113,20 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "gv-mxlnalzrhqcw",
-              "role": "GV Bộ môn Tiếng Anh ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-2",
+              "teacherId": "lop-5a-gv-2",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797140376738",
+              "teacherId": "lop-5a-gv-3",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             },
             {
-              "teacherId": "lop-1a-gv-4",
-              "role": "GV Tin/AI",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-2",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-3",
-              "role": "GV Tiểu học",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Giáo dục cảm xúc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139655858",
-              "role": "GV Âm nhạc",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139403550",
-              "role": "GV Bộ môn Tiếng Anh",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149273447",
-              "role": "GV Aerobic",
-              "criteriaType": "subject",
-              "required": true
-            }
-          ]
-        },
-        {
-          "id": "tieu-hoc-lop-1797213386747",
-          "name": "Lớp 1A",
-          "criteria": {
-            "homeroom": [
-              "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
-              "Giao tiếp, ứng xử với học sinh một cách mẫu mực, ân cần, tình cảm, tôn trọng, công bằng; đồng thời tạo mối quan hệ thân thiện giữa thầy và trò.",
-              "Tổ chức tốt giờ ăn, giờ ngủ khiến học sinh ăn ngon miệng, ngủ sâu giấc, vệ sinh cá nhân tốt.",
-              "Môi trường giáo dục thân thiện, luôn sáng tạo, học sinh ham học, yêu thích trường, lớp.",
-              "Tổ chức các hoạt động học tập trong lớp, ngoài trời đa dạng, phong phú, luôn tạo hứng khởi cho các em trong quá trình học (PH cảm nhận qua HS).",
-              "Giáo viên áp dụng công nghệ thông tin vào giảng dạy và học tập một cách có hiệu quả (PH cảm nhận qua học sinh).",
-              "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
-              "Tổ chức cho học sinh tham gia chương trình tham quan dã ngoại đầy đủ, có hiệu quả.",
-              "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Học sinh ra về đầu tóc, đồ dùng sắp xếp gọn gàng; duy trì kỹ năng chào thầy cô giáo (trước khi ra về) và quý bậc ông, bà, bố, mẹ (khi đến đón trẻ)."
-            ],
-            "subject": [
-              "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
-              "Giao tiếp, ứng xử với học sinh một cách mẫu mực, ân cần, tình cảm, tôn trọng, công bằng.",
-              "Tạo mối quan hệ thân thiện giữa thầy và trò.",
-              "Môi trường giáo dục thân thiện, luôn sáng tạo, học sinh ham học, yêu thích trường, lớp.",
-              "Tổ chức các hoạt động học tập trong lớp, ngoài trời đa dạng, phong phú, luôn tạo hứng khởi cho các em trong quá trình học (PH cảm nhận qua HS).",
-              "Giáo viên áp dụng công nghệ thông tin vào giảng dạy và học tập một cách có hiệu quả (PH cảm nhận qua học sinh).",
-              "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
-              "Phối hợp GVCN tổ chức cho học sinh tham gia chương trình ngoại khóa hiệu quả.",
-              "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
-            ]
-          },
-          "assignments": [
-            {
-              "teacherId": "lop-1a-gv-1",
-              "role": "GV Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
-              "teacherId": "lop-2a-gv-2",
-              "role": "GV Phó Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmna1ld725e",
-              "role": "GV Bộ môn GDCX",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-3",
-              "role": "GV Tiếng Trung",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn Thể Dục",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-1797139664802",
-              "role": "GV Bộ môn Thể Dục ",
+              "teacherId": "lop-5a-gv-4",
+              "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
             }
@@ -1431,7 +1141,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T09:47:04.646Z",
+  "configUpdatedAt": "2026-12-14T10:12:04.570Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1449,7 +1159,7 @@ window.SURVEY_CONFIG = {
       "id": "sunshine-1-gv-3",
       "name": "Dương Thị Minh Thủy ",
       "phone": "0915043957",
-      "avatarUrl": "images/gv-d112f22b85e5.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "gv-1797139180281",
@@ -1639,27 +1349,27 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-1a-gv-4",
-      "name": "Trần Ngọc Khánh Quỳnh",
+      "name": "GV Bộ môn 3 - 1A",
       "phone": "",
-      "avatarUrl": "images/gv-5d582fae3ee0.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-2a-gv-1",
-      "name": "Trần Thị Huyền",
+      "name": "GV Chủ nhiệm - 2A",
       "phone": "",
-      "avatarUrl": "images/gv-88b09b881f90.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-2a-gv-2",
-      "name": "Trần Thị Quỳnh",
+      "name": "GV Bộ môn 1 - 2A",
       "phone": "",
-      "avatarUrl": "images/gv-e3bfef85c595.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-2a-gv-3",
-      "name": "Trần Thị  Thanh Bình",
+      "name": "GV Bộ môn 2 - 2A",
       "phone": "",
-      "avatarUrl": "images/gv-10ee3167f06c.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-2a-gv-4",
@@ -1669,9 +1379,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-3a-gv-1",
-      "name": "Võ Thị Thuý Hương",
+      "name": "GV Chủ nhiệm - 3A",
       "phone": "",
-      "avatarUrl": "images/gv-1922e4529ebd.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-3a-gv-2",
@@ -1717,9 +1427,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-4a-gv-1",
-      "name": "Hoàng Thị Ngọc Nhung",
+      "name": "GV Chủ nhiệm - 4A",
       "phone": "",
-      "avatarUrl": "images/gv-5c2b62128af2.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-4a-gv-2",
@@ -1741,9 +1451,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-5a-gv-1",
-      "name": "Phạm Thị  Lệ Quyên",
+      "name": "GV Chủ nhiệm - 5A",
       "phone": "",
-      "avatarUrl": "images/gv-4c5c3fc76f02.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-5a-gv-2",
@@ -1779,31 +1489,7 @@ window.SURVEY_CONFIG = {
       "id": "gv-mxlnalzrhqcw",
       "name": "Lê Cảnh Thúy Phương ",
       "phone": "",
-      "avatarUrl": "images/gv-bd667d8b5386.jpg"
-    },
-    {
-      "id": "gv-mxmk5s9ae2o6",
-      "name": "Hoàng Thị Loan",
-      "phone": "",
-      "avatarUrl": "images/gv-b0584ed0d12e.jpg"
-    },
-    {
-      "id": "gv-mxmlge44ig5a",
-      "name": "Phạm Thị Lệ Quyên",
-      "phone": "",
-      "avatarUrl": "images/gv-4c5c3fc76f02.jpg"
-    },
-    {
-      "id": "gv-mxmna1ld725e",
-      "name": "Nguyễn Thị Thùy Linh ",
-      "phone": "",
-      "avatarUrl": "images/gv-07d010054fdd.jpg"
-    },
-    {
-      "id": "gv-mxmnc747f6iy",
-      "name": "Nguyễn Văn Thuấn ",
-      "phone": "",
-      "avatarUrl": "images/gv-8e979dac5ca9.jpg"
+      "avatarUrl": ""
     }
   ]
 };
