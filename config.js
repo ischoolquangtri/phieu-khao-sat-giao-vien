@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797259863715,
+  "configRevision": 1797259979480,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -718,7 +718,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797139652355",
-              "role": "GV Bộ môn",
+              "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
             },
@@ -828,7 +828,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
+              "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
             },
@@ -959,6 +959,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Aerobic",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-1797139652355",
+              "role": "GV Bộ môn Mỹ Thuật ",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1048,7 +1054,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
+              "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1184,7 +1190,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
+              "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1336,7 +1342,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797139652355",
-              "role": "GV Mỹ thuật",
+              "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1443,6 +1449,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-1797139652355",
+              "role": "GV Bộ môn Mỹ Thuật ",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         }
@@ -1455,7 +1467,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "giang",
-  "configUpdatedAt": "2026-12-14T14:51:03.715Z",
+  "configUpdatedAt": "2026-12-14T14:52:59.480Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
