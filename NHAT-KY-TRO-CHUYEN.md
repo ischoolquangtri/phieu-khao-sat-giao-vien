@@ -4,14 +4,14 @@
 > **Quy ước:** sau mỗi lượt trò chuyện, Claude ghi thêm một mục ở cuối phần "Nhật ký theo từng lượt" và cập nhật `LICH-SU-PHIEN-LAM-VIEC.md` (chi tiết kỹ thuật). Mỗi lần Claude gửi link tải zip là bản đã có đủ ghi chú mới nhất.
 
 ## Cách làm tiếp ở tài khoản/cuộc trò chuyện mới
-1. Tải file zip của dự án, giải nén. Nên đưa các file lên GitHub (`tragiangischool/phieu-khao-sat-giao-vien`) để có bản gốc an toàn.
+1. Tải file zip của dự án, giải nén. Nên đưa các file lên GitHub (`ischoolquangtri/phieu-khao-sat-giao-vien`) để có bản gốc an toàn.
 2. Ở cuộc trò chuyện mới, đính kèm file zip và dán câu này (thay phần "..."):
    > Đây là dự án web khảo sát giáo viên (HTML/CSS/JS, dữ liệu lưu vào Google Sheets qua Apps Script). Hãy đọc `NHAT-KY-TRO-CHUYEN.md`, `LICH-SU-PHIEN-LAM-VIEC.md` và `README.md` để nắm toàn bộ ngữ cảnh, rồi giúp tôi làm tiếp: ... Sau mỗi lượt hãy cập nhật hai file nhật ký trong dự án và gửi lại file zip.
 3. Lưu ý: Claude không tự nhớ cuộc trò chuyện cũ, mọi ngữ cảnh nằm trong các file ghi chú này, nên đừng xóa chúng.
 
 ## Thông tin chủ dự án (do chủ dự án cung cấp)
 - Cán bộ phòng Văn hóa - Xã hội thuộc UBND phường; giao tiếp bằng tiếng Việt, cần giải thích đơn giản, từng bước.
-- Dự án GitHub: https://github.com/tragiangischool/phieu-khao-sat-giao-vien (web HTML tĩnh, chạy GitHub Pages).
+- Dự án GitHub: https://github.com/ischoolquangtri/phieu-khao-sat-giao-vien (web HTML tĩnh, chạy GitHub Pages).
 - Phiếu khảo sát mẫu ban đầu của nhà trường là một Microsoft Form (giáo viên + ảnh chân dung bên phải, bảng chấm 5 mức 10/9/8/7/0 điểm). Dự án này là bản web thay thế.
 - Danh sách lớp (đã chốt ở lượt 8): **Mầm non** gồm Sunshine 1, Sunny 3, Nursery 1, Kindy 3.1, Kindy 3.2, Kindy 4.1, Kindy 4.2, Kindy 5.1, Kindy 5.2. **Tiểu học** gồm 1A, 2A, 3A, 3B, 4A, 5A. Không khảo sát THCS, THPT.
 - Số giáo viên mỗi lớp: Mầm non 2 giáo viên/lớp, riêng Sunshine 1 và Nursery 1 có 3; Tiểu học khoảng 4 giáo viên/lớp. Một giáo viên có thể dạy nhiều lớp (cần nhập **cùng một tên** ở các lớp để điểm được gộp).
