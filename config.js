@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797234851493,
+  "configRevision": 1797259404852,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -858,7 +858,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -959,6 +959,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-1797140376738",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1036,7 +1042,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1208,7 +1214,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797140376738",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1300,7 +1306,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797140376738",
-              "role": "GV Bộ môn",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1430,8 +1436,8 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T07:54:11.493Z",
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-14T14:43:24.852Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
