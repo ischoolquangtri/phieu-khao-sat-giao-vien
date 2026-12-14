@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797210243583,
+  "configRevision": 1797210472687,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -1140,8 +1140,8 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T01:04:03.583Z",
+  "configUpdatedBy": "giang",
+  "configUpdatedAt": "2026-12-14T01:07:52.687Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1187,25 +1187,25 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-1797149277588",
-      "name": "Trần Văn Khang ",
+      "name": "Trần Văn Khang",
       "phone": "",
       "avatarUrl": "images/gv-bcd3c45d51b9.jpg"
     },
     {
       "id": "nursery-1-gv-1",
-      "name": "Trần Thị Mỹ Tâm ",
+      "name": "Trần Thị Mỹ Tâm",
       "phone": "",
       "avatarUrl": "images/gv-bb7ea19d24ee.jpg"
     },
     {
       "id": "nursery-1-gv-2",
-      "name": "Nguyễn Thị Thu Xây ",
+      "name": "Nguyễn Thị Thu Xây",
       "phone": "0914143203",
       "avatarUrl": "images/gv-074af84826a4.jpg"
     },
     {
       "id": "nursery-1-gv-3",
-      "name": "Cao Thị Kim Ngân ",
+      "name": "Cao Thị Kim Ngân",
       "phone": "0369360148",
       "avatarUrl": "images/gv-cf84f7ba028a.jpg"
     },
@@ -1217,67 +1217,67 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-1797139450567",
-      "name": "Đào Tiên ",
+      "name": "Đào Tiên",
       "phone": "",
       "avatarUrl": "images/gv-be172a1071cd.jpg"
     },
     {
       "id": "kindy-3-1-gv-1",
-      "name": "Nguyễn Thị Hương Chi ",
+      "name": "Nguyễn Thị Hương Chi",
       "phone": "",
       "avatarUrl": "images/gv-983086531374.jpg"
     },
     {
       "id": "kindy-3-1-gv-2",
-      "name": "Ngô Thị Thúy ",
+      "name": "Ngô Thị Thúy",
       "phone": "",
       "avatarUrl": "images/gv-4fed4375d968.jpg"
     },
     {
       "id": "gv-1797139652355",
-      "name": "Trần Thị Hoàng Yến ",
+      "name": "Trần Thị Hoàng Yến",
       "phone": "0915034016",
       "avatarUrl": "images/gv-02b31aed5733.jpg"
     },
     {
       "id": "gv-1797139655858",
-      "name": "Nguyễn Thế Vũ ",
+      "name": "Nguyễn Thế Vũ",
       "phone": "0889.900.332",
       "avatarUrl": "images/gv-f31504d0d067.jpg"
     },
     {
       "id": "gv-1797139664802",
-      "name": "Phạm Chí Thanh ",
+      "name": "Phạm Chí Thanh",
       "phone": "0935784767",
       "avatarUrl": "images/gv-46df6ba27b2e.jpg"
     },
     {
       "id": "kindy-3-2-gv-1",
-      "name": "Nguyễn Thái Khánh Hoàng ",
+      "name": "Nguyễn Thái Khánh Hoàng",
       "phone": "0947241468",
       "avatarUrl": "images/gv-f180ec751af3.jpg"
     },
     {
       "id": "kindy-3-2-gv-2",
-      "name": "Hồ Thị Chinh ",
+      "name": "Hồ Thị Chinh",
       "phone": "",
       "avatarUrl": "images/gv-63ec11d6822d.jpg"
     },
     {
       "id": "gv-1797140376738",
-      "name": "Lê Ngọc Tuấn ",
+      "name": "Lê Ngọc Tuấn",
       "phone": "0981368845",
       "avatarUrl": "images/gv-8b95bfcd0466.jpg"
     },
     {
       "id": "kindy-4-1-gv-1",
-      "name": "Võ Thị Thu Hồng ",
+      "name": "Võ Thị Thu Hồng",
       "phone": "",
       "avatarUrl": "images/gv-bdf4091a50f7.jpg"
     },
     {
       "id": "kindy-4-1-gv-2",
-      "name": "Nguyễn Thị Hoài Thương ",
+      "name": "Nguyễn Thị Hoài Thương",
       "phone": "0763.606.484",
       "avatarUrl": "images/gv-45344c583dc7.jpg"
     },
@@ -1301,25 +1301,25 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "kindy-4-2-gv-2",
-      "name": "Hoàng Thị Diệu hảo ",
+      "name": "Hoàng Thị Diệu Hảo ",
       "phone": "",
       "avatarUrl": "images/gv-8acacf70c27e.jpg"
     },
     {
       "id": "gv-1797151124831",
-      "name": "Trần Thị Nguyên Hoa ",
+      "name": "Trần Thị Nguyên Hoa",
       "phone": "",
       "avatarUrl": "images/gv-8a721ff49f17.jpg"
     },
     {
       "id": "kindy-5-1-gv-1",
-      "name": "Lê Thị Thu Hoài ",
+      "name": "Lê Thị Thu Hoài",
       "phone": "",
       "avatarUrl": "images/gv-323021dc2f32.jpg"
     },
     {
       "id": "kindy-5-1-gv-2",
-      "name": "Lê Thị Ngọc Châu ",
+      "name": "Lê Thị Ngọc Châu",
       "phone": "",
       "avatarUrl": "images/gv-2e4a436ad089.jpg"
     },
@@ -1331,19 +1331,19 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-1a-gv-1",
-      "name": "Nguyễn Thị Hoàng Diệu ",
+      "name": "Nguyễn Thị Hoàng Diệu",
       "phone": "",
       "avatarUrl": "images/gv-b74959cfc012.jpg"
     },
     {
       "id": "lop-1a-gv-2",
-      "name": "Trần Bảo Ngọc ",
+      "name": "Trần Bảo Ngọc",
       "phone": "",
       "avatarUrl": "images/gv-869e8da0381a.jpg"
     },
     {
       "id": "lop-1a-gv-3",
-      "name": "Lương Thị Minh Phương ",
+      "name": "Lương Thị Minh Phương",
       "phone": "",
       "avatarUrl": "images/gv-5b6bd2141ad4.jpg"
     },
@@ -1475,19 +1475,19 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-mxln02x5pb65",
-      "name": "Phan Thị Thùy Trang ",
+      "name": "Phan Thị Thùy Trang",
       "phone": "",
       "avatarUrl": "images/gv-58d4ef14c9d0.jpg"
     },
     {
       "id": "gv-mxln2gtbk5bh",
-      "name": "Nguyễn Thị Thúy Hiền ",
+      "name": "Nguyễn Thị Thúy Hiền",
       "phone": "",
       "avatarUrl": "images/gv-3a9fe0964c19.jpg"
     },
     {
       "id": "gv-mxlnalzrhqcw",
-      "name": "Lê Cảnh Thúy Phương ",
+      "name": "Lê Cảnh Thúy Phương",
       "phone": "",
       "avatarUrl": ""
     }
