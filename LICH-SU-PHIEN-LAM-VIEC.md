@@ -6,15 +6,15 @@
 
 ## 1. Tóm tắt toàn bộ công việc đã hoàn thành trong phiên (10/12/2026)
 
-1. **Chuyển toàn bộ dự án sang tài khoản GitHub mới (`tragiangischool`):**
-   - Đăng nhập GitHub CLI (`gh`) sang tài khoản `tragiangischool` (sau khi kháng nghị mở khóa tài khoản thành công).
-   - Tạo repository mới (Public): https://github.com/tragiangischool/phieu-khao-sat-giao-vien
-   - Cập nhật `.git/config` cục bộ sang `tragiangischool` và giữ nguyên toàn bộ lịch sử commit từ repo cũ (`thbao84/phieu-khao-sat-giao-vien`), bao gồm cả 9 commit cập nhật giao diện quản lý `admin.html`, biểu đồ thống kê, nén ảnh giáo viên và xuất CSV.
+1. **Chuyển toàn bộ dự án sang tài khoản GitHub mới (`ischoolquangtri`):**
+   - Đăng nhập GitHub CLI (`gh`) sang tài khoản `ischoolquangtri` (sau khi kháng nghị mở khóa tài khoản thành công).
+   - Tạo repository mới (Public): https://github.com/ischoolquangtri/phieu-khao-sat-giao-vien
+   - Cập nhật `.git/config` cục bộ sang `ischoolquangtri` và giữ nguyên toàn bộ lịch sử commit từ repo cũ (`thbao84/phieu-khao-sat-giao-vien`), bao gồm cả 9 commit cập nhật giao diện quản lý `admin.html`, biểu đồ thống kê, nén ảnh giáo viên và xuất CSV.
 
 2. **Kích hoạt GitHub Pages cho tài khoản mới:**
    - Nhánh triển khai: `main` / thư mục gốc `/`
-   - **Link khảo sát gửi phụ huynh:** https://tragiangischool.github.io/phieu-khao-sat-giao-vien/
-   - **Link Quản lý & Thống kê (nội bộ):** https://tragiangischool.github.io/phieu-khao-sat-giao-vien/admin.html
+   - **Link khảo sát gửi phụ huynh:** https://ischoolquangtri.github.io/phieu-khao-sat-giao-vien/
+   - **Link Quản lý & Thống kê (nội bộ):** https://ischoolquangtri.github.io/phieu-khao-sat-giao-vien/admin.html
 
 3. **Tạo mới Google Sheets & Google Apps Script trên tài khoản Google của trường (`tragiang.***@gmail.com`):**
    - **Bảng tính Google Sheets (`Kết quả khảo sát GV Kindy 5.2`):**  
@@ -37,9 +37,9 @@
 ## 2. Nhật ký hội thoại chính (10/12/2026)
 
 - **Yêu cầu 1:** *"Làm tiếp form khảo sát"* → *"Tôi muốn đổi toàn bộ dự án sang tài khoản GitHub khác, giữ nguyên lịch sử."*
-  - Đã đăng xuất phiên cũ trên trình duyệt và đăng nhập tài khoản mới `tragiangischool` qua `gh auth login --web`.
-  - Phát hiện tài khoản `tragiangischool` mới tạo bị GitHub tạm khóa tự động (`HTTP 403: Sorry. Your account was suspended`), đã hướng dẫn gửi kháng nghị tại `https://support.github.com/contact/cannot_sign_in` và được GitHub mở khóa trong ngày.
-  - Tạo repo `tragiangischool/phieu-khao-sat-giao-vien`, đổi `remote origin` và push toàn bộ lịch sử lên tài khoản mới.
+  - Đã đăng xuất phiên cũ trên trình duyệt và đăng nhập tài khoản mới `ischoolquangtri` qua `gh auth login --web`.
+  - Phát hiện tài khoản `ischoolquangtri` mới tạo bị GitHub tạm khóa tự động (`HTTP 403: Sorry. Your account was suspended`), đã hướng dẫn gửi kháng nghị tại `https://support.github.com/contact/cannot_sign_in` và được GitHub mở khóa trong ngày.
+  - Tạo repo `ischoolquangtri/phieu-khao-sat-giao-vien`, đổi `remote origin` và push toàn bộ lịch sử lên tài khoản mới.
 
 - **Yêu cầu 2:** *"Bây giờ tôi muốn gửi link khảo sát cho phụ huynh trên GitHub mới này thì làm thế nào? Dữ liệu khảo sát được lưu ở đâu?"* → *"Bạn làm hết cho tôi đi (dùng mail tragiang...)"*
   - Đã bật GitHub Pages trên repo mới.
@@ -48,7 +48,7 @@
 
 - **Yêu cầu 3:** *"Ô, thế còn mục thống kê đâu? Bên dự án GitHub của thbao84 có phân chia ra 2 trang là trang gửi cho phụ huynh và trang để xem thống kê và quản lý mà."*
   - Kiểm tra phát hiện thư mục cục bộ trên máy trước đó đang ở commit `3ea7879`, thiếu 9 commit mới nhất từ `thbao84/phieu-khao-sat-giao-vien` (bao gồm `admin.html` và bảng thống kê).
-  - Đã fetch & merge đầy đủ toàn bộ 9 commit từ `thbao84/phieu-khao-sat-giao-vien` sang `tragiangischool/phieu-khao-sat-giao-vien`.
+  - Đã fetch & merge đầy đủ toàn bộ 9 commit từ `thbao84/phieu-khao-sat-giao-vien` sang `ischoolquangtri/phieu-khao-sat-giao-vien`.
   - Cập nhật thêm hàm `doGet()` trong `google-apps-script.gs` và deploy **Phiên bản 2** trên Apps Script để trang `admin.html` đọc trực tiếp dữ liệu thống kê từ Google Sheets mới (`{"ok":true,"rows":[]}`).
 
 ---
@@ -57,15 +57,15 @@
 
 Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
 
-1. **Đăng nhập GitHub trên máy ở nhà** (bằng tài khoản `tragiangischool`):
+1. **Đăng nhập GitHub trên máy ở nhà** (bằng tài khoản `ischoolquangtri`):
    ```bash
    gh auth login
    ```
 2. **Tải dự án mới nhất về máy ở nhà:**
    ```bash
-   git clone https://github.com/tragiangischool/phieu-khao-sat-giao-vien.git
+   git clone https://github.com/ischoolquangtri/phieu-khao-sat-giao-vien.git
    ```
-   *(Nếu máy ở nhà đã từng clone repo cũ của `thbao84`, hãy xóa thư mục cũ hoặc đổi remote bằng lệnh: `git remote set-url origin https://github.com/tragiangischool/phieu-khao-sat-giao-vien.git` rồi chạy `git pull origin main`.)*
+   *(Nếu máy ở nhà đã từng clone repo cũ của `thbao84`, hãy xóa thư mục cũ hoặc đổi remote bằng lệnh: `git remote set-url origin https://github.com/ischoolquangtri/phieu-khao-sat-giao-vien.git` rồi chạy `git pull origin main`.)*
 3. **Mở thư mục `phieu-khao-sat-giao-vien` làm Workspace trong Antigravity.**
 4. **Nhắn câu đầu tiên cho Antigravity ở nhà:**
    > *"Hãy đọc `README.md` và `LICH-SU-PHIEN-LAM-VIEC.md` để nắm toàn bộ ngữ cảnh dự án, sau đó hỗ trợ tôi làm tiếp."*
@@ -108,7 +108,7 @@ Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
 - **Bố cục đầu mỗi giáo viên theo mẫu Microsoft Forms của nhà trường:** ô số thứ tự giáo viên, dòng "Chức danh: TÊN GIÁO VIÊN  LỚP ...", số điện thoại, bộ đếm tiến độ ở bên trái; ảnh chân dung lớn (tỷ lệ 2:3, 210x315) ở bên phải. Trên điện thoại ảnh chuyển lên trên, căn giữa. Khung xem trước ảnh ở trang quản lý cũng theo tỷ lệ 2:3 (160x240). Phần chấm điểm vẫn là các nút bấm theo từng câu (chưa chuyển sang dạng bảng ma trận như Microsoft Forms vì khó dùng trên điện thoại).
 
 ### Việc còn lại (theo thứ tự)
-1. Đưa toàn bộ file mới lên GitHub (repo `tragiangischool/phieu-khao-sat-giao-vien`).
+1. Đưa toàn bộ file mới lên GitHub (repo `ischoolquangtri/phieu-khao-sat-giao-vien`).
 2. Dán lại `google-apps-script.gs` vào dự án Apps Script rồi Deploy -> Manage deployments -> Edit -> New version (để thống kê chi tiết từng tiêu chí và số câu hỏi khác nhau giữa các lớp hoạt động đúng).
 3. Nhập câu hỏi thật cho từng lớp (hiện mọi lớp đang là bản sao của bộ câu hỏi cũ): dùng `admin.html` -> Chỉnh sửa phiếu & GV -> tab "Câu hỏi khảo sát", rồi "Tải config.js" và thay file trong repo. Nên chốt câu hỏi trước khi gửi phụ huynh.
 4. Nhập tên giáo viên thật và tải ảnh thật cho từng lớp (nên dùng ảnh dọc, tỷ lệ 2:3).
