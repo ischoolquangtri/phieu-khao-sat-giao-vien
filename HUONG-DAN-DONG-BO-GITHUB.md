@@ -58,10 +58,22 @@ Commit và push các file: `index.html`, `admin.html`, `app.js`, `config.js`, `s
 4. Bấm **Lưu & đồng bộ GitHub**, đợi 10–30 giây đến khi có thông báo thành công.
 5. Mở link phụ huynh trên máy khác sau 1–2 phút (nếu chưa thấy, nhấn Ctrl + F5).
 
-## Nhiều người cùng chỉnh sửa
-- Mỗi lần mở cửa sổ quản lý, hệ thống tự tải **bản mới nhất từ GitHub**, nên không bị mất thay đổi của người khác.
-- Nếu hai người cùng mở rồi lưu lần lượt, người lưu sau sẽ nhận cảnh báo *"Có người khác vừa lưu thay đổi mới hơn"* kèm tên người đó. Chọn **Hủy** rồi bấm **Tải lại bản mới nhất** để chỉnh lại trên nền bản mới, hoặc chọn **OK** để ghi đè.
-- Để tránh xung đột: mở – sửa – lưu trong một lượt, không để cửa sổ mở quá lâu.
+## Nhiều người cùng chỉnh sửa (dùng chung tài khoản/mật khẩu cũng được)
+Hệ thống **gộp thay đổi** thay vì ghi đè cả bản. Khi mở form, trang ghi nhớ "bản gốc" bạn đang sửa; khi bấm **Lưu**, trang gửi cả bản gốc lẫn bản đã sửa, và Apps Script chỉ áp dụng **đúng phần bạn đã sửa** lên bản MỚI NHẤT trên GitHub. Vì vậy người lưu sau không làm mất thay đổi của người lưu trước, dù mở trình chỉnh sửa ở thời điểm khác nhau.
+
+| Tình huống | Kết quả |
+|---|---|
+| Hai người sửa **hai chỗ khác nhau** (kể cả hai trường khác nhau của cùng một giáo viên, hai câu hỏi khác nhau của cùng một lớp) | Giữ cả hai |
+| Hai người cùng **thêm** giáo viên / lớp / phân công | Giữ cả hai |
+| Một người sắp xếp lại thứ tự, người kia thêm mới | Giữ thứ tự mới và phần thêm mới |
+| Cùng sửa **đúng một ô** thành hai giá trị khác nhau | Riêng ô đó lấy bản của người đang lưu; trang hiện cảnh báo "Cùng sửa một mục: ..." |
+| Một người xóa giáo viên/lớp mà người kia vừa sửa mục đó | Mục bị xóa theo người xóa và có cảnh báo |
+| Một người xóa giáo viên mà người kia vừa gán giáo viên đó vào lớp | Phân công không còn đối tượng bị bỏ đi và có cảnh báo |
+| Hai người bấm lưu sát nhau (GitHub báo có commit chen giữa) | Tự đọc lại và gộp lại, tối đa 4 lần; nếu vẫn bận thì báo "Có nhiều người đang lưu cùng lúc", dữ liệu chưa mất, bấm Lưu lại |
+
+Sau khi lưu, nếu có thay đổi của người khác được gộp vào, form tự làm mới để hiện đủ bản đã gộp (form bị khóa trong lúc lưu 10–30 giây). **Không còn nút/chế độ "Ghi đè"**: máy chủ từ chối mọi yêu cầu lưu không kèm bản gốc.
+
+Lưu ý: ảnh giáo viên của người khác vừa thêm luôn được giữ lại; ảnh chỉ bị xóa khi bản đã gộp không còn giáo viên nào dùng.
 
 ## Xử lý sự cố
 | Thông báo | Nguyên nhân / cách xử lý |
@@ -71,6 +83,9 @@ Commit và push các file: `index.html`, `admin.html`, `app.js`, `config.js`, `s
 | `GitHub 401` | Token sai hoặc hết hạn → tạo token mới, cập nhật `GITHUB_TOKEN`. |
 | `GitHub 403` / `404` | Token thiếu quyền *Contents: Read and write* hoặc chưa chọn đúng repo. |
 | `Google Apps Script chưa phải bản mới...` | Chưa dán mã mới hoặc chưa Deploy "Phiên bản mới" (Bước 2 và 5). |
+| `...chưa phải bản mới biết gộp thay đổi của nhiều người...` | Apps Script còn là mã cũ. Dán lại `google-apps-script.gs` và Deploy "Phiên bản mới" (Bước 2 và 5). Trang từ chối lưu cho đến khi làm xong để tránh ghi đè dữ liệu người khác. |
+| `Trang admin đang chạy bản cũ...` | Trình duyệt còn giữ `app.js` cũ. Nhấn Ctrl + F5 rồi lưu lại. |
+| `Có nhiều người đang lưu cùng lúc...` | Nhiều người bấm lưu sát nhau. Dữ liệu của bạn chưa mất; đợi vài giây rồi bấm Lưu lại. |
 | Lưu xong nhưng máy khác chưa thấy | Chờ 1–2 phút để GitHub Pages triển khai, rồi Ctrl + F5. Xem tab **Actions** của repo nếu vẫn chưa thấy. |
 
 Nút **Tải config.js (dự phòng)** vẫn còn để lưu bản sao thủ công khi không đồng bộ được.

@@ -1,0 +1,817 @@
+diff --git a/HUONG-DAN-DONG-BO-GITHUB.md b/HUONG-DAN-DONG-BO-GITHUB.md
+index fdde625..7362e59 100644
+--- a/HUONG-DAN-DONG-BO-GITHUB.md
++++ b/HUONG-DAN-DONG-BO-GITHUB.md
+@@ -58,10 +58,22 @@ Commit và push các file: `index.html`, `admin.html`, `app.js`, `config.js`, `s
+ 4. Bấm **Lưu & đồng bộ GitHub**, đợi 10–30 giây đến khi có thông báo thành công.
+ 5. Mở link phụ huynh trên máy khác sau 1–2 phút (nếu chưa thấy, nhấn Ctrl + F5).
+ 
+-## Nhiều người cùng chỉnh sửa
+-- Mỗi lần mở cửa sổ quản lý, hệ thống tự tải **bản mới nhất từ GitHub**, nên không bị mất thay đổi của người khác.
+-- Nếu hai người cùng mở rồi lưu lần lượt, người lưu sau sẽ nhận cảnh báo *"Có người khác vừa lưu thay đổi mới hơn"* kèm tên người đó. Chọn **Hủy** rồi bấm **Tải lại bản mới nhất** để chỉnh lại trên nền bản mới, hoặc chọn **OK** để ghi đè.
+-- Để tránh xung đột: mở – sửa – lưu trong một lượt, không để cửa sổ mở quá lâu.
++## Nhiều người cùng chỉnh sửa (dùng chung tài khoản/mật khẩu cũng được)
++Hệ thống **gộp thay đổi** thay vì ghi đè cả bản. Khi mở form, trang ghi nhớ "bản gốc" bạn đang sửa; khi bấm **Lưu**, trang gửi cả bản gốc lẫn bản đã sửa, và Apps Script chỉ áp dụng **đúng phần bạn đã sửa** lên bản MỚI NHẤT trên GitHub. Vì vậy người lưu sau không làm mất thay đổi của người lưu trước, dù mở trình chỉnh sửa ở thời điểm khác nhau.
++
++| Tình huống | Kết quả |
++|---|---|
++| Hai người sửa **hai chỗ khác nhau** (kể cả hai trường khác nhau của cùng một giáo viên, hai câu hỏi khác nhau của cùng một lớp) | Giữ cả hai |
++| Hai người cùng **thêm** giáo viên / lớp / phân công | Giữ cả hai |
++| Một người sắp xếp lại thứ tự, người kia thêm mới | Giữ thứ tự mới và phần thêm mới |
++| Cùng sửa **đúng một ô** thành hai giá trị khác nhau | Riêng ô đó lấy bản của người đang lưu; trang hiện cảnh báo "Cùng sửa một mục: ..." |
++| Một người xóa giáo viên/lớp mà người kia vừa sửa mục đó | Mục bị xóa theo người xóa và có cảnh báo |
++| Một người xóa giáo viên mà người kia vừa gán giáo viên đó vào lớp | Phân công không còn đối tượng bị bỏ đi và có cảnh báo |
++| Hai người bấm lưu sát nhau (GitHub báo có commit chen giữa) | Tự đọc lại và gộp lại, tối đa 4 lần; nếu vẫn bận thì báo "Có nhiều người đang lưu cùng lúc", dữ liệu chưa mất, bấm Lưu lại |
++
++Sau khi lưu, nếu có thay đổi của người khác được gộp vào, form tự làm mới để hiện đủ bản đã gộp (form bị khóa trong lúc lưu 10–30 giây). **Không còn nút/chế độ "Ghi đè"**: máy chủ từ chối mọi yêu cầu lưu không kèm bản gốc.
++
++Lưu ý: ảnh giáo viên của người khác vừa thêm luôn được giữ lại; ảnh chỉ bị xóa khi bản đã gộp không còn giáo viên nào dùng.
+ 
+ ## Xử lý sự cố
+ | Thông báo | Nguyên nhân / cách xử lý |
+@@ -71,6 +83,9 @@ Commit và push các file: `index.html`, `admin.html`, `app.js`, `config.js`, `s
+ | `GitHub 401` | Token sai hoặc hết hạn → tạo token mới, cập nhật `GITHUB_TOKEN`. |
+ | `GitHub 403` / `404` | Token thiếu quyền *Contents: Read and write* hoặc chưa chọn đúng repo. |
+ | `Google Apps Script chưa phải bản mới...` | Chưa dán mã mới hoặc chưa Deploy "Phiên bản mới" (Bước 2 và 5). |
++| `...chưa phải bản mới biết gộp thay đổi của nhiều người...` | Apps Script còn là mã cũ. Dán lại `google-apps-script.gs` và Deploy "Phiên bản mới" (Bước 2 và 5). Trang từ chối lưu cho đến khi làm xong để tránh ghi đè dữ liệu người khác. |
++| `Trang admin đang chạy bản cũ...` | Trình duyệt còn giữ `app.js` cũ. Nhấn Ctrl + F5 rồi lưu lại. |
++| `Có nhiều người đang lưu cùng lúc...` | Nhiều người bấm lưu sát nhau. Dữ liệu của bạn chưa mất; đợi vài giây rồi bấm Lưu lại. |
+ | Lưu xong nhưng máy khác chưa thấy | Chờ 1–2 phút để GitHub Pages triển khai, rồi Ctrl + F5. Xem tab **Actions** của repo nếu vẫn chưa thấy. |
+ 
+ Nút **Tải config.js (dự phòng)** vẫn còn để lưu bản sao thủ công khi không đồng bộ được.
+diff --git a/LICH-SU-PHIEN-LAM-VIEC.md b/LICH-SU-PHIEN-LAM-VIEC.md
+index 5638a04..5eccaaa 100644
+--- a/LICH-SU-PHIEN-LAM-VIEC.md
++++ b/LICH-SU-PHIEN-LAM-VIEC.md
+@@ -141,3 +141,14 @@ Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
+ - **`app.js`:** bản lưu cục bộ chỉ được ưu tiên khi `configRevision` mới hơn `config.js` (khoảng 1–2 phút sau khi lưu, lúc Pages chưa kịp deploy). `index.html` và `admin.html` nạp `config.js?v=<phút>` để không bị cache cũ.
+ - **Cần làm một lần:** xem [HUONG-DAN-DONG-BO-GITHUB.md](./HUONG-DAN-DONG-BO-GITHUB.md) (tạo token, dán lại `google-apps-script.gs`, khai báo Script properties, chạy `kiemTraKetNoiGitHub`, Deploy phiên bản mới).
+ 
++---
++
++## Cập nhật 14/12/2026 - Lưu cấu hình không còn ghi đè dữ liệu của người lưu trước
++
++**Vấn đề:** trước đây `saveConfig` ghi nguyên cả `config.js` của người đang lưu. Khi báo "có người khác vừa lưu", bấm OK (`force`) sẽ ghi đè toàn bộ và làm mất thay đổi của người trước.
++
++**Giải pháp (gộp 3 chiều):**
++- `app.js`: khi mở/tải lại form, `snapshotAdminBase()` chụp "bản gốc" (qua `buildUpdatedConfigFromModal()` + `extractPhotosForSync()`), lưu vào `state.adminBasePromise` cùng `state.adminBaseRevision`. Khi lưu gửi `base` + `config`. Bỏ hộp thoại và cờ `force`. Sau khi lưu dùng **bản đã gộp** máy chủ trả về, nạp lại form nếu `remoteChanged`, và hiện các cảnh báo (`describeMergeNotes`). Trang từ chối lưu nếu Apps Script chưa trả `mergeSupported`. Id lớp mới thêm hậu tố ngẫu nhiên.
++- `google-apps-script.gs`: `mergeConfigs_` gộp theo `id` / `teacherId` (đối tượng gộp theo từng trường; danh sách câu hỏi cùng độ dài gộp theo từng dòng; xử lý thứ tự, thêm, xóa; dọn phân công mồ côi). `trySaveMerged_` đọc bản mới nhất, gộp, commit; nếu GitHub từ chối `PATCH ref` (có commit chen giữa) thì đọc lại và gộp lại tối đa `MAX_SAVE_ATTEMPTS` (4) lần. Không có `base` => từ chối (`client_outdated`), nên không còn đường ghi đè. `getConfig` trả thêm `mergeSupported: true`.
++- **Khi triển khai:** dán lại `google-apps-script.gs`, Deploy "Phiên bản mới" (giữ link `/exec`), rồi push `app.js`, `admin.html`, `index.html` (đã đổi `app.js?v=20261214`).
++
+diff --git a/admin.html b/admin.html
+index 5a7adc0..2b09618 100644
+--- a/admin.html
++++ b/admin.html
+@@ -349,7 +349,7 @@
+     // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
+     (function () {
+       var v = Math.floor(Date.now() / 60000);
+-      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261302"><\/script>');
++      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261214"><\/script>');
+     })();
+   </script>
+ </body>
+diff --git a/app.js b/app.js
+index 55c518d..eabe950 100644
+--- a/app.js
++++ b/app.js
+@@ -179,6 +179,8 @@
+     draftTeachers: [],
+     adminGradeId: "",
+     adminClassId: "",
++    adminBasePromise: null, // bản gốc (đã chuẩn hóa) lúc người dùng mở/tải lại form - dùng để biết người dùng đã sửa gì
++    adminBaseRevision: 0,
+     statsGradeFilter: "all",
+     statsClassFilter: "all",
+     statsTeacherFilter: "all",
+@@ -1050,6 +1052,17 @@
+     renderAdminClassSelectors();
+     renderAdminTeacherList();
+     renderLocalResponses();
++    snapshotAdminBase();
++  }
++
++  // Ghi nhớ "bản gốc" mà người dùng đang chỉnh sửa (chuẩn hóa giống hệt lúc lưu).
++  // Khi bấm lưu, máy chủ chỉ áp dụng phần KHÁC giữa bản gốc này và bản đã sửa lên bản mới nhất trên GitHub,
++  // nên thay đổi của người lưu trước đó không bị ghi đè.
++  function snapshotAdminBase() {
++    const snapshot = buildUpdatedConfigFromModal();
++    state.adminBaseRevision = Number(config.configRevision) || 0;
++    state.adminBasePromise = extractPhotosForSync(snapshot).then((r) => r.config);
++    state.adminBasePromise.catch(() => {});
+   }
+ 
+   const isAdminPage = document.body.dataset.page === "admin";
+@@ -1397,7 +1410,7 @@
+     const g = getDraftGrade();
+     if (!g) return;
+     const newNum = g.classes.length + 1;
+-    const newId = `${g.id}-lop-${Date.now()}`;
++    const newId = `${g.id}-lop-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+     const newName = `LỚP MỚI ${newNum}`;
+     g.classes.push({
+       id: newId,
+@@ -1821,9 +1834,24 @@
+     if (!el) return;
+     el.textContent = message || "";
+     el.dataset.kind = kind || "";
++    el.style.whiteSpace = "pre-line";
+     el.hidden = !message;
+   }
+ 
++  // Tóm tắt các điểm cần người dùng biết sau khi máy chủ gộp thay đổi.
++  function describeMergeNotes(notes) {
++    const list = Array.isArray(notes) ? notes : [];
++    const text = {
++      conflict: (n) => `• Cùng sửa một mục: ${n.path} → đã giữ bản của bạn.`,
++      "dropped-edit": (n) => `• ${n.path}: người khác đã xóa mục này trước đó nên thay đổi của bạn ở mục này không áp dụng.`,
++      "deleted-edited": (n) => `• ${n.path}: bạn đã xóa, nhưng người khác vừa sửa mục này (đã xóa theo ý bạn).`,
++      orphan: (n) => `• Đã bỏ phân công vì giáo viên đã bị người khác xóa: ${n.path}.`
++    };
++    const lines = list.slice(0, 6).map((n) => (text[n.kind] ? text[n.kind](n) : `• ${n.path}`));
++    if (list.length > 6) lines.push(`• ...và ${list.length - 6} mục khác.`);
++    return lines.join("\n");
++  }
++
+   function restoreSyncCredentials() {
+     try {
+       if ($("syncEditorName") && !$("syncEditorName").value) {
+@@ -1871,6 +1899,9 @@
+     );
+   }
+ 
++  const NO_MERGE_SUPPORT_MSG =
++    "Google Apps Script chưa phải bản mới biết gộp thay đổi của nhiều người (nếu lưu sẽ có nguy cơ ghi đè dữ liệu người khác). Hãy dán lại google-apps-script.gs và Deploy phiên bản mới.";
++
+   const NO_SYNC_SUPPORT_MSG =
+     "Google Apps Script chưa phải bản mới hỗ trợ đồng bộ GitHub. Hãy dán lại google-apps-script.gs, thêm Script properties và Deploy phiên bản mới.";
+ 
+@@ -1943,6 +1974,14 @@
+     return { config: replaceDataUrls(cfg, map), photos, allPaths: map };
+   }
+ 
++  // Bản đã gộp từ máy chủ chỉ có đường dẫn ảnh (images/gv-xxx.jpg). Với ảnh vừa chọn trong phiên này,
++  // đổi lại về base64 để hiển thị ngay mà chưa cần chờ GitHub Pages triển khai.
++  function restorePhotoDataUrls(cfg, dataUrlToPath) {
++    const pathToDataUrl = new Map();
++    dataUrlToPath.forEach((path, dataUrl) => pathToDataUrl.set(path, dataUrl));
++    return replaceDataUrls(cfg, pathToDataUrl);
++  }
++
+   let isSyncing = false;
+ 
+   $("saveAdminBtn")?.addEventListener("click", async () => {
+@@ -1993,58 +2032,54 @@
+ 
+     const btn = $("saveAdminBtn");
+     const oldLabel = btn.textContent;
+-    const baseRevision = Number(config.configRevision) || 0;
++    const basePromise = state.adminBasePromise;
++    const baseRevision = state.adminBaseRevision;
++    if (!basePromise) {
++      showToast("Chưa có bản gốc để so sánh. Hãy đóng rồi mở lại cửa sổ chỉnh sửa.");
++      return;
++    }
++    const modalBody = document.querySelector("#adminModal .modal-body");
+     isSyncing = true;
+     btn.disabled = true;
+     btn.textContent = "Đang đồng bộ lên GitHub...";
++    // Khóa form trong lúc lưu: sau khi lưu form được làm mới theo bản đã gộp nên không để gõ dở bị mất.
++    if (modalBody) modalBody.inert = true;
+     setSyncStatus("Đang gửi dữ liệu lên GitHub, vui lòng đợi (có thể mất 10-30 giây, đừng đóng trang)...", "pending");
+ 
+-    const send = (force) =>
++    // Gửi cả "bản gốc" (base) lẫn bản đã sửa: máy chủ chỉ áp dụng phần người dùng đã sửa lên bản mới nhất.
++    const send = (base) =>
+       scriptPost({
+         action: "saveConfig",
+         password,
+         editor,
+         baseRevision,
+-        force: !!force,
++        base,
+         config: prepared.config,
+         photos: prepared.photos
+       });
+ 
+     try {
+-      // Kiểm tra script đã là bản mới trước khi gửi (bản cũ sẽ ghi nhầm dữ liệu vào Google Sheets)
++      const base = await basePromise;
++
++      // Kiểm tra script đã là bản mới trước khi gửi (bản cũ không biết gộp và có thể ghi nhầm dữ liệu)
+       const pre = await scriptGet("getConfig");
+       if (!pre || !pre.ok || !pre.config) throw new Error((pre && pre.error) || NO_SYNC_SUPPORT_MSG);
++      if (pre.mergeSupported !== true) throw new Error(NO_MERGE_SUPPORT_MSG);
+ 
+       let res;
+       try {
+-        res = await send(false);
++        res = await send(base);
+       } catch (netErr) {
+         // Không đọc được phản hồi: kiểm tra xem GitHub đã nhận chưa
+         await new Promise((r) => setTimeout(r, 4000));
+         const check = await scriptGet("getConfig");
+         if (check && check.ok && check.config && Number(check.revision) > baseRevision && check.config.configUpdatedBy === editor) {
+-          res = { ok: true, revision: check.revision, config: check.config };
++          res = { ok: true, revision: check.revision, config: check.config, remoteChanged: true, notes: [] };
+         } else {
+           throw netErr;
+         }
+       }
+ 
+-      if (res && res.code === "conflict") {
+-        const who = res.updatedBy
+-          ? ` (${res.updatedBy}${res.updatedAt ? ", " + new Date(res.updatedAt).toLocaleString("vi-VN") : ""})`
+-          : "";
+-        const overwrite = window.confirm(
+-          `Có người khác${who} vừa lưu thay đổi mới hơn bản bạn đang mở.\n\n` +
+-            `Bấm OK để GHI ĐÈ bằng bản của bạn (thay đổi của họ sẽ mất).\n` +
+-            `Bấm Hủy để giữ nguyên, sau đó bấm "Tải lại bản mới nhất" và chỉnh lại.`
+-        );
+-        if (!overwrite) {
+-          setSyncStatus("Chưa lưu: có người khác đã cập nhật trước. Bấm \"Tải lại bản mới nhất\" rồi chỉnh sửa lại.", "error");
+-          return;
+-        }
+-        res = await send(true);
+-      }
+-
+       if (!res || !res.ok) {
+         if (res && (res.code === "auth" || res.code === "locked")) {
+           sessionStorage.removeItem(EDITOR_PASSWORD_KEY);
+@@ -2055,22 +2090,43 @@
+         return;
+       }
+ 
+-      localCopy.configRevision = Number(res.revision) || Date.now();
+-      localCopy.configUpdatedBy = (res.config && res.config.configUpdatedBy) || editor;
+-      localCopy.configUpdatedAt = (res.config && res.config.configUpdatedAt) || new Date().toISOString();
+-      applyConfigToPages(localCopy, {
++      // Dùng BẢN ĐÃ GỘP do máy chủ trả về (gồm cả thay đổi của người lưu trước), giữ ảnh vừa chọn dạng base64 để hiện ngay.
++      const mergedLocal = res.config ? restorePhotoDataUrls(res.config, prepared.allPaths) : localCopy;
++      mergedLocal.configRevision = Number(res.revision) || Number(mergedLocal.configRevision) || Date.now();
++      mergedLocal.configUpdatedBy = mergedLocal.configUpdatedBy || editor;
++      mergedLocal.configUpdatedAt = mergedLocal.configUpdatedAt || new Date().toISOString();
++
++      const hhmm = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
++      const who = res.remoteUpdatedBy || "người khác";
++      const notesText = describeMergeNotes(res.notes);
++      let message;
++      if (res.unchanged && !res.remoteChanged) {
++        message = `Lúc ${hhmm}: không có thay đổi nào so với bản trên GitHub. Bạn có thể tiếp tục chỉnh sửa.`;
++      } else if (res.unchanged) {
++        message = `Lúc ${hhmm}: bạn chưa sửa gì mới; đã tải về bản mới nhất do ${who} lưu.`;
++      } else if (res.remoteChanged) {
++        message =
++          `Đã lưu lúc ${hhmm}. Trong lúc bạn chỉnh sửa, ${who} đã lưu thay đổi khác. Hệ thống đã GỘP cả hai: ` +
++          `chỉ phần bạn sửa được áp dụng, thay đổi của ${who} được giữ nguyên và đã hiện trên form.`;
++      } else {
++        message = `Đã lưu & đồng bộ lúc ${hhmm}. Bạn có thể tiếp tục chỉnh sửa (phụ huynh thấy thay đổi sau khoảng 1-2 phút).`;
++      }
++      if (notesText) message += "\n" + notesText;
++
++      applyConfigToPages(mergedLocal, {
+         notifyMessage: res.unchanged
+-          ? "Không có thay đổi nào so với bản trên GitHub."
+-          : "Đã đồng bộ lên GitHub! Các máy khác sẽ thấy thay đổi sau khoảng 1-2 phút."
++          ? "Không có thay đổi nào của bạn để lưu."
++          : res.remoteChanged
++            ? "Đã lưu và gộp với thay đổi của người khác!"
++            : "Đã đồng bộ lên GitHub! Các máy khác sẽ thấy thay đổi sau khoảng 1-2 phút."
+       });
+       syncedPhotoPaths = prepared.allPaths; // chỉ giữ ảnh còn được dùng, tránh nhầm khi chọn lại ảnh đã bị xóa
+-      const hhmm = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+-      setSyncStatus(
+-        res.unchanged
+-          ? `Lúc ${hhmm}: không có thay đổi nào so với bản trên GitHub. Bạn có thể tiếp tục chỉnh sửa.`
+-          : `Đã lưu & đồng bộ lúc ${hhmm}. Bạn có thể tiếp tục chỉnh sửa người tiếp theo (phụ huynh thấy thay đổi sau khoảng 1-2 phút).`,
+-        "success"
+-      );
++
++      // Có thay đổi của người khác được gộp vào -> nạp lại form theo bản đã gộp; nếu không chỉ cần ghi nhớ bản gốc mới.
++      if (res.remoteChanged) fillAdminModal();
++      else snapshotAdminBase();
++
++      setSyncStatus(message, notesText ? "pending" : "success");
+     } catch (err) {
+       console.error("Lỗi đồng bộ GitHub:", err);
+       setSyncStatus(
+@@ -2081,6 +2137,7 @@
+       isSyncing = false;
+       btn.disabled = false;
+       btn.textContent = oldLabel;
++      if (modalBody) modalBody.inert = false;
+     }
+   });
+ 
+diff --git a/google-apps-script.gs b/google-apps-script.gs
+index 92a6759..e66641b 100644
+--- a/google-apps-script.gs
++++ b/google-apps-script.gs
+@@ -523,13 +523,373 @@ function handleGetConfig_() {
+     if (!st.token) return setupError_();
+     var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
+     var cfg = readRepoConfig_(st, ref.object.sha);
+-    return jsonResponse({ ok: true, revision: Number(cfg.configRevision) || 0, config: cfg });
++    return jsonResponse({ ok: true, revision: Number(cfg.configRevision) || 0, config: cfg, mergeSupported: true });
+   } catch (err) {
+     return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+   }
+ }
+ 
+-// POST {action:"saveConfig", password, editor, baseRevision, force, config, photos:[{path,dataUrl}]}
++// =========================================================================
++// GỘP THAY ĐỔI KHI NHIỀU NGƯỜI CÙNG CHỈNH SỬA (gộp 3 chiều)
++// -------------------------------------------------------------------------
++// Trang admin gửi lên 2 bản: `base` (bản người dùng đã mở để sửa) và `config` (bản sau khi sửa).
++// Phần người dùng thực sự sửa = chỗ khác nhau giữa `base` và `config`.
++// Máy chủ chỉ áp dụng đúng phần đó lên bản MỚI NHẤT đang nằm trên GitHub, nên thay đổi của
++// người lưu trước (kể cả dùng chung tài khoản, mở trình chỉnh sửa ở thời điểm khác nhau) KHÔNG bị mất.
++//
++// Quy tắc, áp dụng cho từng trường / từng phần tử (nhận diện bằng `id` hoặc `teacherId`):
++//  - Chỉ người này sửa            -> lấy bản của người này.
++//  - Chỉ người khác sửa           -> giữ bản của người khác.
++//  - Cùng sửa 2 trường khác nhau  -> giữ cả hai.
++//  - Cùng sửa MỘT trường, khác giá trị -> trường đó lấy bản người đang lưu và báo trong `notes`.
++//  - Thêm mới ở cả hai bên        -> giữ cả hai (danh sách câu hỏi cùng độ dài được gộp theo từng dòng).
++//  - Xóa một phần tử              -> phần tử đó bị xóa (và báo nếu bên kia vừa sửa nó).
++// =========================================================================
++
++var MAX_SAVE_ATTEMPTS = 4;
++var MERGE_ID_KEYS = ["id", "teacherId"];
++
++function isPlainObject_(v) {
++  return v !== null && typeof v === "object" && !Array.isArray(v);
++}
++
++function cloneJson_(v) {
++  return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
++}
++
++function deepEqual_(a, b) {
++  if (a === b) return true;
++  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
++  var aIsArr = Array.isArray(a);
++  if (aIsArr !== Array.isArray(b)) return false;
++  var i;
++  if (aIsArr) {
++    if (a.length !== b.length) return false;
++    for (i = 0; i < a.length; i++) {
++      if (!deepEqual_(a[i], b[i])) return false;
++    }
++    return true;
++  }
++  var ak = Object.keys(a);
++  if (ak.length !== Object.keys(b).length) return false;
++  for (i = 0; i < ak.length; i++) {
++    if (!Object.prototype.hasOwnProperty.call(b, ak[i]) || !deepEqual_(a[ak[i]], b[ak[i]])) return false;
++  }
++  return true;
++}
++
++// Tìm khóa định danh chung (id / teacherId) nếu cả 3 mảng đều là mảng đối tượng có khóa đó, không trùng.
++function detectIdKey_(base, mine, cur) {
++  var lists = [base || [], mine || [], cur || []];
++  for (var k = 0; k < MERGE_ID_KEYS.length; k++) {
++    var key = MERGE_ID_KEYS[k];
++    var ok = true;
++    var anyItem = false;
++    for (var l = 0; l < lists.length && ok; l++) {
++      var seen = {};
++      for (var i = 0; i < lists[l].length; i++) {
++        var item = lists[l][i];
++        anyItem = true;
++        if (!isPlainObject_(item) || typeof item[key] !== "string" || !item[key] || seen[item[key]]) {
++          ok = false;
++          break;
++        }
++        seen[item[key]] = true;
++      }
++    }
++    if (ok && anyItem) return key;
++  }
++  return null;
++}
++
++function indexByKey_(list, key) {
++  var map = {};
++  (list || []).forEach(function (item) { map[item[key]] = item; });
++  return map;
++}
++
++function idsByKey_(list, key) {
++  return (list || []).map(function (item) { return item[key]; });
++}
++
++// Chèn `id` vào `order` ngay sau phần tử đứng trước nó trong `source` (nếu có); phần tử cuối thì thêm vào cuối.
++function insertByNeighbour_(order, id, source, index) {
++  if (index === source.length - 1) {
++    order.push(id);
++    return;
++  }
++  for (var j = index - 1; j >= 0; j--) {
++    var pos = order.indexOf(source[j]);
++    if (pos !== -1) {
++      order.splice(pos + 1, 0, id);
++      return;
++    }
++  }
++  order.unshift(id);
++}
++
++function itemLabel_(item, key, ctx) {
++  var o = item || {};
++  var label = o.name || o.title;
++  if (!label && key === "teacherId") label = ctx.teacherNames[o.teacherId];
++  return String(label || o[key] || "?").replace(/\s+/g, " ").trim().slice(0, 60);
++}
++
++function addNote_(ctx, kind, path) {
++  ctx.notes.push({ kind: kind, path: path.join(" › ") });
++}
++
++function mergeValue_(base, mine, cur, path, ctx) {
++  if (deepEqual_(mine, base)) return cloneJson_(cur); // người dùng không đụng tới trường này
++  if (deepEqual_(cur, base)) return cloneJson_(mine); // chỉ người dùng sửa
++  if (deepEqual_(mine, cur)) return cloneJson_(cur); // hai bên sửa giống hệt nhau
++
++  if (isPlainObject_(mine) && isPlainObject_(cur)) {
++    return mergeObjects_(isPlainObject_(base) ? base : undefined, mine, cur, path, ctx);
++  }
++
++  if (Array.isArray(mine) && Array.isArray(cur)) {
++    var baseArr = Array.isArray(base) ? base : undefined;
++    var key = detectIdKey_(baseArr, mine, cur);
++    if (key) return mergeKeyedArray_(key, baseArr, mine, cur, path, ctx);
++    var byLine = mergeSameLengthLists_(baseArr, mine, cur, path, ctx);
++    if (byLine) return byLine;
++  }
++
++  // Cùng sửa một trường với hai giá trị khác nhau: lấy bản của người đang lưu cho riêng trường này.
++  addNote_(ctx, "conflict", path);
++  return cloneJson_(mine);
++}
++
++function mergeObjects_(base, mine, cur, path, ctx) {
++  var keys = [];
++  var seen = {};
++  [cur, mine, base || {}].forEach(function (obj) {
++    Object.keys(obj).forEach(function (k) {
++      if (!seen[k]) {
++        seen[k] = true;
++        keys.push(k);
++      }
++    });
++  });
++  var out = {};
++  keys.forEach(function (k) {
++    var v = mergeValue_(base ? base[k] : undefined, mine[k], cur[k], path.concat([k]), ctx);
++    if (v !== undefined) out[k] = v;
++  });
++  return out;
++}
++
++// Danh sách chuỗi (VD: câu hỏi khảo sát) cùng độ dài ở cả 3 bản: gộp theo từng dòng.
++function mergeSameLengthLists_(base, mine, cur, path, ctx) {
++  if (!base || base.length !== mine.length || base.length !== cur.length) return null;
++  var all = base.concat(mine, cur);
++  for (var i = 0; i < all.length; i++) {
++    if (all[i] !== null && typeof all[i] === "object") return null;
++  }
++  var out = [];
++  for (var n = 0; n < base.length; n++) {
++    out.push(mergeValue_(base[n], mine[n], cur[n], path.concat(["dòng " + (n + 1)]), ctx));
++  }
++  return out;
++}
++
++function mergeKeyedArray_(key, base, mine, cur, path, ctx) {
++  var bMap = indexByKey_(base, key);
++  var mMap = indexByKey_(mine, key);
++  var cMap = indexByKey_(cur, key);
++  var bIds = idsByKey_(base, key);
++  var mIds = idsByKey_(mine, key);
++  var cIds = idsByKey_(cur, key);
++
++  // Người dùng có sắp xếp lại thứ tự không? (so thứ tự các phần tử còn lại giữa bản gốc và bản đã sửa)
++  var mineSeq = mIds.filter(function (id) { return bMap[id] !== undefined; });
++  var baseSeq = bIds.filter(function (id) { return mMap[id] !== undefined; });
++  var reordered = !deepEqual_(mineSeq, baseSeq);
++
++  var order;
++  if (reordered) {
++    order = mIds.slice();
++    cIds.forEach(function (id, i) {
++      if (bMap[id] === undefined && mMap[id] === undefined) insertByNeighbour_(order, id, cIds, i);
++    });
++  } else {
++    order = cIds.slice();
++    mIds.forEach(function (id, i) {
++      if (bMap[id] === undefined && cMap[id] === undefined) insertByNeighbour_(order, id, mIds, i);
++    });
++  }
++
++  var out = [];
++  order.forEach(function (id) {
++    var inBase = bMap[id] !== undefined;
++    var inMine = mMap[id] !== undefined;
++    var inCur = cMap[id] !== undefined;
++    var label = itemLabel_(mMap[id] || cMap[id] || bMap[id], key, ctx);
++    var itemPath = path.concat([label]);
++
++    if (inMine && inCur) {
++      out.push(mergeValue_(bMap[id], mMap[id], cMap[id], itemPath, ctx));
++    } else if (inCur) {
++      if (!inBase) {
++        out.push(cloneJson_(cMap[id])); // người khác vừa thêm
++      } else if (!deepEqual_(bMap[id], cMap[id])) {
++        addNote_(ctx, "deleted-edited", itemPath); // bạn xóa, nhưng người khác vừa sửa mục này
++      } // còn lại: bạn xóa -> bỏ
++    } else if (inMine) {
++      if (!inBase) {
++        out.push(cloneJson_(mMap[id])); // bạn vừa thêm
++      } else if (!deepEqual_(bMap[id], mMap[id])) {
++        addNote_(ctx, "dropped-edit", itemPath); // người khác đã xóa, thay đổi của bạn ở mục này không áp dụng được
++      } // còn lại: người khác xóa -> bỏ
++    }
++  });
++  return out;
++}
++
++// Bỏ các trường chỉ sinh ra tự động trước khi gộp (tránh báo "cùng sửa" giả).
++function prepForMerge_(cfg) {
++  var copy = stripMeta_(cfg);
++  if (copy.school) delete copy.school.className;
++  return copy;
++}
++
++// Sau khi gộp: bỏ phân công trỏ tới giáo viên đã bị xóa, và đồng bộ các trường suy ra.
++function fixupMerged_(cfg, ctx, versions) {
++  cfg.configVersion = Math.max.apply(null, versions.concat([Number(cfg.configVersion) || 0]));
++  if (Array.isArray(cfg.teacherDirectory)) {
++    var valid = {};
++    cfg.teacherDirectory.forEach(function (t) { valid[t.id] = true; });
++    (cfg.gradeLevels || []).forEach(function (g) {
++      (g.classes || []).forEach(function (c) {
++        if (!Array.isArray(c.assignments)) return;
++        c.assignments = c.assignments.filter(function (a) {
++          if (a && valid[a.teacherId]) return true;
++          addNote_(ctx, "orphan", [g.name || g.id, c.name || c.id, ctx.teacherNames[a && a.teacherId] || (a && a.teacherId) || "?"]);
++          return false;
++        });
++      });
++    });
++  }
++  var firstClass = cfg.gradeLevels && cfg.gradeLevels[0] && cfg.gradeLevels[0].classes && cfg.gradeLevels[0].classes[0];
++  if (firstClass && cfg.school) cfg.school.className = firstClass.name;
++}
++
++function mergeConfigs_(base, mine, cur) {
++  var ctx = { notes: [], teacherNames: {} };
++  [base, mine, cur].forEach(function (cfg) {
++    (cfg.teacherDirectory || []).forEach(function (t) {
++      if (t && t.id && t.name) ctx.teacherNames[t.id] = String(t.name).trim();
++    });
++  });
++  var merged = mergeValue_(prepForMerge_(base), prepForMerge_(mine), prepForMerge_(cur), [], ctx);
++  fixupMerged_(merged, ctx, [Number(base.configVersion) || 0, Number(mine.configVersion) || 0, Number(cur.configVersion) || 0]);
++  return { config: merged, notes: ctx.notes };
++}
++
++// Giữ nguyên thứ tự khóa của file hiện tại (configRevision... nằm đúng chỗ) để commit không bị nhiễu.
++function orderLikeCurrent_(cfg, cur) {
++  var out = {};
++  Object.keys(cur).forEach(function (k) {
++    if (Object.prototype.hasOwnProperty.call(cfg, k)) out[k] = cfg[k];
++  });
++  Object.keys(cfg).forEach(function (k) {
++    if (!Object.prototype.hasOwnProperty.call(out, k)) out[k] = cfg[k];
++  });
++  return out;
++}
++
++// Một lần thử lưu: đọc bản mới nhất -> gộp -> commit. Trả về {retry:true} nếu có người vừa đẩy commit xen vào.
++function trySaveMerged_(st, args) {
++  var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
++  var headSha = ref.object.sha;
++  var headCommit = ghFetch_(st, "GET", "/git/commits/" + headSha);
++  var baseTreeSha = headCommit.tree.sha;
++  var currentCfg = readRepoConfig_(st, headSha);
++  var currentRevision = Number(currentCfg.configRevision) || 0;
++  var remoteChanged = currentRevision !== (Number(args.baseRevision) || 0);
++
++  var mergeResult = mergeConfigs_(args.base, args.config, currentCfg);
++  var merged = mergeResult.config;
++  var remoteInfo = {
++    remoteChanged: remoteChanged,
++    remoteUpdatedBy: remoteChanged ? currentCfg.configUpdatedBy || "" : "",
++    remoteUpdatedAt: remoteChanged ? currentCfg.configUpdatedAt || "" : "",
++    notes: mergeResult.notes
++  };
++
++  var tree = ghFetch_(st, "GET", "/git/trees/" + baseTreeSha + "?recursive=1");
++  var existing = {};
++  (tree.tree || []).forEach(function (t) { existing[t.path] = true; });
++
++  var newPhotoFiles = args.photoFiles.filter(function (f) { return !existing[f.path]; });
++  var unchanged = newPhotoFiles.length === 0 && deepEqual_(prepForMerge_(currentCfg), prepForMerge_(merged));
++  if (unchanged) {
++    return {
++      response: Object.assign({ ok: true, unchanged: true, merge: true, revision: currentRevision, config: currentCfg }, remoteInfo)
++    };
++  }
++
++  var nowMs = Date.now();
++  merged.configRevision = nowMs;
++  merged.configUpdatedBy = args.editor;
++  merged.configUpdatedAt = new Date(nowMs).toISOString();
++  merged = orderLikeCurrent_(merged, currentCfg);
++  var configText = buildConfigJs_(merged);
++
++  var entries = [];
++  newPhotoFiles.forEach(function (f) {
++    if (!args.blobShas[f.path]) {
++      args.blobShas[f.path] = ghFetch_(st, "POST", "/git/blobs", { content: f.base64, encoding: "base64" }).sha;
++    }
++    entries.push({ path: f.path, mode: "100644", type: "blob", sha: args.blobShas[f.path] });
++  });
++  var cfgBlob = ghFetch_(st, "POST", "/git/blobs", {
++    content: Utilities.base64Encode(configText, Utilities.Charset.UTF_8),
++    encoding: "base64"
++  });
++  entries.push({ path: CONFIG_PATH, mode: "100644", type: "blob", sha: cfgBlob.sha });
++
++  // Xóa ảnh giáo viên cũ không còn được dùng trong bản ĐÃ GỘP (ảnh người khác vừa thêm vẫn được giữ).
++  var oldRefs = JSON.stringify(currentCfg).match(/images\/gv-[A-Za-z0-9._-]+/g) || [];
++  var newText = JSON.stringify(merged);
++  var removed = {};
++  oldRefs.forEach(function (p) {
++    if (!removed[p] && existing[p] && newText.indexOf(p) === -1) {
++      removed[p] = true;
++      entries.push({ path: p, mode: "100644", type: "blob", sha: null });
++    }
++  });
++
++  var newTree = ghFetch_(st, "POST", "/git/trees", { base_tree: baseTreeSha, tree: entries });
++  var message = "Cập nhật cấu hình từ trang admin (" + args.editor + ")";
++  if (remoteChanged) message += " - đã gộp với thay đổi của " + (currentCfg.configUpdatedBy || "người khác");
++  var commit = ghFetch_(st, "POST", "/git/commits", { message: message, tree: newTree.sha, parents: [headSha] });
++
++  try {
++    // force:false -> GitHub từ chối nếu có commit mới chen vào giữa chừng; khi đó đọc lại và gộp lại.
++    ghFetch_(st, "PATCH", "/git/refs/heads/" + st.branch, { sha: commit.sha, force: false });
++  } catch (refErr) {
++    if (refErr.status === 422 || refErr.status === 409) return { retry: true };
++    throw refErr;
++  }
++
++  return {
++    response: Object.assign(
++      {
++        ok: true,
++        merge: true,
++        revision: nowMs,
++        config: merged,
++        commitSha: commit.sha,
++        commitUrl: "https://github.com/" + st.owner + "/" + st.repo + "/commit/" + commit.sha
++      },
++      remoteInfo
++    )
++  };
++}
++
++// POST {action:"saveConfig", password, editor, baseRevision, base, config, photos:[{path,dataUrl}]}
+ function handleSaveConfig_(payload) {
+   try {
+     var st = ghSettings_();
+@@ -546,7 +906,16 @@ function handleSaveConfig_(payload) {
+     if (!hasClass) {
+       return jsonResponse({ ok: false, code: "invalid", error: "Cấu hình phải có ít nhất 1 lớp." });
+     }
+-    if (JSON.stringify(newCfg).indexOf("data:image") !== -1) {
++    // Bắt buộc có bản gốc để chỉ áp dụng phần người dùng đã sửa. Không còn chế độ "ghi đè toàn bộ".
++    var baseCfg = payload.base;
++    if (!baseCfg || typeof baseCfg !== "object" || !baseCfg.school || !Array.isArray(baseCfg.gradeLevels)) {
++      return jsonResponse({
++        ok: false,
++        code: "client_outdated",
++        error: "Trang admin đang chạy bản cũ nên chưa thể gộp thay đổi an toàn. Hãy nhấn Ctrl + F5 để tải lại trang rồi lưu lại."
++      });
++    }
++    if (JSON.stringify(newCfg).indexOf("data:image") !== -1 || JSON.stringify(baseCfg).indexOf("data:image") !== -1) {
+       return jsonResponse({ ok: false, code: "invalid", error: "Cấu hình còn chứa ảnh dạng base64; ảnh phải được gửi riêng trong mục photos." });
+     }
+ 
+@@ -568,86 +937,23 @@ function handleSaveConfig_(payload) {
+       photoFiles.push({ path: path, base64: m[2] });
+     }
+ 
+-    var editor = sanitizeEditorName_(payload.editor);
+-
+-    // Đọc trạng thái hiện tại trên GitHub
+-    var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
+-    var headSha = ref.object.sha;
+-    var headCommit = ghFetch_(st, "GET", "/git/commits/" + headSha);
+-    var baseTreeSha = headCommit.tree.sha;
+-    var currentCfg = readRepoConfig_(st, headSha);
+-    var currentRevision = Number(currentCfg.configRevision) || 0;
+-    var baseRevision = Number(payload.baseRevision) || 0;
+-
+-    if (!payload.force && baseRevision !== currentRevision) {
+-      return jsonResponse({
+-        ok: false,
+-        code: "conflict",
+-        error: "Có người khác vừa lưu thay đổi mới hơn.",
+-        revision: currentRevision,
+-        updatedBy: currentCfg.configUpdatedBy || "",
+-        updatedAt: currentCfg.configUpdatedAt || ""
+-      });
+-    }
+-
+-    var tree = ghFetch_(st, "GET", "/git/trees/" + baseTreeSha + "?recursive=1");
+-    var existing = {};
+-    (tree.tree || []).forEach(function (t) { existing[t.path] = true; });
+-
+-    var newPhotoFiles = photoFiles.filter(function (f) { return !existing[f.path]; });
+-    var unchanged =
+-      newPhotoFiles.length === 0 &&
+-      JSON.stringify(stripMeta_(currentCfg)) === JSON.stringify(stripMeta_(newCfg));
+-    if (unchanged) {
+-      return jsonResponse({ ok: true, unchanged: true, revision: currentRevision, config: currentCfg });
+-    }
+-
+-    var nowMs = Date.now();
+-    newCfg.configRevision = nowMs;
+-    newCfg.configUpdatedBy = editor;
+-    newCfg.configUpdatedAt = new Date(nowMs).toISOString();
+-    var configText = buildConfigJs_(newCfg);
+-
+-    var entries = [];
+-    newPhotoFiles.forEach(function (f) {
+-      var blob = ghFetch_(st, "POST", "/git/blobs", { content: f.base64, encoding: "base64" });
+-      entries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
+-    });
+-    var cfgBlob = ghFetch_(st, "POST", "/git/blobs", {
+-      content: Utilities.base64Encode(configText, Utilities.Charset.UTF_8),
+-      encoding: "base64"
+-    });
+-    entries.push({ path: CONFIG_PATH, mode: "100644", type: "blob", sha: cfgBlob.sha });
+-
+-    // Xóa ảnh giáo viên cũ không còn được dùng (chỉ các ảnh images/gv-* mà bản cũ từng tham chiếu)
+-    var oldRefs = JSON.stringify(currentCfg).match(/images\/gv-[A-Za-z0-9._-]+/g) || [];
+-    var newText = JSON.stringify(newCfg);
+-    var removed = {};
+-    oldRefs.forEach(function (p) {
+-      if (!removed[p] && existing[p] && newText.indexOf(p) === -1) {
+-        removed[p] = true;
+-        entries.push({ path: p, mode: "100644", type: "blob", sha: null });
+-      }
+-    });
++    var args = {
++      editor: sanitizeEditorName_(payload.editor),
++      baseRevision: payload.baseRevision,
++      base: baseCfg,
++      config: newCfg,
++      photoFiles: photoFiles,
++      blobShas: {}
++    };
+ 
+-    var newTree = ghFetch_(st, "POST", "/git/trees", { base_tree: baseTreeSha, tree: entries });
+-    var message = "Cập nhật cấu hình từ trang admin (" + editor + ")";
+-    var commit = ghFetch_(st, "POST", "/git/commits", { message: message, tree: newTree.sha, parents: [headSha] });
+-    try {
+-      ghFetch_(st, "PATCH", "/git/refs/heads/" + st.branch, { sha: commit.sha, force: false });
+-    } catch (refErr) {
+-      if (refErr.status === 422 || refErr.status === 409) {
+-        return jsonResponse({ ok: false, code: "conflict", error: "Có người khác vừa lưu cùng lúc. Vui lòng tải lại bản mới nhất rồi lưu lại.", revision: currentRevision, updatedBy: "", updatedAt: "" });
+-      }
+-      throw refErr;
++    for (var attempt = 1; attempt <= MAX_SAVE_ATTEMPTS; attempt++) {
++      var result = trySaveMerged_(st, args);
++      if (!result.retry) return jsonResponse(result.response);
+     }
+-
+     return jsonResponse({
+-      ok: true,
+-      revision: nowMs,
+-      config: newCfg,
+-      commitSha: commit.sha,
+-      commitUrl: "https://github.com/" + st.owner + "/" + st.repo + "/commit/" + commit.sha
++      ok: false,
++      code: "busy",
++      error: "Có nhiều người đang lưu cùng lúc nên hệ thống chưa ghi được. Dữ liệu của bạn chưa mất - hãy bấm Lưu lại sau vài giây."
+     });
+   } catch (err) {
+     return jsonResponse({ ok: false, code: "error", error: String(err && err.message ? err.message : err) });
+diff --git a/index.html b/index.html
+index 055a432..4b325e1 100644
+--- a/index.html
++++ b/index.html
+@@ -213,7 +213,7 @@
+     // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
+     (function () {
+       var v = Math.floor(Date.now() / 60000);
+-      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261302"><\/script>');
++      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261214"><\/script>');
+     })();
+   </script>
+ </body>

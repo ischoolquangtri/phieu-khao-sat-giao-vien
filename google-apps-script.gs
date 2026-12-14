@@ -523,13 +523,373 @@ function handleGetConfig_() {
     if (!st.token) return setupError_();
     var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
     var cfg = readRepoConfig_(st, ref.object.sha);
-    return jsonResponse({ ok: true, revision: Number(cfg.configRevision) || 0, config: cfg });
+    return jsonResponse({ ok: true, revision: Number(cfg.configRevision) || 0, config: cfg, mergeSupported: true });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
   }
 }
 
-// POST {action:"saveConfig", password, editor, baseRevision, force, config, photos:[{path,dataUrl}]}
+// =========================================================================
+// GỘP THAY ĐỔI KHI NHIỀU NGƯỜI CÙNG CHỈNH SỬA (gộp 3 chiều)
+// -------------------------------------------------------------------------
+// Trang admin gửi lên 2 bản: `base` (bản người dùng đã mở để sửa) và `config` (bản sau khi sửa).
+// Phần người dùng thực sự sửa = chỗ khác nhau giữa `base` và `config`.
+// Máy chủ chỉ áp dụng đúng phần đó lên bản MỚI NHẤT đang nằm trên GitHub, nên thay đổi của
+// người lưu trước (kể cả dùng chung tài khoản, mở trình chỉnh sửa ở thời điểm khác nhau) KHÔNG bị mất.
+//
+// Quy tắc, áp dụng cho từng trường / từng phần tử (nhận diện bằng `id` hoặc `teacherId`):
+//  - Chỉ người này sửa            -> lấy bản của người này.
+//  - Chỉ người khác sửa           -> giữ bản của người khác.
+//  - Cùng sửa 2 trường khác nhau  -> giữ cả hai.
+//  - Cùng sửa MỘT trường, khác giá trị -> trường đó lấy bản người đang lưu và báo trong `notes`.
+//  - Thêm mới ở cả hai bên        -> giữ cả hai (danh sách câu hỏi cùng độ dài được gộp theo từng dòng).
+//  - Xóa một phần tử              -> phần tử đó bị xóa (và báo nếu bên kia vừa sửa nó).
+// =========================================================================
+
+var MAX_SAVE_ATTEMPTS = 4;
+var MERGE_ID_KEYS = ["id", "teacherId"];
+
+function isPlainObject_(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+function cloneJson_(v) {
+  return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+}
+
+function deepEqual_(a, b) {
+  if (a === b) return true;
+  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+  var aIsArr = Array.isArray(a);
+  if (aIsArr !== Array.isArray(b)) return false;
+  var i;
+  if (aIsArr) {
+    if (a.length !== b.length) return false;
+    for (i = 0; i < a.length; i++) {
+      if (!deepEqual_(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  var ak = Object.keys(a);
+  if (ak.length !== Object.keys(b).length) return false;
+  for (i = 0; i < ak.length; i++) {
+    if (!Object.prototype.hasOwnProperty.call(b, ak[i]) || !deepEqual_(a[ak[i]], b[ak[i]])) return false;
+  }
+  return true;
+}
+
+// Tìm khóa định danh chung (id / teacherId) nếu cả 3 mảng đều là mảng đối tượng có khóa đó, không trùng.
+function detectIdKey_(base, mine, cur) {
+  var lists = [base || [], mine || [], cur || []];
+  for (var k = 0; k < MERGE_ID_KEYS.length; k++) {
+    var key = MERGE_ID_KEYS[k];
+    var ok = true;
+    var anyItem = false;
+    for (var l = 0; l < lists.length && ok; l++) {
+      var seen = {};
+      for (var i = 0; i < lists[l].length; i++) {
+        var item = lists[l][i];
+        anyItem = true;
+        if (!isPlainObject_(item) || typeof item[key] !== "string" || !item[key] || seen[item[key]]) {
+          ok = false;
+          break;
+        }
+        seen[item[key]] = true;
+      }
+    }
+    if (ok && anyItem) return key;
+  }
+  return null;
+}
+
+function indexByKey_(list, key) {
+  var map = {};
+  (list || []).forEach(function (item) { map[item[key]] = item; });
+  return map;
+}
+
+function idsByKey_(list, key) {
+  return (list || []).map(function (item) { return item[key]; });
+}
+
+// Chèn `id` vào `order` ngay sau phần tử đứng trước nó trong `source` (nếu có); phần tử cuối thì thêm vào cuối.
+function insertByNeighbour_(order, id, source, index) {
+  if (index === source.length - 1) {
+    order.push(id);
+    return;
+  }
+  for (var j = index - 1; j >= 0; j--) {
+    var pos = order.indexOf(source[j]);
+    if (pos !== -1) {
+      order.splice(pos + 1, 0, id);
+      return;
+    }
+  }
+  order.unshift(id);
+}
+
+function itemLabel_(item, key, ctx) {
+  var o = item || {};
+  var label = o.name || o.title;
+  if (!label && key === "teacherId") label = ctx.teacherNames[o.teacherId];
+  return String(label || o[key] || "?").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
+function addNote_(ctx, kind, path) {
+  ctx.notes.push({ kind: kind, path: path.join(" › ") });
+}
+
+function mergeValue_(base, mine, cur, path, ctx) {
+  if (deepEqual_(mine, base)) return cloneJson_(cur); // người dùng không đụng tới trường này
+  if (deepEqual_(cur, base)) return cloneJson_(mine); // chỉ người dùng sửa
+  if (deepEqual_(mine, cur)) return cloneJson_(cur); // hai bên sửa giống hệt nhau
+
+  if (isPlainObject_(mine) && isPlainObject_(cur)) {
+    return mergeObjects_(isPlainObject_(base) ? base : undefined, mine, cur, path, ctx);
+  }
+
+  if (Array.isArray(mine) && Array.isArray(cur)) {
+    var baseArr = Array.isArray(base) ? base : undefined;
+    var key = detectIdKey_(baseArr, mine, cur);
+    if (key) return mergeKeyedArray_(key, baseArr, mine, cur, path, ctx);
+    var byLine = mergeSameLengthLists_(baseArr, mine, cur, path, ctx);
+    if (byLine) return byLine;
+  }
+
+  // Cùng sửa một trường với hai giá trị khác nhau: lấy bản của người đang lưu cho riêng trường này.
+  addNote_(ctx, "conflict", path);
+  return cloneJson_(mine);
+}
+
+function mergeObjects_(base, mine, cur, path, ctx) {
+  var keys = [];
+  var seen = {};
+  [cur, mine, base || {}].forEach(function (obj) {
+    Object.keys(obj).forEach(function (k) {
+      if (!seen[k]) {
+        seen[k] = true;
+        keys.push(k);
+      }
+    });
+  });
+  var out = {};
+  keys.forEach(function (k) {
+    var v = mergeValue_(base ? base[k] : undefined, mine[k], cur[k], path.concat([k]), ctx);
+    if (v !== undefined) out[k] = v;
+  });
+  return out;
+}
+
+// Danh sách chuỗi (VD: câu hỏi khảo sát) cùng độ dài ở cả 3 bản: gộp theo từng dòng.
+function mergeSameLengthLists_(base, mine, cur, path, ctx) {
+  if (!base || base.length !== mine.length || base.length !== cur.length) return null;
+  var all = base.concat(mine, cur);
+  for (var i = 0; i < all.length; i++) {
+    if (all[i] !== null && typeof all[i] === "object") return null;
+  }
+  var out = [];
+  for (var n = 0; n < base.length; n++) {
+    out.push(mergeValue_(base[n], mine[n], cur[n], path.concat(["dòng " + (n + 1)]), ctx));
+  }
+  return out;
+}
+
+function mergeKeyedArray_(key, base, mine, cur, path, ctx) {
+  var bMap = indexByKey_(base, key);
+  var mMap = indexByKey_(mine, key);
+  var cMap = indexByKey_(cur, key);
+  var bIds = idsByKey_(base, key);
+  var mIds = idsByKey_(mine, key);
+  var cIds = idsByKey_(cur, key);
+
+  // Người dùng có sắp xếp lại thứ tự không? (so thứ tự các phần tử còn lại giữa bản gốc và bản đã sửa)
+  var mineSeq = mIds.filter(function (id) { return bMap[id] !== undefined; });
+  var baseSeq = bIds.filter(function (id) { return mMap[id] !== undefined; });
+  var reordered = !deepEqual_(mineSeq, baseSeq);
+
+  var order;
+  if (reordered) {
+    order = mIds.slice();
+    cIds.forEach(function (id, i) {
+      if (bMap[id] === undefined && mMap[id] === undefined) insertByNeighbour_(order, id, cIds, i);
+    });
+  } else {
+    order = cIds.slice();
+    mIds.forEach(function (id, i) {
+      if (bMap[id] === undefined && cMap[id] === undefined) insertByNeighbour_(order, id, mIds, i);
+    });
+  }
+
+  var out = [];
+  order.forEach(function (id) {
+    var inBase = bMap[id] !== undefined;
+    var inMine = mMap[id] !== undefined;
+    var inCur = cMap[id] !== undefined;
+    var label = itemLabel_(mMap[id] || cMap[id] || bMap[id], key, ctx);
+    var itemPath = path.concat([label]);
+
+    if (inMine && inCur) {
+      out.push(mergeValue_(bMap[id], mMap[id], cMap[id], itemPath, ctx));
+    } else if (inCur) {
+      if (!inBase) {
+        out.push(cloneJson_(cMap[id])); // người khác vừa thêm
+      } else if (!deepEqual_(bMap[id], cMap[id])) {
+        addNote_(ctx, "deleted-edited", itemPath); // bạn xóa, nhưng người khác vừa sửa mục này
+      } // còn lại: bạn xóa -> bỏ
+    } else if (inMine) {
+      if (!inBase) {
+        out.push(cloneJson_(mMap[id])); // bạn vừa thêm
+      } else if (!deepEqual_(bMap[id], mMap[id])) {
+        addNote_(ctx, "dropped-edit", itemPath); // người khác đã xóa, thay đổi của bạn ở mục này không áp dụng được
+      } // còn lại: người khác xóa -> bỏ
+    }
+  });
+  return out;
+}
+
+// Bỏ các trường chỉ sinh ra tự động trước khi gộp (tránh báo "cùng sửa" giả).
+function prepForMerge_(cfg) {
+  var copy = stripMeta_(cfg);
+  if (copy.school) delete copy.school.className;
+  return copy;
+}
+
+// Sau khi gộp: bỏ phân công trỏ tới giáo viên đã bị xóa, và đồng bộ các trường suy ra.
+function fixupMerged_(cfg, ctx, versions) {
+  cfg.configVersion = Math.max.apply(null, versions.concat([Number(cfg.configVersion) || 0]));
+  if (Array.isArray(cfg.teacherDirectory)) {
+    var valid = {};
+    cfg.teacherDirectory.forEach(function (t) { valid[t.id] = true; });
+    (cfg.gradeLevels || []).forEach(function (g) {
+      (g.classes || []).forEach(function (c) {
+        if (!Array.isArray(c.assignments)) return;
+        c.assignments = c.assignments.filter(function (a) {
+          if (a && valid[a.teacherId]) return true;
+          addNote_(ctx, "orphan", [g.name || g.id, c.name || c.id, ctx.teacherNames[a && a.teacherId] || (a && a.teacherId) || "?"]);
+          return false;
+        });
+      });
+    });
+  }
+  var firstClass = cfg.gradeLevels && cfg.gradeLevels[0] && cfg.gradeLevels[0].classes && cfg.gradeLevels[0].classes[0];
+  if (firstClass && cfg.school) cfg.school.className = firstClass.name;
+}
+
+function mergeConfigs_(base, mine, cur) {
+  var ctx = { notes: [], teacherNames: {} };
+  [base, mine, cur].forEach(function (cfg) {
+    (cfg.teacherDirectory || []).forEach(function (t) {
+      if (t && t.id && t.name) ctx.teacherNames[t.id] = String(t.name).trim();
+    });
+  });
+  var merged = mergeValue_(prepForMerge_(base), prepForMerge_(mine), prepForMerge_(cur), [], ctx);
+  fixupMerged_(merged, ctx, [Number(base.configVersion) || 0, Number(mine.configVersion) || 0, Number(cur.configVersion) || 0]);
+  return { config: merged, notes: ctx.notes };
+}
+
+// Giữ nguyên thứ tự khóa của file hiện tại (configRevision... nằm đúng chỗ) để commit không bị nhiễu.
+function orderLikeCurrent_(cfg, cur) {
+  var out = {};
+  Object.keys(cur).forEach(function (k) {
+    if (Object.prototype.hasOwnProperty.call(cfg, k)) out[k] = cfg[k];
+  });
+  Object.keys(cfg).forEach(function (k) {
+    if (!Object.prototype.hasOwnProperty.call(out, k)) out[k] = cfg[k];
+  });
+  return out;
+}
+
+// Một lần thử lưu: đọc bản mới nhất -> gộp -> commit. Trả về {retry:true} nếu có người vừa đẩy commit xen vào.
+function trySaveMerged_(st, args) {
+  var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
+  var headSha = ref.object.sha;
+  var headCommit = ghFetch_(st, "GET", "/git/commits/" + headSha);
+  var baseTreeSha = headCommit.tree.sha;
+  var currentCfg = readRepoConfig_(st, headSha);
+  var currentRevision = Number(currentCfg.configRevision) || 0;
+  var remoteChanged = currentRevision !== (Number(args.baseRevision) || 0);
+
+  var mergeResult = mergeConfigs_(args.base, args.config, currentCfg);
+  var merged = mergeResult.config;
+  var remoteInfo = {
+    remoteChanged: remoteChanged,
+    remoteUpdatedBy: remoteChanged ? currentCfg.configUpdatedBy || "" : "",
+    remoteUpdatedAt: remoteChanged ? currentCfg.configUpdatedAt || "" : "",
+    notes: mergeResult.notes
+  };
+
+  var tree = ghFetch_(st, "GET", "/git/trees/" + baseTreeSha + "?recursive=1");
+  var existing = {};
+  (tree.tree || []).forEach(function (t) { existing[t.path] = true; });
+
+  var newPhotoFiles = args.photoFiles.filter(function (f) { return !existing[f.path]; });
+  var unchanged = newPhotoFiles.length === 0 && deepEqual_(prepForMerge_(currentCfg), prepForMerge_(merged));
+  if (unchanged) {
+    return {
+      response: Object.assign({ ok: true, unchanged: true, merge: true, revision: currentRevision, config: currentCfg }, remoteInfo)
+    };
+  }
+
+  var nowMs = Date.now();
+  merged.configRevision = nowMs;
+  merged.configUpdatedBy = args.editor;
+  merged.configUpdatedAt = new Date(nowMs).toISOString();
+  merged = orderLikeCurrent_(merged, currentCfg);
+  var configText = buildConfigJs_(merged);
+
+  var entries = [];
+  newPhotoFiles.forEach(function (f) {
+    if (!args.blobShas[f.path]) {
+      args.blobShas[f.path] = ghFetch_(st, "POST", "/git/blobs", { content: f.base64, encoding: "base64" }).sha;
+    }
+    entries.push({ path: f.path, mode: "100644", type: "blob", sha: args.blobShas[f.path] });
+  });
+  var cfgBlob = ghFetch_(st, "POST", "/git/blobs", {
+    content: Utilities.base64Encode(configText, Utilities.Charset.UTF_8),
+    encoding: "base64"
+  });
+  entries.push({ path: CONFIG_PATH, mode: "100644", type: "blob", sha: cfgBlob.sha });
+
+  // Xóa ảnh giáo viên cũ không còn được dùng trong bản ĐÃ GỘP (ảnh người khác vừa thêm vẫn được giữ).
+  var oldRefs = JSON.stringify(currentCfg).match(/images\/gv-[A-Za-z0-9._-]+/g) || [];
+  var newText = JSON.stringify(merged);
+  var removed = {};
+  oldRefs.forEach(function (p) {
+    if (!removed[p] && existing[p] && newText.indexOf(p) === -1) {
+      removed[p] = true;
+      entries.push({ path: p, mode: "100644", type: "blob", sha: null });
+    }
+  });
+
+  var newTree = ghFetch_(st, "POST", "/git/trees", { base_tree: baseTreeSha, tree: entries });
+  var message = "Cập nhật cấu hình từ trang admin (" + args.editor + ")";
+  if (remoteChanged) message += " - đã gộp với thay đổi của " + (currentCfg.configUpdatedBy || "người khác");
+  var commit = ghFetch_(st, "POST", "/git/commits", { message: message, tree: newTree.sha, parents: [headSha] });
+
+  try {
+    // force:false -> GitHub từ chối nếu có commit mới chen vào giữa chừng; khi đó đọc lại và gộp lại.
+    ghFetch_(st, "PATCH", "/git/refs/heads/" + st.branch, { sha: commit.sha, force: false });
+  } catch (refErr) {
+    if (refErr.status === 422 || refErr.status === 409) return { retry: true };
+    throw refErr;
+  }
+
+  return {
+    response: Object.assign(
+      {
+        ok: true,
+        merge: true,
+        revision: nowMs,
+        config: merged,
+        commitSha: commit.sha,
+        commitUrl: "https://github.com/" + st.owner + "/" + st.repo + "/commit/" + commit.sha
+      },
+      remoteInfo
+    )
+  };
+}
+
+// POST {action:"saveConfig", password, editor, baseRevision, base, config, photos:[{path,dataUrl}]}
 function handleSaveConfig_(payload) {
   try {
     var st = ghSettings_();
@@ -546,7 +906,16 @@ function handleSaveConfig_(payload) {
     if (!hasClass) {
       return jsonResponse({ ok: false, code: "invalid", error: "Cấu hình phải có ít nhất 1 lớp." });
     }
-    if (JSON.stringify(newCfg).indexOf("data:image") !== -1) {
+    // Bắt buộc có bản gốc để chỉ áp dụng phần người dùng đã sửa. Không còn chế độ "ghi đè toàn bộ".
+    var baseCfg = payload.base;
+    if (!baseCfg || typeof baseCfg !== "object" || !baseCfg.school || !Array.isArray(baseCfg.gradeLevels)) {
+      return jsonResponse({
+        ok: false,
+        code: "client_outdated",
+        error: "Trang admin đang chạy bản cũ nên chưa thể gộp thay đổi an toàn. Hãy nhấn Ctrl + F5 để tải lại trang rồi lưu lại."
+      });
+    }
+    if (JSON.stringify(newCfg).indexOf("data:image") !== -1 || JSON.stringify(baseCfg).indexOf("data:image") !== -1) {
       return jsonResponse({ ok: false, code: "invalid", error: "Cấu hình còn chứa ảnh dạng base64; ảnh phải được gửi riêng trong mục photos." });
     }
 
@@ -568,86 +937,23 @@ function handleSaveConfig_(payload) {
       photoFiles.push({ path: path, base64: m[2] });
     }
 
-    var editor = sanitizeEditorName_(payload.editor);
-
-    // Đọc trạng thái hiện tại trên GitHub
-    var ref = ghFetch_(st, "GET", "/git/ref/heads/" + st.branch);
-    var headSha = ref.object.sha;
-    var headCommit = ghFetch_(st, "GET", "/git/commits/" + headSha);
-    var baseTreeSha = headCommit.tree.sha;
-    var currentCfg = readRepoConfig_(st, headSha);
-    var currentRevision = Number(currentCfg.configRevision) || 0;
-    var baseRevision = Number(payload.baseRevision) || 0;
-
-    if (!payload.force && baseRevision !== currentRevision) {
-      return jsonResponse({
-        ok: false,
-        code: "conflict",
-        error: "Có người khác vừa lưu thay đổi mới hơn.",
-        revision: currentRevision,
-        updatedBy: currentCfg.configUpdatedBy || "",
-        updatedAt: currentCfg.configUpdatedAt || ""
-      });
-    }
-
-    var tree = ghFetch_(st, "GET", "/git/trees/" + baseTreeSha + "?recursive=1");
-    var existing = {};
-    (tree.tree || []).forEach(function (t) { existing[t.path] = true; });
-
-    var newPhotoFiles = photoFiles.filter(function (f) { return !existing[f.path]; });
-    var unchanged =
-      newPhotoFiles.length === 0 &&
-      JSON.stringify(stripMeta_(currentCfg)) === JSON.stringify(stripMeta_(newCfg));
-    if (unchanged) {
-      return jsonResponse({ ok: true, unchanged: true, revision: currentRevision, config: currentCfg });
-    }
-
-    var nowMs = Date.now();
-    newCfg.configRevision = nowMs;
-    newCfg.configUpdatedBy = editor;
-    newCfg.configUpdatedAt = new Date(nowMs).toISOString();
-    var configText = buildConfigJs_(newCfg);
-
-    var entries = [];
-    newPhotoFiles.forEach(function (f) {
-      var blob = ghFetch_(st, "POST", "/git/blobs", { content: f.base64, encoding: "base64" });
-      entries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
-    });
-    var cfgBlob = ghFetch_(st, "POST", "/git/blobs", {
-      content: Utilities.base64Encode(configText, Utilities.Charset.UTF_8),
-      encoding: "base64"
-    });
-    entries.push({ path: CONFIG_PATH, mode: "100644", type: "blob", sha: cfgBlob.sha });
-
-    // Xóa ảnh giáo viên cũ không còn được dùng (chỉ các ảnh images/gv-* mà bản cũ từng tham chiếu)
-    var oldRefs = JSON.stringify(currentCfg).match(/images\/gv-[A-Za-z0-9._-]+/g) || [];
-    var newText = JSON.stringify(newCfg);
-    var removed = {};
-    oldRefs.forEach(function (p) {
-      if (!removed[p] && existing[p] && newText.indexOf(p) === -1) {
-        removed[p] = true;
-        entries.push({ path: p, mode: "100644", type: "blob", sha: null });
-      }
-    });
-
-    var newTree = ghFetch_(st, "POST", "/git/trees", { base_tree: baseTreeSha, tree: entries });
-    var message = "Cập nhật cấu hình từ trang admin (" + editor + ")";
-    var commit = ghFetch_(st, "POST", "/git/commits", { message: message, tree: newTree.sha, parents: [headSha] });
-    try {
-      ghFetch_(st, "PATCH", "/git/refs/heads/" + st.branch, { sha: commit.sha, force: false });
-    } catch (refErr) {
-      if (refErr.status === 422 || refErr.status === 409) {
-        return jsonResponse({ ok: false, code: "conflict", error: "Có người khác vừa lưu cùng lúc. Vui lòng tải lại bản mới nhất rồi lưu lại.", revision: currentRevision, updatedBy: "", updatedAt: "" });
-      }
-      throw refErr;
-    }
-
-    return jsonResponse({
-      ok: true,
-      revision: nowMs,
+    var args = {
+      editor: sanitizeEditorName_(payload.editor),
+      baseRevision: payload.baseRevision,
+      base: baseCfg,
       config: newCfg,
-      commitSha: commit.sha,
-      commitUrl: "https://github.com/" + st.owner + "/" + st.repo + "/commit/" + commit.sha
+      photoFiles: photoFiles,
+      blobShas: {}
+    };
+
+    for (var attempt = 1; attempt <= MAX_SAVE_ATTEMPTS; attempt++) {
+      var result = trySaveMerged_(st, args);
+      if (!result.retry) return jsonResponse(result.response);
+    }
+    return jsonResponse({
+      ok: false,
+      code: "busy",
+      error: "Có nhiều người đang lưu cùng lúc nên hệ thống chưa ghi được. Dữ liệu của bạn chưa mất - hãy bấm Lưu lại sau vài giây."
     });
   } catch (err) {
     return jsonResponse({ ok: false, code: "error", error: String(err && err.message ? err.message : err) });

@@ -179,6 +179,8 @@
     draftTeachers: [],
     adminGradeId: "",
     adminClassId: "",
+    adminBasePromise: null, // bản gốc (đã chuẩn hóa) lúc người dùng mở/tải lại form - dùng để biết người dùng đã sửa gì
+    adminBaseRevision: 0,
     statsGradeFilter: "all",
     statsClassFilter: "all",
     statsTeacherFilter: "all",
@@ -1050,6 +1052,17 @@
     renderAdminClassSelectors();
     renderAdminTeacherList();
     renderLocalResponses();
+    snapshotAdminBase();
+  }
+
+  // Ghi nhớ "bản gốc" mà người dùng đang chỉnh sửa (chuẩn hóa giống hệt lúc lưu).
+  // Khi bấm lưu, máy chủ chỉ áp dụng phần KHÁC giữa bản gốc này và bản đã sửa lên bản mới nhất trên GitHub,
+  // nên thay đổi của người lưu trước đó không bị ghi đè.
+  function snapshotAdminBase() {
+    const snapshot = buildUpdatedConfigFromModal();
+    state.adminBaseRevision = Number(config.configRevision) || 0;
+    state.adminBasePromise = extractPhotosForSync(snapshot).then((r) => r.config);
+    state.adminBasePromise.catch(() => {});
   }
 
   const isAdminPage = document.body.dataset.page === "admin";
@@ -1397,7 +1410,7 @@
     const g = getDraftGrade();
     if (!g) return;
     const newNum = g.classes.length + 1;
-    const newId = `${g.id}-lop-${Date.now()}`;
+    const newId = `${g.id}-lop-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
     const newName = `LỚP MỚI ${newNum}`;
     g.classes.push({
       id: newId,
@@ -1821,7 +1834,22 @@
     if (!el) return;
     el.textContent = message || "";
     el.dataset.kind = kind || "";
+    el.style.whiteSpace = "pre-line";
     el.hidden = !message;
+  }
+
+  // Tóm tắt các điểm cần người dùng biết sau khi máy chủ gộp thay đổi.
+  function describeMergeNotes(notes) {
+    const list = Array.isArray(notes) ? notes : [];
+    const text = {
+      conflict: (n) => `• Cùng sửa một mục: ${n.path} → đã giữ bản của bạn.`,
+      "dropped-edit": (n) => `• ${n.path}: người khác đã xóa mục này trước đó nên thay đổi của bạn ở mục này không áp dụng.`,
+      "deleted-edited": (n) => `• ${n.path}: bạn đã xóa, nhưng người khác vừa sửa mục này (đã xóa theo ý bạn).`,
+      orphan: (n) => `• Đã bỏ phân công vì giáo viên đã bị người khác xóa: ${n.path}.`
+    };
+    const lines = list.slice(0, 6).map((n) => (text[n.kind] ? text[n.kind](n) : `• ${n.path}`));
+    if (list.length > 6) lines.push(`• ...và ${list.length - 6} mục khác.`);
+    return lines.join("\n");
   }
 
   function restoreSyncCredentials() {
@@ -1870,6 +1898,9 @@
       120000
     );
   }
+
+  const NO_MERGE_SUPPORT_MSG =
+    "Google Apps Script chưa phải bản mới biết gộp thay đổi của nhiều người (nếu lưu sẽ có nguy cơ ghi đè dữ liệu người khác). Hãy dán lại google-apps-script.gs và Deploy phiên bản mới.";
 
   const NO_SYNC_SUPPORT_MSG =
     "Google Apps Script chưa phải bản mới hỗ trợ đồng bộ GitHub. Hãy dán lại google-apps-script.gs, thêm Script properties và Deploy phiên bản mới.";
@@ -1943,6 +1974,14 @@
     return { config: replaceDataUrls(cfg, map), photos, allPaths: map };
   }
 
+  // Bản đã gộp từ máy chủ chỉ có đường dẫn ảnh (images/gv-xxx.jpg). Với ảnh vừa chọn trong phiên này,
+  // đổi lại về base64 để hiển thị ngay mà chưa cần chờ GitHub Pages triển khai.
+  function restorePhotoDataUrls(cfg, dataUrlToPath) {
+    const pathToDataUrl = new Map();
+    dataUrlToPath.forEach((path, dataUrl) => pathToDataUrl.set(path, dataUrl));
+    return replaceDataUrls(cfg, pathToDataUrl);
+  }
+
   let isSyncing = false;
 
   $("saveAdminBtn")?.addEventListener("click", async () => {
@@ -1993,56 +2032,52 @@
 
     const btn = $("saveAdminBtn");
     const oldLabel = btn.textContent;
-    const baseRevision = Number(config.configRevision) || 0;
+    const basePromise = state.adminBasePromise;
+    const baseRevision = state.adminBaseRevision;
+    if (!basePromise) {
+      showToast("Chưa có bản gốc để so sánh. Hãy đóng rồi mở lại cửa sổ chỉnh sửa.");
+      return;
+    }
+    const modalBody = document.querySelector("#adminModal .modal-body");
     isSyncing = true;
     btn.disabled = true;
     btn.textContent = "Đang đồng bộ lên GitHub...";
+    // Khóa form trong lúc lưu: sau khi lưu form được làm mới theo bản đã gộp nên không để gõ dở bị mất.
+    if (modalBody) modalBody.inert = true;
     setSyncStatus("Đang gửi dữ liệu lên GitHub, vui lòng đợi (có thể mất 10-30 giây, đừng đóng trang)...", "pending");
 
-    const send = (force) =>
+    // Gửi cả "bản gốc" (base) lẫn bản đã sửa: máy chủ chỉ áp dụng phần người dùng đã sửa lên bản mới nhất.
+    const send = (base) =>
       scriptPost({
         action: "saveConfig",
         password,
         editor,
         baseRevision,
-        force: !!force,
+        base,
         config: prepared.config,
         photos: prepared.photos
       });
 
     try {
-      // Kiểm tra script đã là bản mới trước khi gửi (bản cũ sẽ ghi nhầm dữ liệu vào Google Sheets)
+      const base = await basePromise;
+
+      // Kiểm tra script đã là bản mới trước khi gửi (bản cũ không biết gộp và có thể ghi nhầm dữ liệu)
       const pre = await scriptGet("getConfig");
       if (!pre || !pre.ok || !pre.config) throw new Error((pre && pre.error) || NO_SYNC_SUPPORT_MSG);
+      if (pre.mergeSupported !== true) throw new Error(NO_MERGE_SUPPORT_MSG);
 
       let res;
       try {
-        res = await send(false);
+        res = await send(base);
       } catch (netErr) {
         // Không đọc được phản hồi: kiểm tra xem GitHub đã nhận chưa
         await new Promise((r) => setTimeout(r, 4000));
         const check = await scriptGet("getConfig");
         if (check && check.ok && check.config && Number(check.revision) > baseRevision && check.config.configUpdatedBy === editor) {
-          res = { ok: true, revision: check.revision, config: check.config };
+          res = { ok: true, revision: check.revision, config: check.config, remoteChanged: true, notes: [] };
         } else {
           throw netErr;
         }
-      }
-
-      if (res && res.code === "conflict") {
-        const who = res.updatedBy
-          ? ` (${res.updatedBy}${res.updatedAt ? ", " + new Date(res.updatedAt).toLocaleString("vi-VN") : ""})`
-          : "";
-        const overwrite = window.confirm(
-          `Có người khác${who} vừa lưu thay đổi mới hơn bản bạn đang mở.\n\n` +
-            `Bấm OK để GHI ĐÈ bằng bản của bạn (thay đổi của họ sẽ mất).\n` +
-            `Bấm Hủy để giữ nguyên, sau đó bấm "Tải lại bản mới nhất" và chỉnh lại.`
-        );
-        if (!overwrite) {
-          setSyncStatus("Chưa lưu: có người khác đã cập nhật trước. Bấm \"Tải lại bản mới nhất\" rồi chỉnh sửa lại.", "error");
-          return;
-        }
-        res = await send(true);
       }
 
       if (!res || !res.ok) {
@@ -2055,22 +2090,43 @@
         return;
       }
 
-      localCopy.configRevision = Number(res.revision) || Date.now();
-      localCopy.configUpdatedBy = (res.config && res.config.configUpdatedBy) || editor;
-      localCopy.configUpdatedAt = (res.config && res.config.configUpdatedAt) || new Date().toISOString();
-      applyConfigToPages(localCopy, {
+      // Dùng BẢN ĐÃ GỘP do máy chủ trả về (gồm cả thay đổi của người lưu trước), giữ ảnh vừa chọn dạng base64 để hiện ngay.
+      const mergedLocal = res.config ? restorePhotoDataUrls(res.config, prepared.allPaths) : localCopy;
+      mergedLocal.configRevision = Number(res.revision) || Number(mergedLocal.configRevision) || Date.now();
+      mergedLocal.configUpdatedBy = mergedLocal.configUpdatedBy || editor;
+      mergedLocal.configUpdatedAt = mergedLocal.configUpdatedAt || new Date().toISOString();
+
+      const hhmm = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+      const who = res.remoteUpdatedBy || "người khác";
+      const notesText = describeMergeNotes(res.notes);
+      let message;
+      if (res.unchanged && !res.remoteChanged) {
+        message = `Lúc ${hhmm}: không có thay đổi nào so với bản trên GitHub. Bạn có thể tiếp tục chỉnh sửa.`;
+      } else if (res.unchanged) {
+        message = `Lúc ${hhmm}: bạn chưa sửa gì mới; đã tải về bản mới nhất do ${who} lưu.`;
+      } else if (res.remoteChanged) {
+        message =
+          `Đã lưu lúc ${hhmm}. Trong lúc bạn chỉnh sửa, ${who} đã lưu thay đổi khác. Hệ thống đã GỘP cả hai: ` +
+          `chỉ phần bạn sửa được áp dụng, thay đổi của ${who} được giữ nguyên và đã hiện trên form.`;
+      } else {
+        message = `Đã lưu & đồng bộ lúc ${hhmm}. Bạn có thể tiếp tục chỉnh sửa (phụ huynh thấy thay đổi sau khoảng 1-2 phút).`;
+      }
+      if (notesText) message += "\n" + notesText;
+
+      applyConfigToPages(mergedLocal, {
         notifyMessage: res.unchanged
-          ? "Không có thay đổi nào so với bản trên GitHub."
-          : "Đã đồng bộ lên GitHub! Các máy khác sẽ thấy thay đổi sau khoảng 1-2 phút."
+          ? "Không có thay đổi nào của bạn để lưu."
+          : res.remoteChanged
+            ? "Đã lưu và gộp với thay đổi của người khác!"
+            : "Đã đồng bộ lên GitHub! Các máy khác sẽ thấy thay đổi sau khoảng 1-2 phút."
       });
       syncedPhotoPaths = prepared.allPaths; // chỉ giữ ảnh còn được dùng, tránh nhầm khi chọn lại ảnh đã bị xóa
-      const hhmm = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-      setSyncStatus(
-        res.unchanged
-          ? `Lúc ${hhmm}: không có thay đổi nào so với bản trên GitHub. Bạn có thể tiếp tục chỉnh sửa.`
-          : `Đã lưu & đồng bộ lúc ${hhmm}. Bạn có thể tiếp tục chỉnh sửa người tiếp theo (phụ huynh thấy thay đổi sau khoảng 1-2 phút).`,
-        "success"
-      );
+
+      // Có thay đổi của người khác được gộp vào -> nạp lại form theo bản đã gộp; nếu không chỉ cần ghi nhớ bản gốc mới.
+      if (res.remoteChanged) fillAdminModal();
+      else snapshotAdminBase();
+
+      setSyncStatus(message, notesText ? "pending" : "success");
     } catch (err) {
       console.error("Lỗi đồng bộ GitHub:", err);
       setSyncStatus(
@@ -2081,6 +2137,7 @@
       isSyncing = false;
       btn.disabled = false;
       btn.textContent = oldLabel;
+      if (modalBody) modalBody.inert = false;
     }
   });
 

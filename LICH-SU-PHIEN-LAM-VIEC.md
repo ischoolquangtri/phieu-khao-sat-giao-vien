@@ -141,3 +141,14 @@ Khi ngồi vào máy tính ở nhà, bạn làm theo 4 bước sau:
 - **`app.js`:** bản lưu cục bộ chỉ được ưu tiên khi `configRevision` mới hơn `config.js` (khoảng 1–2 phút sau khi lưu, lúc Pages chưa kịp deploy). `index.html` và `admin.html` nạp `config.js?v=<phút>` để không bị cache cũ.
 - **Cần làm một lần:** xem [HUONG-DAN-DONG-BO-GITHUB.md](./HUONG-DAN-DONG-BO-GITHUB.md) (tạo token, dán lại `google-apps-script.gs`, khai báo Script properties, chạy `kiemTraKetNoiGitHub`, Deploy phiên bản mới).
 
+---
+
+## Cập nhật 14/12/2026 - Lưu cấu hình không còn ghi đè dữ liệu của người lưu trước
+
+**Vấn đề:** trước đây `saveConfig` ghi nguyên cả `config.js` của người đang lưu. Khi báo "có người khác vừa lưu", bấm OK (`force`) sẽ ghi đè toàn bộ và làm mất thay đổi của người trước.
+
+**Giải pháp (gộp 3 chiều):**
+- `app.js`: khi mở/tải lại form, `snapshotAdminBase()` chụp "bản gốc" (qua `buildUpdatedConfigFromModal()` + `extractPhotosForSync()`), lưu vào `state.adminBasePromise` cùng `state.adminBaseRevision`. Khi lưu gửi `base` + `config`. Bỏ hộp thoại và cờ `force`. Sau khi lưu dùng **bản đã gộp** máy chủ trả về, nạp lại form nếu `remoteChanged`, và hiện các cảnh báo (`describeMergeNotes`). Trang từ chối lưu nếu Apps Script chưa trả `mergeSupported`. Id lớp mới thêm hậu tố ngẫu nhiên.
+- `google-apps-script.gs`: `mergeConfigs_` gộp theo `id` / `teacherId` (đối tượng gộp theo từng trường; danh sách câu hỏi cùng độ dài gộp theo từng dòng; xử lý thứ tự, thêm, xóa; dọn phân công mồ côi). `trySaveMerged_` đọc bản mới nhất, gộp, commit; nếu GitHub từ chối `PATCH ref` (có commit chen giữa) thì đọc lại và gộp lại tối đa `MAX_SAVE_ATTEMPTS` (4) lần. Không có `base` => từ chối (`client_outdated`), nên không còn đường ghi đè. `getConfig` trả thêm `mergeSupported: true`.
+- **Khi triển khai:** dán lại `google-apps-script.gs`, Deploy "Phiên bản mới" (giữ link `/exec`), rồi push `app.js`, `admin.html`, `index.html` (đã đổi `app.js?v=20261214`).
+
