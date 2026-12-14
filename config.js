@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797213628806,
+  "configRevision": 1797213709816,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -19,7 +19,7 @@ window.SURVEY_CONFIG = {
     "logoUrl": "",
     "privacyNote": "Phiếu khảo sát hoàn toàn ẩn danh. Hệ thống không tự động thu thập tên hay email của Quý phụ huynh trừ khi Quý phụ huynh chủ động cung cấp.",
     "welcomeParagraphs": [
-      "Trường Hội nhập Quốc tế iSchool Quảng Trị chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool được đồng hành cùng quý vị trong việc chăm sóc và giáo dục con trẻ.",
+      "Trường Hội nhập Quốc tế iSchool Quảng Trị chân thành cảm ơn Quý phụ huynh đã tin tưởng lựa chọn iSchool để đồng hành cùng Quý phụ huynh trong việc chăm sóc và giáo dục con trẻ.",
       "Bên cạnh vai trò rất lớn của trường học, gia đình cũng có tầm ảnh hưởng nhất định đến sự nghiệp giáo dục thế hệ trẻ. Vì vậy, nhà trường thực hiện bảng khảo sát độ hài lòng của phụ huynh học sinh về giáo viên đứng lớp nhằm cải thiện và nâng cao hơn nữa chất lượng chăm sóc và giáo dục trẻ.",
       "Nhà trường kính mong Quý phụ huynh dành ít phút thời gian quý báu để hoàn thành phiếu khảo sát này. Chân thành cảm ơn Quý phụ huynh và kính chúc Quý phụ huynh sức khỏe, thành công!"
     ],
@@ -751,6 +751,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Aerobic ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-mxlnalzrhqcw",
+              "role": "GV Bộ môn Tiếng Anh ",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         }
@@ -762,7 +768,7 @@ window.SURVEY_CONFIG = {
       "classes": [
         {
           "id": "lop-1a",
-          "name": "LỚP 4B",
+          "name": "LỚP 1A",
           "criteria": {
             "homeroom": [
               "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
@@ -791,7 +797,7 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
-              "teacherId": "gv-mxmk5s9ae2o6",
+              "teacherId": "lop-1a-gv-1",
               "role": "GV Chủ nhiệm",
               "criteriaType": "homeroom",
               "required": true
@@ -799,6 +805,12 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "lop-1a-gv-2",
               "role": "GV Bộ môn Tiếng Anh ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-3",
+              "role": "GV Bộ môn Tiếng Trung",
               "criteriaType": "subject",
               "required": true
             },
@@ -821,8 +833,32 @@ window.SURVEY_CONFIG = {
               "required": true
             },
             {
-              "teacherId": "lop-4a-gv-1",
-              "role": "GV Chủ nhiệm",
+              "teacherId": "gv-1797149277588",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797149273447",
+              "role": "GV Bộ môn Aerobic ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139664802",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797140376738",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxmml99154r0",
+              "role": "GV Phó Chủ Nhiệm ",
               "criteriaType": "homeroom",
               "required": true
             }
@@ -899,6 +935,42 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "gv-1797149277588",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797149273447",
+              "role": "GV Bộ môn Aerobic ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797139664802",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-1797140376738",
+              "role": "GV Bộ môn Thể Dục ",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxmmbl6r770a",
+              "role": "GV Bộ môn Âm Nhạc",
+              "criteriaType": "subject",
+              "required": true
+            },
+            {
+              "teacherId": "gv-mxmml99154r0",
+              "role": "GV Bộ môn",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -953,12 +1025,6 @@ window.SURVEY_CONFIG = {
             {
               "teacherId": "lop-3a-gv-4",
               "role": "GV Bộ môn",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxlnalzrhqcw",
-              "role": "GV Bộ môn Tiếng Anh ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1051,6 +1117,12 @@ window.SURVEY_CONFIG = {
           },
           "assignments": [
             {
+              "teacherId": "lop-4a-gv-1",
+              "role": "GV Chủ nhiệm",
+              "criteriaType": "homeroom",
+              "required": true
+            },
+            {
               "teacherId": "lop-4a-gv-2",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
@@ -1064,12 +1136,6 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "lop-4a-gv-4",
-              "role": "GV Bộ môn",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-2",
               "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
@@ -1129,62 +1195,6 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn",
               "criteriaType": "subject",
               "required": true
-            },
-            {
-              "teacherId": "gv-mxlnalzrhqcw",
-              "role": "GV Bộ môn",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "lop-1a-gv-2",
-              "role": "GV Bộ môn",
-              "criteriaType": "subject",
-              "required": true
-            },
-            {
-              "teacherId": "gv-mxmlge44ig5a",
-              "role": "GV Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
-            }
-          ]
-        },
-        {
-          "id": "tieu-hoc-lop-1797213386747",
-          "name": "Lớp 1A",
-          "criteria": {
-            "homeroom": [
-              "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
-              "Giao tiếp, ứng xử với học sinh một cách mẫu mực, ân cần, tình cảm, tôn trọng, công bằng; đồng thời tạo mối quan hệ thân thiện giữa thầy và trò.",
-              "Tổ chức tốt giờ ăn, giờ ngủ khiến học sinh ăn ngon miệng, ngủ sâu giấc, vệ sinh cá nhân tốt.",
-              "Môi trường giáo dục thân thiện, luôn sáng tạo, học sinh ham học, yêu thích trường, lớp.",
-              "Tổ chức các hoạt động học tập trong lớp, ngoài trời đa dạng, phong phú, luôn tạo hứng khởi cho các em trong quá trình học (PH cảm nhận qua HS).",
-              "Giáo viên áp dụng công nghệ thông tin vào giảng dạy và học tập một cách có hiệu quả (PH cảm nhận qua học sinh).",
-              "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
-              "Tổ chức cho học sinh tham gia chương trình tham quan dã ngoại đầy đủ, có hiệu quả.",
-              "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Học sinh ra về đầu tóc, đồ dùng sắp xếp gọn gàng; duy trì kỹ năng chào thầy cô giáo (trước khi ra về) và quý bậc ông, bà, bố, mẹ (khi đến đón trẻ)."
-            ],
-            "subject": [
-              "Gần gũi, tôn trọng, trung thực và hợp tác với phụ huynh trong công tác giáo dục học sinh suốt cả năm học.",
-              "Giao tiếp, ứng xử với học sinh một cách mẫu mực, ân cần, tình cảm, tôn trọng, công bằng.",
-              "Tạo mối quan hệ thân thiện giữa thầy và trò.",
-              "Môi trường giáo dục thân thiện, luôn sáng tạo, học sinh ham học, yêu thích trường, lớp.",
-              "Tổ chức các hoạt động học tập trong lớp, ngoài trời đa dạng, phong phú, luôn tạo hứng khởi cho các em trong quá trình học (PH cảm nhận qua HS).",
-              "Giáo viên áp dụng công nghệ thông tin vào giảng dạy và học tập một cách có hiệu quả (PH cảm nhận qua học sinh).",
-              "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
-              "Phối hợp GVCN tổ chức cho học sinh tham gia chương trình ngoại khóa hiệu quả.",
-              "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
-            ]
-          },
-          "assignments": [
-            {
-              "teacherId": "lop-1a-gv-1",
-              "role": "GV Chủ nhiệm",
-              "criteriaType": "homeroom",
-              "required": true
             }
           ]
         }
@@ -1197,7 +1207,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T02:00:28.806Z",
+  "configUpdatedAt": "2026-12-14T02:01:49.816Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1215,7 +1225,7 @@ window.SURVEY_CONFIG = {
       "id": "sunshine-1-gv-3",
       "name": "Dương Thị Minh Thủy ",
       "phone": "0915043957",
-      "avatarUrl": ""
+      "avatarUrl": "images/gv-d112f22b85e5.jpg"
     },
     {
       "id": "gv-1797139180281",
@@ -1243,25 +1253,25 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-1797149277588",
-      "name": "Trần Văn Khang ",
+      "name": "Trần Văn Khang",
       "phone": "",
       "avatarUrl": "images/gv-bcd3c45d51b9.jpg"
     },
     {
       "id": "nursery-1-gv-1",
-      "name": "Trần Thị Mỹ Tâm ",
+      "name": "Trần Thị Mỹ Tâm",
       "phone": "",
       "avatarUrl": "images/gv-bb7ea19d24ee.jpg"
     },
     {
       "id": "nursery-1-gv-2",
-      "name": "Nguyễn Thị Thu Xây ",
+      "name": "Nguyễn Thị Thu Xây",
       "phone": "0914143203",
       "avatarUrl": "images/gv-074af84826a4.jpg"
     },
     {
       "id": "nursery-1-gv-3",
-      "name": "Cao Thị Kim Ngân ",
+      "name": "Cao Thị Kim Ngân",
       "phone": "0369360148",
       "avatarUrl": "images/gv-cf84f7ba028a.jpg"
     },
@@ -1273,67 +1283,67 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-1797139450567",
-      "name": "Đào Tiên ",
+      "name": "Đào Tiên",
       "phone": "",
       "avatarUrl": "images/gv-be172a1071cd.jpg"
     },
     {
       "id": "kindy-3-1-gv-1",
-      "name": "Nguyễn Thị Hương Chi ",
+      "name": "Nguyễn Thị Hương Chi",
       "phone": "",
       "avatarUrl": "images/gv-983086531374.jpg"
     },
     {
       "id": "kindy-3-1-gv-2",
-      "name": "Ngô Thị Thúy ",
+      "name": "Ngô Thị Thúy",
       "phone": "",
       "avatarUrl": "images/gv-4fed4375d968.jpg"
     },
     {
       "id": "gv-1797139652355",
-      "name": "Trần Thị Hoàng Yến ",
+      "name": "Trần Thị Hoàng Yến",
       "phone": "0915034016",
       "avatarUrl": "images/gv-02b31aed5733.jpg"
     },
     {
       "id": "gv-1797139655858",
-      "name": "Nguyễn Thế Vũ ",
+      "name": "Nguyễn Thế Vũ",
       "phone": "0889.900.332",
       "avatarUrl": "images/gv-f31504d0d067.jpg"
     },
     {
       "id": "gv-1797139664802",
-      "name": "Phạm Chí Thanh ",
+      "name": "Phạm Chí Thanh",
       "phone": "0935784767",
       "avatarUrl": "images/gv-46df6ba27b2e.jpg"
     },
     {
       "id": "kindy-3-2-gv-1",
-      "name": "Nguyễn Thái Khánh Hoàng ",
+      "name": "Nguyễn Thái Khánh Hoàng",
       "phone": "0947241468",
       "avatarUrl": "images/gv-f180ec751af3.jpg"
     },
     {
       "id": "kindy-3-2-gv-2",
-      "name": "Hồ Thị Chinh ",
+      "name": "Hồ Thị Chinh",
       "phone": "",
       "avatarUrl": "images/gv-63ec11d6822d.jpg"
     },
     {
       "id": "gv-1797140376738",
-      "name": "Lê Ngọc Tuấn ",
+      "name": "Lê Ngọc Tuấn",
       "phone": "0981368845",
       "avatarUrl": "images/gv-8b95bfcd0466.jpg"
     },
     {
       "id": "kindy-4-1-gv-1",
-      "name": "Võ Thị Thu Hồng ",
+      "name": "Võ Thị Thu Hồng",
       "phone": "",
       "avatarUrl": "images/gv-bdf4091a50f7.jpg"
     },
     {
       "id": "kindy-4-1-gv-2",
-      "name": "Nguyễn Thị Hoài Thương ",
+      "name": "Nguyễn Thị Hoài Thương",
       "phone": "0763.606.484",
       "avatarUrl": "images/gv-45344c583dc7.jpg"
     },
@@ -1357,25 +1367,25 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "kindy-4-2-gv-2",
-      "name": "Hoàng Thị Diệu hảo ",
+      "name": "Hoàng Thị Diệu Hảo ",
       "phone": "",
       "avatarUrl": "images/gv-8acacf70c27e.jpg"
     },
     {
       "id": "gv-1797151124831",
-      "name": "Trần Thị Nguyên Hoa ",
+      "name": "Trần Thị Nguyên Hoa",
       "phone": "",
       "avatarUrl": "images/gv-8a721ff49f17.jpg"
     },
     {
       "id": "kindy-5-1-gv-1",
-      "name": "Lê Thị Thu Hoài ",
+      "name": "Lê Thị Thu Hoài",
       "phone": "",
       "avatarUrl": "images/gv-323021dc2f32.jpg"
     },
     {
       "id": "kindy-5-1-gv-2",
-      "name": "Lê Thị Ngọc Châu ",
+      "name": "Lê Thị Ngọc Châu",
       "phone": "",
       "avatarUrl": "images/gv-2e4a436ad089.jpg"
     },
@@ -1387,19 +1397,19 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-1a-gv-1",
-      "name": "Nguyễn Thị Hoàng Diệu ",
+      "name": "Nguyễn Thị Hoàng Diệu",
       "phone": "",
       "avatarUrl": "images/gv-b74959cfc012.jpg"
     },
     {
       "id": "lop-1a-gv-2",
-      "name": "Trần Bảo Ngọc ",
+      "name": "Trần Bảo Ngọc",
       "phone": "",
       "avatarUrl": "images/gv-869e8da0381a.jpg"
     },
     {
       "id": "lop-1a-gv-3",
-      "name": "Lương Thị Minh Phương ",
+      "name": "Lương Thị Minh Phương",
       "phone": "",
       "avatarUrl": "images/gv-5b6bd2141ad4.jpg"
     },
@@ -1411,9 +1421,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-2a-gv-1",
-      "name": "Trần Thị Huyền",
+      "name": "GV Chủ nhiệm - 2A",
       "phone": "",
-      "avatarUrl": "images/gv-88b09b881f90.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-2a-gv-2",
@@ -1435,9 +1445,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-3a-gv-1",
-      "name": "Võ Thị Thuý Hương",
+      "name": "GV Chủ nhiệm - 3A",
       "phone": "",
-      "avatarUrl": "images/gv-1922e4529ebd.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-3a-gv-2",
@@ -1483,9 +1493,9 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "lop-4a-gv-1",
-      "name": "Hoàng Thị Ngọc Nhung",
+      "name": "GV Chủ nhiệm - 4A",
       "phone": "",
-      "avatarUrl": "images/gv-5c2b62128af2.jpg"
+      "avatarUrl": ""
     },
     {
       "id": "lop-4a-gv-2",
@@ -1531,33 +1541,33 @@ window.SURVEY_CONFIG = {
     },
     {
       "id": "gv-mxln02x5pb65",
-      "name": "Phan Thị Thùy Trang ",
+      "name": "Phan Thị Thùy Trang",
       "phone": "",
       "avatarUrl": "images/gv-58d4ef14c9d0.jpg"
     },
     {
       "id": "gv-mxln2gtbk5bh",
-      "name": "Nguyễn Thị Thúy Hiền ",
+      "name": "Nguyễn Thị Thúy Hiền",
       "phone": "",
       "avatarUrl": "images/gv-3a9fe0964c19.jpg"
     },
     {
       "id": "gv-mxlnalzrhqcw",
-      "name": "Lê Cảnh Thúy Phương ",
+      "name": "Lê Cảnh Thúy Phương",
       "phone": "",
-      "avatarUrl": ""
+      "avatarUrl": "images/gv-bd667d8b5386.jpg"
     },
     {
-      "id": "gv-mxmk5s9ae2o6",
-      "name": "Hoàng Thị Loan",
+      "id": "gv-mxmmbl6r770a",
+      "name": "Nguyễn Văn Thuấn ",
       "phone": "",
-      "avatarUrl": "images/gv-b0584ed0d12e.jpg"
+      "avatarUrl": "images/gv-8e979dac5ca9.jpg"
     },
     {
-      "id": "gv-mxmlge44ig5a",
-      "name": "Phạm Thị Lệ Quyên",
+      "id": "gv-mxmml99154r0",
+      "name": "Trần Thị Quỳnh ",
       "phone": "",
-      "avatarUrl": "images/gv-4c5c3fc76f02.jpg"
+      "avatarUrl": "images/gv-b75f0a50315d.jpg"
     }
   ]
 };
