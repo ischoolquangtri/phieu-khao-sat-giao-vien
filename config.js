@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797233735772,
+  "configRevision": 1797233757641,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -834,7 +834,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -938,7 +938,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1006,7 +1006,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1202,7 +1202,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Thể dục",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             },
@@ -1410,7 +1410,7 @@ window.SURVEY_CONFIG = {
             },
             {
               "teacherId": "gv-1797149277588",
-              "role": "GV Bộ môn",
+              "role": "GV Bộ môn Thể Dục ",
               "criteriaType": "subject",
               "required": true
             }
@@ -1425,7 +1425,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-14T07:35:35.772Z",
+  "configUpdatedAt": "2026-12-14T07:35:57.641Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
