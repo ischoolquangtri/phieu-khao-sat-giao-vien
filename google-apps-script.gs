@@ -183,8 +183,16 @@ function doPost(e) {
         .setValues(detailRows);
     }
 
-    // 5. Cập nhật bảng thống kê theo từng mức điểm & từng tiêu chí của mỗi giáo viên
-    rebuildStatsSheet(ss);
+    // 5. Cập nhật bảng thống kê theo từng mức điểm & từng tiêu chí của mỗi giáo viên.
+    // Chỉ cộng thêm phiếu mới vào bảng thống kê (nhỏ, không phình theo số phiếu) thay vì quét lại toàn bộ sheet ChiTiet.
+    // Phiếu đã được lưu ở trên nên nếu bước này lỗi cũng không làm hỏng phiếu của phụ huynh.
+    try {
+      updateStatsIncremental_(ss, detailRows);
+    } catch (statsErr) {
+      try {
+        rebuildStatsSheet(ss);
+      } catch (ignore) {}
+    }
 
     return jsonResponse({ ok: true, submissionId: submissionId });
   } catch (err) {
@@ -317,23 +325,78 @@ function collectCriteriaStats(ss) {
   return result;
 }
 
+var STATS_HEADERS = [
+  "Lớp",
+  "Vai trò",
+  "Giáo viên",
+  "STT",
+  "Nội dung tiêu chí",
+  "Tổng lượt",
+  "10đ (Hoàn toàn hài lòng)",
+  "9đ (Hài lòng)",
+  "8đ (Bình thường)",
+  "7đ (Không hài lòng)",
+  "0đ (Hoàn toàn không hài lòng)"
+];
+// Cột đếm theo mức điểm trong bảng thống kê (chỉ số bắt đầu từ 0)
+var STATS_SCORE_COLUMN = { "10": 6, "9": 7, "8": 8, "7": 9, "0": 10 };
+
+function statsKey_(className, teacher, criterion, order) {
+  var c = String(criterion || "").trim();
+  return String(className || "").trim() + "||" + String(teacher || "").trim() + "||" + (c || "#" + order);
+}
+
+// Cộng các dòng chi tiết của MỘT phiếu mới vào sheet "ThongKeTieuChi" (kết quả giống hệt rebuildStatsSheet).
+// detailRows: [mã lượt, thời gian, lớp, học kỳ, vai trò, giáo viên, STT, tiêu chí, điểm, góp ý]
+function updateStatsIncremental_(ss, detailRows) {
+  if (!detailRows || detailRows.length === 0) return;
+  var sheet = ss.getSheetByName("ThongKeTieuChi");
+  var headerOk = false;
+  if (sheet && sheet.getLastRow() >= 1) {
+    var head = sheet.getRange(1, 1, 1, STATS_HEADERS.length).getValues()[0];
+    headerOk = head[0] === STATS_HEADERS[0] && head[STATS_HEADERS.length - 1] === STATS_HEADERS[STATS_HEADERS.length - 1];
+  }
+  if (!headerOk) {
+    // Chưa có bảng thống kê (hoặc bị xóa/đổi cấu trúc): dựng lại một lần từ ChiTiet (đã gồm phiếu vừa ghi)
+    rebuildStatsSheet(ss);
+    return;
+  }
+
+  var last = sheet.getLastRow();
+  var rows = last > 1 ? sheet.getRange(2, 1, last - 1, STATS_HEADERS.length).getValues() : [];
+  var index = {};
+  for (var i = 0; i < rows.length; i++) {
+    index[statsKey_(rows[i][0], rows[i][2], rows[i][4], rows[i][3])] = i;
+  }
+
+  detailRows.forEach(function (d) {
+    var teacher = String(d[5] || "").trim();
+    var order = Number(d[6]);
+    if (!teacher || isNaN(order)) return;
+    var className = String(d[2] || "").trim();
+    var criterion = String(d[7] || "").trim();
+    var key = statsKey_(className, teacher, criterion, order);
+    if (index[key] === undefined) {
+      rows.push([className, String(d[4] || "").trim(), teacher, order, criterion, 0, 0, 0, 0, 0, 0]);
+      index[key] = rows.length - 1;
+    }
+    var row = rows[index[key]];
+    var score = Number(d[8]);
+    if (!isNaN(score) && d[8] !== "") {
+      row[5] = Number(row[5]) + 1;
+      var col = STATS_SCORE_COLUMN[String(score)];
+      if (col) row[col] = Number(row[col]) + 1;
+    }
+  });
+
+  sheet.getRange(2, 1, rows.length, STATS_HEADERS.length).setValues(rows);
+}
+
 function rebuildStatsSheet(ss) {
   var statsSheet = getOrCreateSheet(ss, "ThongKeTieuChi");
   statsSheet.clearContents();
 
-  var headers = [
-    "Lớp",
-    "Vai trò",
-    "Giáo viên",
-    "STT",
-    "Nội dung tiêu chí",
-    "Tổng lượt",
-    "10đ (Hoàn toàn hài lòng)",
-    "9đ (Hài lòng)",
-    "8đ (Bình thường)",
-    "7đ (Không hài lòng)",
-    "0đ (Hoàn toàn không hài lòng)"
-  ];
+  var headers = STATS_HEADERS;
   statsSheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold");
   statsSheet.setFrozenRows(1);
 
@@ -494,7 +557,34 @@ function sanitizeEditorName_(name) {
   return String(name || "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) || "Không rõ";
 }
 
-function checkAdminPassword_(st, password) {
+function digestHex_(text) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text), Utilities.Charset.UTF_8);
+  return bytes
+    .map(function (b) {
+      var v = (b < 0 ? b + 256 : b).toString(16);
+      return v.length === 1 ? "0" + v : v;
+    })
+    .join("");
+}
+
+// Sau khi nhập đúng mật khẩu, trang admin nhận một mã phiên (6 giờ). Có mã phiên còn hiệu lực thì không bị chặn bởi
+// bộ đếm "sai mật khẩu", nên người lạ cố tình nhập sai nhiều lần cũng không khóa được quản trị viên đang làm việc.
+// Mã phiên gắn với mật khẩu: xóa mật khẩu khỏi ADMIN_PASSWORDS thì mã phiên của mật khẩu đó vô hiệu ngay.
+function issueAdminToken_(st, password) {
+  var token = Utilities.getUuid();
+  CacheService.getScriptCache().put("admin_tok_" + token, digestHex_(password), 21600);
+  return token;
+}
+
+function adminTokenValid_(st, token) {
+  if (!token || !/^[0-9a-fA-F-]{36}$/.test(String(token))) return false;
+  var stored = CacheService.getScriptCache().get("admin_tok_" + token);
+  if (!stored) return false;
+  return st.passwords.some(function (pw) { return digestHex_(pw) === stored; });
+}
+
+function checkAdminPassword_(st, password, authToken) {
+  if (adminTokenValid_(st, authToken)) return null;
   var cache = CacheService.getScriptCache();
   var fails = Number(cache.get("admin_auth_fails") || 0);
   if (fails >= 10) {
@@ -895,8 +985,9 @@ function handleSaveConfig_(payload) {
     var st = ghSettings_();
     if (!st.token || st.passwords.length === 0) return setupError_();
 
-    var authFail = checkAdminPassword_(st, payload.password);
+    var authFail = checkAdminPassword_(st, payload.password, payload.authToken);
     if (authFail) return jsonResponse(authFail);
+    var authToken = adminTokenValid_(st, payload.authToken) ? String(payload.authToken) : issueAdminToken_(st, payload.password);
 
     var newCfg = payload.config;
     if (!newCfg || typeof newCfg !== "object" || !newCfg.school || !Array.isArray(newCfg.gradeLevels) || newCfg.gradeLevels.length === 0) {
@@ -948,7 +1039,10 @@ function handleSaveConfig_(payload) {
 
     for (var attempt = 1; attempt <= MAX_SAVE_ATTEMPTS; attempt++) {
       var result = trySaveMerged_(st, args);
-      if (!result.retry) return jsonResponse(result.response);
+      if (!result.retry) {
+        result.response.authToken = authToken;
+        return jsonResponse(result.response);
+      }
     }
     return jsonResponse({
       ok: false,

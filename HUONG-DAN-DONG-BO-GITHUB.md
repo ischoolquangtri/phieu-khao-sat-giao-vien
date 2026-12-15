@@ -85,6 +85,7 @@ Lưu ý: ảnh giáo viên của người khác vừa thêm luôn được giữ
 | `Google Apps Script chưa phải bản mới...` | Chưa dán mã mới hoặc chưa Deploy "Phiên bản mới" (Bước 2 và 5). |
 | `...chưa phải bản mới biết gộp thay đổi của nhiều người...` | Apps Script còn là mã cũ. Dán lại `google-apps-script.gs` và Deploy "Phiên bản mới" (Bước 2 và 5). Trang từ chối lưu cho đến khi làm xong để tránh ghi đè dữ liệu người khác. |
 | `Trang admin đang chạy bản cũ...` | Trình duyệt còn giữ `app.js` cũ. Nhấn Ctrl + F5 rồi lưu lại. |
+| `Nhập sai mật khẩu quá nhiều lần...` | Có người (hoặc chính bạn) nhập sai hơn 10 lần trong 10 phút. Đợi 10 phút. Quản trị viên đã lưu thành công ít nhất một lần trong phiên (tối đa 6 giờ) không bị ảnh hưởng. |
 | `Có nhiều người đang lưu cùng lúc...` | Nhiều người bấm lưu sát nhau. Dữ liệu của bạn chưa mất; đợi vài giây rồi bấm Lưu lại. |
 | Lưu xong nhưng máy khác chưa thấy | Chờ 1–2 phút để GitHub Pages triển khai, rồi Ctrl + F5. Xem tab **Actions** của repo nếu vẫn chưa thấy. |
 

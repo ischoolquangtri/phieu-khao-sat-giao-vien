@@ -1824,6 +1824,7 @@
   // ---------------- ĐỒNG BỘ CẤU HÌNH LÊN GITHUB (qua Google Apps Script) ----------------
   const EDITOR_NAME_KEY = "ischool_survey_editor_name_v1";
   const EDITOR_PASSWORD_KEY = "ischool_survey_editor_password_v1"; // sessionStorage: mất khi đóng tab
+  const EDITOR_TOKEN_KEY = "ischool_survey_editor_token_v1"; // mã phiên do máy chủ cấp sau khi nhập đúng mật khẩu
 
   function getWebhookUrl() {
     return (config.submission && config.submission.webhookUrl) || DEFAULT_CONFIG.submission?.webhookUrl || "";
@@ -2051,6 +2052,7 @@
       scriptPost({
         action: "saveConfig",
         password,
+        authToken: sessionStorage.getItem(EDITOR_TOKEN_KEY) || "",
         editor,
         baseRevision,
         base,
@@ -2083,12 +2085,15 @@
       if (!res || !res.ok) {
         if (res && (res.code === "auth" || res.code === "locked")) {
           sessionStorage.removeItem(EDITOR_PASSWORD_KEY);
+          sessionStorage.removeItem(EDITOR_TOKEN_KEY);
           $("syncPassword").value = "";
           $("syncPassword").focus();
         }
         setSyncStatus((res && res.error) || "Không lưu được. Vui lòng thử lại.", "error");
         return;
       }
+
+      if (res.authToken) sessionStorage.setItem(EDITOR_TOKEN_KEY, String(res.authToken));
 
       // Dùng BẢN ĐÃ GỘP do máy chủ trả về (gồm cả thay đổi của người lưu trước), giữ ảnh vừa chọn dạng base64 để hiện ngay.
       const mergedLocal = res.config ? restorePhotoDataUrls(res.config, prepared.allPaths) : localCopy;
