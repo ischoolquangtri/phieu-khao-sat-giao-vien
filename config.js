@@ -8,12 +8,11 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797259979480,
+  "configRevision": 1797295659598,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
     "title": "PHIẾU KHẢO SÁT ĐỘ HÀI LÒNG CỦA PHỤ HUYNH VỀ GIÁO VIÊN",
-    "className": "LỚP SUNSHINE 1",
     "term": "HKI • NĂM HỌC 2026-2027",
     "logoText": "iS",
     "logoUrl": "",
@@ -24,7 +23,8 @@ window.SURVEY_CONFIG = {
       "Nhà trường kính mong Quý phụ huynh dành ít phút thời gian quý báu để hoàn thành phiếu khảo sát này. Chân thành cảm ơn Quý phụ huynh và kính chúc Quý phụ huynh sức khỏe, thành công!"
     ],
     "thankYouTitle": "Xin chân thành cảm ơn Quý phụ huynh!",
-    "thankYouMessage": "Ý kiến đóng góp quý báu của Quý phụ huynh đã được ghi nhận. Đây là động lực để nhà trường và đội ngũ giáo viên ngày càng hoàn thiện chất lượng chăm sóc và giảng dạy."
+    "thankYouMessage": "Ý kiến đóng góp quý báu của Quý phụ huynh đã được ghi nhận. Đây là động lực để nhà trường và đội ngũ giáo viên ngày càng hoàn thiện chất lượng chăm sóc và giảng dạy.",
+    "className": "LỚP SUNSHINE 1"
   },
   "submission": {
     "webhookUrl": "https://script.google.com/macros/s/AKfycbzHLhEl1dQijY_kDxTRr-6S-9t1pApe6ZZWnsGYMwzzHCK1sQS4PrryK1Zn-1TeGb-TnQ/exec"
@@ -1466,8 +1466,8 @@ window.SURVEY_CONFIG = {
     "placeholder": "Chia sẻ thêm cảm nhận, đề xuất hoặc lời nhắn gửi đến nhà trường và các thầy cô...",
     "required": false
   },
-  "configUpdatedBy": "giang",
-  "configUpdatedAt": "2026-12-14T14:52:59.480Z",
+  "configUpdatedBy": "Trà Giang",
+  "configUpdatedAt": "2026-12-15T00:47:39.598Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1833,7 +1833,7 @@ window.SURVEY_CONFIG = {
       "id": "gv-mxmna1ld725e",
       "name": "Nguyễn Thị Thùy Linh ",
       "phone": "",
-      "avatarUrl": "images/gv-07d010054fdd.jpg"
+      "avatarUrl": "images/gv-5ad447b1c6b4.jpg"
     },
     {
       "id": "gv-mxmnc747f6iy",
