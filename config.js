@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797299933496,
+  "configRevision": 1797305240438,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -712,7 +712,7 @@ window.SURVEY_CONFIG = {
               "Quan tâm đến sự tiến bộ trong học tập và rèn luyện nhân cách của học sinh.",
               "Phối hợp GVCN tổ chức cho học sinh tham gia chương trình ngoại khóa hiệu quả.",
               "Khen ngợi, khích lệ các hoạt động tích cực của học sinh dưới nhiều hình thức (PH cảm nhận qua HS).",
-              "Phối hợp GVCN nhắc nhở học sinh rèn luyện ý thức gọn gàng, ngăn nắp, lễ phép."
+              "Phối hợp với Phụ huynh nhắc nhở học sinh rèn luyện ý thức học tập và lễ phép."
             ]
           },
           "assignments": [
@@ -1491,7 +1491,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-15T01:58:53.496Z",
+  "configUpdatedAt": "2026-12-15T03:27:20.438Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
