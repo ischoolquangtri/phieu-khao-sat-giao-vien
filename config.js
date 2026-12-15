@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797295659598,
+  "configRevision": 1797296208581,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -1467,7 +1467,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-15T00:47:39.598Z",
+  "configUpdatedAt": "2026-12-15T00:56:48.581Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1689,7 +1689,7 @@ window.SURVEY_CONFIG = {
       "id": "lop-2a-gv-2",
       "name": "Trần Thị Quỳnh",
       "phone": "",
-      "avatarUrl": "images/gv-e3bfef85c595.jpg"
+      "avatarUrl": "images/gv-b75f0a50315d.jpg"
     },
     {
       "id": "lop-2a-gv-3",
