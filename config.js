@@ -8,7 +8,7 @@
 
 window.SURVEY_CONFIG = {
   "configVersion": 5,
-  "configRevision": 1797296896715,
+  "configRevision": 1797297211742,
   "school": {
     "name": "Trường Hội nhập Quốc tế iSchool Quảng Trị",
     "badge": "Khảo sát chất lượng giáo dục",
@@ -959,6 +959,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-4",
+              "role": "GV Tin/AI",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         },
@@ -1449,6 +1455,12 @@ window.SURVEY_CONFIG = {
               "role": "GV Bộ môn Mỹ Thuật ",
               "criteriaType": "subject",
               "required": true
+            },
+            {
+              "teacherId": "lop-1a-gv-4",
+              "role": "GV Tin/AI",
+              "criteriaType": "subject",
+              "required": true
             }
           ]
         }
@@ -1461,7 +1473,7 @@ window.SURVEY_CONFIG = {
     "required": false
   },
   "configUpdatedBy": "Trà Giang",
-  "configUpdatedAt": "2026-12-15T01:08:16.715Z",
+  "configUpdatedAt": "2026-12-15T01:13:31.742Z",
   "teacherDirectory": [
     {
       "id": "sunshine-1-gv-1",
@@ -1671,7 +1683,7 @@ window.SURVEY_CONFIG = {
       "id": "lop-1a-gv-4",
       "name": "Trần Ngọc Khánh Quỳnh",
       "phone": "",
-      "avatarUrl": "images/gv-5d582fae3ee0.jpg"
+      "avatarUrl": "images/gv-929a70f75b46.jpg"
     },
     {
       "id": "lop-2a-gv-1",
