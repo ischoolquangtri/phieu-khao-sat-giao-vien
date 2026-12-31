@@ -2683,3 +2683,129 @@ body {
     gap: 8px;
   }
 }
+
+/* ---- Bảng tổng hợp kết quả độ hài lòng (Ma trận GV × Lớp) ---- */
+.matrix-export-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.matrix-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.satisfaction-matrix-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 13.5px;
+  color: #111827;
+}
+
+.satisfaction-matrix-table th,
+.satisfaction-matrix-table td {
+  border: 1px solid #1e293b;
+  padding: 6px 10px;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+
+.satisfaction-matrix-table .mx-top-empty {
+  background: #ffffff;
+  height: 36px;
+}
+
+.satisfaction-matrix-table .mx-top-title {
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.satisfaction-matrix-table .mx-head-cell {
+  background: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.satisfaction-matrix-table .mx-class-col {
+  background: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 86px;
+}
+
+.satisfaction-matrix-table .mx-stt {
+  background: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  width: 48px;
+  min-width: 48px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.satisfaction-matrix-table .mx-teacher {
+  background: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+  min-width: 210px;
+  position: sticky;
+  left: 48px;
+  z-index: 2;
+}
+
+.satisfaction-matrix-table .mx-class-name {
+  background: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+  min-width: 82px;
+  position: sticky;
+  left: 258px;
+  z-index: 2;
+  box-shadow: 2px 0 0 #1e293b;
+}
+
+.satisfaction-matrix-table thead .mx-sticky-group {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  box-shadow: 2px 0 0 #1e293b;
+}
+
+.satisfaction-matrix-table .mx-cell {
+  background: #fff2cc;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 86px;
+}
+
+.satisfaction-matrix-table .mx-cell-value {
+  font-weight: 700;
+  color: #111827;
+}
+
+.satisfaction-matrix-table tbody tr:hover .mx-stt,
+.satisfaction-matrix-table tbody tr:hover .mx-teacher,
+.satisfaction-matrix-table tbody tr:hover .mx-class-name {
+  background: #f8fafc;
+}
+
+.satisfaction-matrix-table tbody tr:hover .mx-cell {
+  background: #ffeaad;
+}
+

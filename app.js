@@ -2417,6 +2417,7 @@
     `;
 
     renderTeacherSummaryTable(teacherStats);
+    renderSatisfactionMatrix(filteredRows, scopeLabel);
 
     $("statsFeedbackCount").textContent = `${feedbacks.length} góp ý`;
     if (feedbacks.length === 0) {
@@ -2930,6 +2931,382 @@
 
   $("refreshStatsBtn")?.addEventListener("click", loadAndRenderStats);
   $("exportStatsCsvBtn")?.addEventListener("click", exportStatsCsv);
+
+  // ---------------- BẢNG TỔNG HỢP KẾT QUẢ ĐỘ HÀI LÒNG (MA TRẬN GV × LỚP) ----------------
+  function shortenClassName(name) {
+    let s = String(name || "").trim();
+    s = s.replace(/^lớp\s+/i, "").trim();
+    const upper = s.toUpperCase();
+    const sunshineMatch = upper.match(/^SUNSHINE\s+([\d.]+)$/);
+    if (sunshineMatch) return `SS${sunshineMatch[1]}`;
+    const nurseryMatch = upper.match(/^NURSERY\s+([\d.]+)$/);
+    if (nurseryMatch) return `N${nurseryMatch[1]}`;
+    const kindyMatch = upper.match(/^KINDY\s+([\d.]+)$/);
+    if (kindyMatch) return `K${kindyMatch[1]}`;
+    return upper || s;
+  }
+
+  function buildSatisfactionMatrix(filteredRows) {
+    const allowed = getStatsScopeClassNames();
+    const canonicalByNorm = new Map();
+    (config.teacherDirectory || []).forEach((t) => {
+      const k = normalizeTeacherName(t.name);
+      if (k && !canonicalByNorm.has(k)) canonicalByNorm.set(k, t.name);
+    });
+    const canon = (name) => {
+      const trimmed = String(name || "").trim();
+      return canonicalByNorm.get(normalizeTeacherName(trimmed)) || trimmed;
+    };
+
+    // 1. Đếm số phiếu của từng lớp
+    const classCounts = new Map(); // classKey -> count
+    const classDisplayNames = new Map(); // classKey -> fullName
+    filteredRows.forEach((r) => {
+      const rawName = String(r.className || "").trim();
+      const cKey = rawName.toLowerCase();
+      if (!cKey) return;
+      if (allowed && !allowed.has(cKey)) return;
+      classCounts.set(cKey, (classCounts.get(cKey) || 0) + 1);
+      if (!classDisplayNames.has(cKey)) classDisplayNames.set(cKey, rawName);
+    });
+
+    // 2. Tổng hợp điểm trung bình theo từng cặp (lớp, giáo viên)
+    const scoresByKey = new Map(); // `${classKey}||${normTeacher}` -> { count, sum, teacherName, className }
+    if (criteriaFromSheet) {
+      const perClassTeacher = new Map();
+      latestCriteriaItems.forEach((it) => {
+        const rawClass = String(it.className || "").trim();
+        const cKey = rawClass.toLowerCase();
+        if (!cKey) return;
+        if (allowed && !allowed.has(cKey)) return;
+        const tName = canon(it.teacher);
+        const tNorm = normalizeTeacherName(tName);
+        if (!tNorm) return;
+        const key = `${cKey}||${tNorm}`;
+        const cur = perClassTeacher.get(key) || {
+          classKey: cKey,
+          className: rawClass,
+          teacherName: tName,
+          forms: 0,
+          sum: 0,
+          total: 0
+        };
+        cur.forms = Math.max(cur.forms, Number(it.total) || 0);
+        cur.sum += Number(it.sum) || 0;
+        cur.total += Number(it.total) || 0;
+        perClassTeacher.set(key, cur);
+        if (!classDisplayNames.has(cKey)) classDisplayNames.set(cKey, rawClass);
+      });
+      perClassTeacher.forEach((v, key) => {
+        if (v.total > 0) {
+          const avg = v.sum / v.total;
+          scoresByKey.set(key, {
+            avg,
+            pct: Math.min(100, Math.max(0, avg * 10)),
+            count: v.forms,
+            teacherName: v.teacherName,
+            className: v.className
+          });
+          classCounts.set(v.classKey, Math.max(classCounts.get(v.classKey) || 0, v.forms));
+        }
+      });
+    } else {
+      const agg = new Map();
+      filteredRows.forEach((r) => {
+        const rawClass = String(r.className || "").trim();
+        const cKey = rawClass.toLowerCase();
+        if (!cKey) return;
+        if (allowed && !allowed.has(cKey)) return;
+        Object.entries(r.scores || {}).forEach(([rawTeacher, val]) => {
+          if (typeof val !== "number" || Number.isNaN(val)) return;
+          const tName = canon(rawTeacher);
+          const tNorm = normalizeTeacherName(tName);
+          if (!tNorm) return;
+          const key = `${cKey}||${tNorm}`;
+          const cur = agg.get(key) || { count: 0, sum: 0, teacherName: tName, className: rawClass };
+          cur.count += 1;
+          cur.sum += val;
+          agg.set(key, cur);
+        });
+      });
+      agg.forEach((v, key) => {
+        const avg = v.sum / v.count;
+        scoresByKey.set(key, {
+          avg,
+          pct: Math.min(100, Math.max(0, avg * 10)),
+          count: v.count,
+          teacherName: v.teacherName,
+          className: v.className
+        });
+      });
+    }
+
+    // 3. Danh sách cột lớp theo đúng thứ tự cấu hình (và bổ sung lớp lạ nếu có trong dữ liệu)
+    const classes = [];
+    const seenClassKeys = new Set();
+    (config.gradeLevels || []).forEach((g) => {
+      (g.classes || []).forEach((c) => {
+        const cKey = String(c.name || "").trim().toLowerCase();
+        if (!cKey || seenClassKeys.has(cKey)) return;
+        if (allowed && !allowed.has(cKey)) return;
+        seenClassKeys.add(cKey);
+        const shortName = shortenClassName(c.name);
+        const count = classCounts.get(cKey) || 0;
+        classes.push({
+          key: cKey,
+          name: c.name,
+          shortName,
+          count,
+          headerLabel: `${shortName}_${count}`,
+          gradeName: g.name
+        });
+      });
+    });
+    classDisplayNames.forEach((rawName, cKey) => {
+      if (seenClassKeys.has(cKey)) return;
+      seenClassKeys.add(cKey);
+      const shortName = shortenClassName(rawName);
+      const count = classCounts.get(cKey) || 0;
+      classes.push({
+        key: cKey,
+        name: rawName,
+        shortName,
+        count,
+        headerLabel: `${shortName}_${count}`,
+        gradeName: ""
+      });
+    });
+
+    // 4. Danh sách hàng Giáo viên × Lớp theo đúng thứ tự trong từng lớp
+    const matrixRows = [];
+    const seenPairs = new Set();
+    classes.forEach((cls) => {
+      // Tìm cấu hình lớp tương ứng
+      let cfgClass = null;
+      for (const g of config.gradeLevels || []) {
+        const found = (g.classes || []).find((c) => String(c.name || "").trim().toLowerCase() === cls.key);
+        if (found) {
+          cfgClass = found;
+          break;
+        }
+      }
+      if (cfgClass) {
+        (cfgClass.teachers || []).forEach((t) => {
+          const tName = canon(t.name);
+          const tNorm = normalizeTeacherName(tName);
+          if (!tNorm) return;
+          const pairKey = `${cls.key}||${tNorm}`;
+          if (seenPairs.has(pairKey)) return;
+          seenPairs.add(pairKey);
+          const score = scoresByKey.get(pairKey) || null;
+          matrixRows.push({
+            teacherName: tName,
+            classKey: cls.key,
+            className: cls.name,
+            classShort: cls.shortName,
+            pct: score ? score.pct : null,
+            avg: score ? score.avg : null,
+            count: score ? score.count : 0
+          });
+        });
+      }
+      // Thêm giáo viên có điểm trong lớp nhưng không còn trong cấu hình lớp
+      scoresByKey.forEach((v, pairKey) => {
+        if (!pairKey.startsWith(`${cls.key}||`) || seenPairs.has(pairKey)) return;
+        seenPairs.add(pairKey);
+        matrixRows.push({
+          teacherName: v.teacherName,
+          classKey: cls.key,
+          className: cls.name,
+          classShort: cls.shortName,
+          pct: v.pct,
+          avg: v.avg,
+          count: v.count
+        });
+      });
+    });
+
+    return { classes, rows: matrixRows };
+  }
+
+  function renderSatisfactionMatrix(filteredRows, scopeLabel) {
+    const body = $("satisfactionMatrixBody");
+    if (!body) return;
+    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    const noteEl = $("satisfactionMatrixNote");
+    if (noteEl) {
+      const ratedCount = rows.filter((r) => r.pct !== null).length;
+      noteEl.textContent = `${scopeLabel || "Toàn trường"} • ${rows.length} lượt phân công (${ratedCount} đã có điểm) • ${classes.length} lớp • Tỷ lệ hài lòng = Điểm TB × 10%`;
+    }
+
+    if (classes.length === 0 || rows.length === 0) {
+      body.innerHTML = `<p class="muted-text" style="margin:0;">Chưa có dữ liệu lớp hoặc giáo viên trong phạm vi đã chọn.</p>`;
+      return;
+    }
+
+    const classHeaderCells = classes
+      .map((c) => `<th class="mx-class-col" title="${escapeHtml(c.name)} (${c.count} phiếu)">${escapeHtml(c.headerLabel)}</th>`)
+      .join("");
+
+    const bodyRows = rows
+      .map((r, i) => {
+        const dataCells = classes
+          .map((c) => {
+            if (c.key === r.classKey && r.pct !== null) {
+              return `<td class="mx-cell mx-cell-value" title="${escapeHtml(r.teacherName)} • ${escapeHtml(r.className)}: ${r.avg.toFixed(2)}/10 (${r.count} phiếu)">${r.pct.toFixed(2)}%</td>`;
+            }
+            return `<td class="mx-cell"></td>`;
+          })
+          .join("");
+        return `
+          <tr>
+            <td class="mx-stt">${i + 1}</td>
+            <td class="mx-teacher">${escapeHtml(r.teacherName)}</td>
+            <td class="mx-class-name">${escapeHtml(r.classShort)}</td>
+            ${dataCells}
+          </tr>`;
+      })
+      .join("");
+
+    body.innerHTML = `
+      <div class="matrix-table-wrap">
+        <table class="satisfaction-matrix-table">
+          <thead>
+            <tr>
+              <th class="mx-top-empty mx-sticky-group" colspan="3"></th>
+              <th class="mx-top-title" colspan="${classes.length}">BẢNG TỔNG HỢP KẾT QUẢ ĐỘ HÀI LÒNG</th>
+            </tr>
+            <tr>
+              <th class="mx-stt mx-head-cell">STT</th>
+              <th class="mx-teacher mx-head-cell">Giáo viên</th>
+              <th class="mx-class-name mx-head-cell">Lớp</th>
+              ${classHeaderCells}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function makeSafeSlug(text) {
+    return String(text || "toan-truong")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function exportSatisfactionMatrixExcel() {
+    const { filteredRows, scopeLabel } = getFilteredStatsContext(latestStatsRows);
+    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    if (classes.length === 0 || rows.length === 0) {
+      showToast("Chưa có dữ liệu để xuất Excel.");
+      return;
+    }
+
+    const classHeaderCells = classes
+      .map(
+        (c) =>
+          `<th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(c.headerLabel)}</th>`
+      )
+      .join("");
+
+    const bodyRows = rows
+      .map((r, i) => {
+        const dataCells = classes
+          .map((c) => {
+            if (c.key === r.classKey && r.pct !== null) {
+              const decimalVal = (r.pct / 100).toFixed(4);
+              return `<td x:num="${decimalVal}" style="border:1px solid #000;background:#fff2cc;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:4px 8px;">${r.pct.toFixed(2)}%</td>`;
+            }
+            return `<td style="border:1px solid #000;background:#fff2cc;font-family:'Times New Roman',serif;font-size:11pt;padding:4px 8px;"></td>`;
+          })
+          .join("");
+        return `
+          <tr style="height:22px;">
+            <td x:num="${i + 1}" style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 6px;">${i + 1}</td>
+            <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(r.teacherName)}</td>
+            <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(r.classShort)}</td>
+            ${dataCells}
+          </tr>`;
+      })
+      .join("");
+
+    const html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8" />
+<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Tong hop hai long</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+<style>
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #000; font-family: 'Times New Roman', serif; }
+</style>
+</head>
+<body>
+<table>
+  <col style="width:45px;" />
+  <col style="width:210px;" />
+  <col style="width:85px;" />
+  ${classes.map(() => `<col style="width:92px;" />`).join("")}
+  <thead>
+    <tr style="height:28px;">
+      <th colspan="3" style="border:1px solid #000;background:#ffffff;"></th>
+      <th colspan="${classes.length}" style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:14pt;font-weight:bold;text-align:center;vertical-align:middle;padding:6px 10px;">BẢNG TỔNG HỢP KẾT QUẢ ĐỘ HÀI LÒNG</th>
+    </tr>
+    <tr style="height:24px;">
+      <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 6px;">STT</th>
+      <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;">Giáo viên</th>
+      <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;">Lớp</th>
+      ${classHeaderCells}
+    </tr>
+  </thead>
+  <tbody>
+    ${bodyRows}
+  </tbody>
+</table>
+</body>
+</html>`;
+
+    const slug = makeSafeSlug(scopeLabel);
+    downloadTextFile(
+      `bang-tong-hop-do-hai-long-${slug}-${new Date().toISOString().slice(0, 10)}.xls`,
+      "\uFEFF" + html,
+      "application/vnd.ms-excel;charset=utf-8;"
+    );
+    showToast("Đã xuất file Excel bảng tổng hợp độ hài lòng!");
+  }
+
+  function exportSatisfactionMatrixCsv() {
+    const { filteredRows, scopeLabel } = getFilteredStatsContext(latestStatsRows);
+    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    if (classes.length === 0 || rows.length === 0) {
+      showToast("Chưa có dữ liệu để xuất CSV.");
+      return;
+    }
+    const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const headers = ["STT", "Giáo viên", "Lớp", ...classes.map((c) => c.headerLabel)];
+    const lines = [headers.map(escapeCsv).join(",")];
+    rows.forEach((r, i) => {
+      const line = [
+        i + 1,
+        r.teacherName,
+        r.classShort,
+        ...classes.map((c) => (c.key === r.classKey && r.pct !== null ? `${r.pct.toFixed(2)}%` : ""))
+      ];
+      lines.push(line.map(escapeCsv).join(","));
+    });
+    const slug = makeSafeSlug(scopeLabel);
+    downloadTextFile(
+      `bang-tong-hop-do-hai-long-${slug}-${new Date().toISOString().slice(0, 10)}.csv`,
+      "\uFEFF" + lines.join("\r\n"),
+      "text/csv;charset=utf-8;"
+    );
+  }
+
+  $("exportMatrixExcelBtn")?.addEventListener("click", exportSatisfactionMatrixExcel);
+  $("exportMatrixCsvBtn")?.addEventListener("click", exportSatisfactionMatrixCsv);
 
   $("openAdminBtn")?.addEventListener("click", openAdminModal);
   $("closeAdminBtn")?.addEventListener("click", closeAdminModal);
