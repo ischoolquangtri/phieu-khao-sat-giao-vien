@@ -2767,24 +2767,31 @@ body {
   position: sticky;
   left: 48px;
   z-index: 2;
+  box-shadow: 2px 0 0 #1e293b;
 }
 
 .satisfaction-matrix-table .mx-class-name {
   background: #ffffff;
   text-align: left;
+  min-width: 96px;
+  max-width: 210px;
+  white-space: normal;
+}
+
+.satisfaction-matrix-table .mx-avg-col {
+  background: #e2efda;
+  text-align: center;
   white-space: nowrap;
-  min-width: 82px;
-  position: sticky;
-  left: 258px;
-  z-index: 2;
-  box-shadow: 2px 0 0 #1e293b;
+  min-width: 88px;
+}
+
+.satisfaction-matrix-table .mx-avg-value {
+  font-weight: 700;
+  color: #14532d;
 }
 
 .satisfaction-matrix-table thead .mx-sticky-group {
-  position: sticky;
-  left: 0;
-  z-index: 3;
-  box-shadow: 2px 0 0 #1e293b;
+  background: #ffffff;
 }
 
 .satisfaction-matrix-table .mx-cell {
@@ -2805,6 +2812,10 @@ body {
   background: #f8fafc;
 }
 
+.satisfaction-matrix-table tbody tr:hover .mx-avg-col {
+  background: #d1e7c4;
+}
+
 .satisfaction-matrix-table tbody tr:hover .mx-cell {
   background: #ffeaad;
 }
@@ -2816,16 +2827,18 @@ body {
   position: sticky;
   left: 0;
   z-index: 2;
+  box-shadow: 2px 0 0 #1e293b;
+}
+
+.satisfaction-matrix-table tfoot .mx-summary-blank {
+  background: #ffe699;
 }
 
 .satisfaction-matrix-table tfoot .mx-summary-overall {
   background: #ffe699;
   font-weight: 700;
   text-align: center;
-  position: sticky;
-  left: 258px;
-  z-index: 2;
-  box-shadow: 2px 0 0 #1e293b;
+  color: #111827;
 }
 
 .satisfaction-matrix-table tfoot .mx-summary-cell {
@@ -2833,5 +2846,6 @@ body {
   font-weight: 700;
   text-align: center;
 }
+
 
 

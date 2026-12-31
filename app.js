@@ -3077,11 +3077,41 @@
       });
     });
 
-    // 4. Danh sách hàng Giáo viên × Lớp theo đúng thứ tự trong từng lớp
-    const matrixRows = [];
-    const seenPairs = new Set();
+    // 4. Gom thành 1 hàng duy nhất cho mỗi giáo viên (giữ thứ tự xuất hiện đầu tiên theo cấu hình lớp)
+    const teacherMap = new Map(); // normTeacher -> entry
+    const ensureTeacher = (tName, tNorm) => {
+      if (!teacherMap.has(tNorm)) {
+        teacherMap.set(tNorm, {
+          teacherName: tName,
+          classShorts: [],
+          classNames: [],
+          classKeys: new Set(),
+          scoresByClass: new Map(), // classKey -> { pct, avg, count }
+          weightedSum: 0,
+          totalForms: 0
+        });
+      }
+      return teacherMap.get(tNorm);
+    };
+
+    const addClassScoreToTeacher = (entry, cls, score) => {
+      if (!entry.classKeys.has(cls.key)) {
+        entry.classKeys.add(cls.key);
+        entry.classShorts.push(cls.shortName);
+        entry.classNames.push(cls.name);
+      }
+      if (score && !entry.scoresByClass.has(cls.key)) {
+        entry.scoresByClass.set(cls.key, {
+          pct: score.pct,
+          avg: score.avg,
+          count: score.count
+        });
+        entry.weightedSum += score.pct * score.count;
+        entry.totalForms += score.count;
+      }
+    };
+
     classes.forEach((cls) => {
-      // Tìm cấu hình lớp tương ứng
       let cfgClass = null;
       for (const g of config.gradeLevels || []) {
         const found = (g.classes || []).find((c) => String(c.name || "").trim().toLowerCase() === cls.key);
@@ -3095,56 +3125,53 @@
           const tName = canon(t.name);
           const tNorm = normalizeTeacherName(tName);
           if (!tNorm) return;
-          const pairKey = `${cls.key}||${tNorm}`;
-          if (seenPairs.has(pairKey)) return;
-          seenPairs.add(pairKey);
-          const score = scoresByKey.get(pairKey) || null;
-          matrixRows.push({
-            teacherName: tName,
-            classKey: cls.key,
-            className: cls.name,
-            classShort: cls.shortName,
-            pct: score ? score.pct : null,
-            avg: score ? score.avg : null,
-            count: score ? score.count : 0
-          });
+          const entry = ensureTeacher(tName, tNorm);
+          const score = scoresByKey.get(`${cls.key}||${tNorm}`) || null;
+          addClassScoreToTeacher(entry, cls, score);
         });
       }
       // Thêm giáo viên có điểm trong lớp nhưng không còn trong cấu hình lớp
       scoresByKey.forEach((v, pairKey) => {
-        if (!pairKey.startsWith(`${cls.key}||`) || seenPairs.has(pairKey)) return;
-        seenPairs.add(pairKey);
-        matrixRows.push({
-          teacherName: v.teacherName,
-          classKey: cls.key,
-          className: cls.name,
-          classShort: cls.shortName,
-          pct: v.pct,
-          avg: v.avg,
-          count: v.count
-        });
+        if (!pairKey.startsWith(`${cls.key}||`)) return;
+        const tNorm = pairKey.slice(cls.key.length + 2);
+        const entry = ensureTeacher(v.teacherName, tNorm);
+        addClassScoreToTeacher(entry, cls, v);
       });
     });
 
-    // 5. Tính dòng trung bình theo từng cột lớp và trung bình toàn bảng
+    const matrixRows = [...teacherMap.values()].map((entry) => {
+      const overallPct = entry.totalForms > 0 ? entry.weightedSum / entry.totalForms : null;
+      return {
+        teacherName: entry.teacherName,
+        classShort: entry.classShorts.join(", "),
+        classNamesLabel: entry.classNames.join(", "),
+        scoresByClass: entry.scoresByClass,
+        overallPct,
+        overallAvg: overallPct !== null ? overallPct / 10 : null,
+        totalForms: entry.totalForms
+      };
+    });
+
+    // 5. Tính dòng trung bình theo từng cột lớp và trung bình chung toàn bảng
     const ratedByClass = new Map();
-    let overallSum = 0;
-    let overallCount = 0;
     matrixRows.forEach((r) => {
-      if (r.pct === null) return;
-      const cur = ratedByClass.get(r.classKey) || { sum: 0, count: 0 };
-      cur.sum += r.pct;
-      cur.count += 1;
-      ratedByClass.set(r.classKey, cur);
-      overallSum += r.pct;
-      overallCount += 1;
+      r.scoresByClass.forEach((sc, cKey) => {
+        const cur = ratedByClass.get(cKey) || { sum: 0, count: 0 };
+        cur.sum += sc.pct;
+        cur.count += 1;
+        ratedByClass.set(cKey, cur);
+      });
     });
     classes.forEach((cls) => {
       const stats = ratedByClass.get(cls.key);
       cls.avgPct = stats && stats.count > 0 ? stats.sum / stats.count : null;
       cls.ratedTeachers = stats ? stats.count : 0;
     });
-    const overallAvgPct = overallCount > 0 ? overallSum / overallCount : null;
+    const ratedTeachers = matrixRows.filter((r) => r.overallPct !== null);
+    const overallAvgPct =
+      ratedTeachers.length > 0
+        ? ratedTeachers.reduce((s, r) => s + r.overallPct, 0) / ratedTeachers.length
+        : null;
 
     return { classes, rows: matrixRows, overallAvgPct };
   }
@@ -3155,9 +3182,9 @@
     const { classes, rows, overallAvgPct } = buildSatisfactionMatrix(filteredRows);
     const noteEl = $("satisfactionMatrixNote");
     if (noteEl) {
-      const ratedCount = rows.filter((r) => r.pct !== null).length;
+      const ratedCount = rows.filter((r) => r.overallPct !== null).length;
       const overallText = overallAvgPct !== null ? ` • TB toàn bảng: ${overallAvgPct.toFixed(2)}%` : "";
-      noteEl.textContent = `${scopeLabel || "Toàn trường"} • ${rows.length} lượt phân công (${ratedCount} đã có điểm) • ${classes.length} lớp${overallText}`;
+      noteEl.textContent = `${scopeLabel || "Toàn trường"} • ${rows.length} giáo viên (${ratedCount} đã có điểm) • ${classes.length} lớp${overallText} • TB chung tính có trọng số theo số phiếu từng lớp`;
     }
 
     if (classes.length === 0 || rows.length === 0) {
@@ -3173,17 +3200,23 @@
       .map((r, i) => {
         const dataCells = classes
           .map((c) => {
-            if (c.key === r.classKey && r.pct !== null) {
-              return `<td class="mx-cell mx-cell-value" title="${escapeHtml(r.teacherName)} • ${escapeHtml(r.className)}: ${r.avg.toFixed(2)}/10 (${r.count} phiếu)">${r.pct.toFixed(2)}%</td>`;
+            const sc = r.scoresByClass.get(c.key);
+            if (sc) {
+              return `<td class="mx-cell mx-cell-value" title="${escapeHtml(r.teacherName)} • ${escapeHtml(c.name)}: ${sc.avg.toFixed(2)}/10 (${sc.count} phiếu)">${sc.pct.toFixed(2)}%</td>`;
             }
             return `<td class="mx-cell"></td>`;
           })
           .join("");
+        const overallCell =
+          r.overallPct !== null
+            ? `<td class="mx-avg-col mx-avg-value" title="TB chung của ${escapeHtml(r.teacherName)} (${r.totalForms} phiếu): ${r.overallAvg.toFixed(2)}/10">${r.overallPct.toFixed(2)}%</td>`
+            : `<td class="mx-avg-col">—</td>`;
         return `
           <tr>
             <td class="mx-stt">${i + 1}</td>
             <td class="mx-teacher">${escapeHtml(r.teacherName)}</td>
-            <td class="mx-class-name">${escapeHtml(r.classShort)}</td>
+            <td class="mx-class-name" title="${escapeHtml(r.classNamesLabel)}">${escapeHtml(r.classShort)}</td>
+            ${overallCell}
             ${dataCells}
           </tr>`;
       })
@@ -3198,23 +3231,24 @@
       })
       .join("");
 
-    const overallCell =
+    const overallSummaryCell =
       overallAvgPct !== null
-        ? `<td class="mx-class-name mx-summary-overall" title="Trung bình toàn bảng">${overallAvgPct.toFixed(2)}%</td>`
-        : `<td class="mx-class-name mx-summary-overall" title="Trung bình toàn bảng">—</td>`;
+        ? `<td class="mx-avg-col mx-summary-overall" title="Trung bình chung toàn bảng">${overallAvgPct.toFixed(2)}%</td>`
+        : `<td class="mx-avg-col mx-summary-overall" title="Trung bình chung toàn bảng">—</td>`;
 
     body.innerHTML = `
       <div class="matrix-table-wrap">
         <table class="satisfaction-matrix-table">
           <thead>
             <tr>
-              <th class="mx-top-empty mx-sticky-group" colspan="3"></th>
+              <th class="mx-top-empty mx-sticky-group" colspan="4"></th>
               <th class="mx-top-title" colspan="${classes.length}">BẢNG TỔNG HỢP KẾT QUẢ ĐỘ HÀI LÒNG</th>
             </tr>
             <tr>
               <th class="mx-stt mx-head-cell">STT</th>
               <th class="mx-teacher mx-head-cell">Giáo viên</th>
               <th class="mx-class-name mx-head-cell">Lớp</th>
+              <th class="mx-avg-col mx-head-cell">TB chung</th>
               ${classHeaderCells}
             </tr>
           </thead>
@@ -3222,7 +3256,8 @@
           <tfoot>
             <tr>
               <td class="mx-summary-label mx-sticky-group" colspan="2">Trung bình</td>
-              ${overallCell}
+              <td class="mx-summary-blank"></td>
+              ${overallSummaryCell}
               ${summaryCells}
             </tr>
           </tfoot>
@@ -3259,18 +3294,24 @@
       .map((r, i) => {
         const dataCells = classes
           .map((c) => {
-            if (c.key === r.classKey && r.pct !== null) {
-              const decimalVal = (r.pct / 100).toFixed(4);
-              return `<td x:num="${decimalVal}" style="border:1px solid #000;background:#fff2cc;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:4px 8px;">${r.pct.toFixed(2)}%</td>`;
+            const sc = r.scoresByClass.get(c.key);
+            if (sc) {
+              const decimalVal = (sc.pct / 100).toFixed(4);
+              return `<td x:num="${decimalVal}" style="border:1px solid #000;background:#fff2cc;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:4px 8px;">${sc.pct.toFixed(2)}%</td>`;
             }
             return `<td style="border:1px solid #000;background:#fff2cc;font-family:'Times New Roman',serif;font-size:11pt;padding:4px 8px;"></td>`;
           })
           .join("");
+        const overallCell =
+          r.overallPct !== null
+            ? `<td x:num="${(r.overallPct / 100).toFixed(4)}" style="border:1px solid #000;background:#e2efda;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:4px 8px;">${r.overallPct.toFixed(2)}%</td>`
+            : `<td style="border:1px solid #000;background:#e2efda;font-family:'Times New Roman',serif;font-size:11pt;text-align:center;vertical-align:middle;padding:4px 8px;">—</td>`;
         return `
           <tr style="height:22px;">
             <td x:num="${i + 1}" style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 6px;">${i + 1}</td>
             <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(r.teacherName)}</td>
-            <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(r.classShort)}</td>
+            <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;">${escapeHtml(r.classShort)}</td>
+            ${overallCell}
             ${dataCells}
           </tr>`;
       })
@@ -3305,17 +3346,19 @@
 <table>
   <col style="width:45px;" />
   <col style="width:210px;" />
-  <col style="width:85px;" />
+  <col style="width:140px;" />
+  <col style="width:92px;" />
   ${classes.map(() => `<col style="width:92px;" />`).join("")}
   <thead>
     <tr style="height:28px;">
-      <th colspan="3" style="border:1px solid #000;background:#ffffff;"></th>
+      <th colspan="4" style="border:1px solid #000;background:#ffffff;"></th>
       <th colspan="${classes.length}" style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:14pt;font-weight:bold;text-align:center;vertical-align:middle;padding:6px 10px;">BẢNG TỔNG HỢP KẾT QUẢ ĐỘ HÀI LÒNG</th>
     </tr>
     <tr style="height:24px;">
       <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 6px;">STT</th>
       <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;">Giáo viên</th>
       <th style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;">Lớp</th>
+      <th style="border:1px solid #000;background:#e2efda;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:4px 8px;">TB chung</th>
       ${classHeaderCells}
     </tr>
   </thead>
@@ -3325,6 +3368,7 @@
   <tfoot>
     <tr style="height:25px;">
       <td colspan="2" style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:5px 8px;">Trung bình</td>
+      <td style="border:1px solid #000;background:#ffe699;"></td>
       ${overallAvgCell}
       ${summaryCells}
     </tr>
@@ -3350,20 +3394,25 @@
       return;
     }
     const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-    const headers = ["STT", "Giáo viên", "Lớp", ...classes.map((c) => c.headerLabel)];
+    const headers = ["STT", "Giáo viên", "Lớp", "TB chung", ...classes.map((c) => c.headerLabel)];
     const lines = [headers.map(escapeCsv).join(",")];
     rows.forEach((r, i) => {
       const line = [
         i + 1,
         r.teacherName,
         r.classShort,
-        ...classes.map((c) => (c.key === r.classKey && r.pct !== null ? `${r.pct.toFixed(2)}%` : ""))
+        r.overallPct !== null ? `${r.overallPct.toFixed(2)}%` : "",
+        ...classes.map((c) => {
+          const sc = r.scoresByClass.get(c.key);
+          return sc ? `${sc.pct.toFixed(2)}%` : "";
+        })
       ];
       lines.push(line.map(escapeCsv).join(","));
     });
     const summaryLine = [
       "",
       "Trung bình",
+      "",
       overallAvgPct !== null ? `${overallAvgPct.toFixed(2)}%` : "",
       ...classes.map((c) => (c.avgPct !== null ? `${c.avgPct.toFixed(2)}%` : ""))
     ];
