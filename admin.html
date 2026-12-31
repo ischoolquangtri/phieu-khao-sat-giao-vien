@@ -115,7 +115,8 @@
         <div class="stats-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="backFromStatsBtn">← Xem phiếu phụ huynh</button>
           <button type="button" class="btn btn-secondary btn-sm" id="refreshStatsBtn">Làm mới</button>
-          <button type="button" class="btn btn-primary btn-sm" id="exportStatsCsvBtn">Xuất Excel (.csv)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="exportStatsCsvBtn">Xuất dữ liệu thô (.csv)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="exportMatrixExcelTopBtn">Xuất bảng tổng hợp (.xls)</button>
         </div>
       </div>
 
@@ -363,7 +364,7 @@
     // Nạp config.js kèm mã thời gian (đổi mỗi phút) để luôn lấy bản mới nhất sau khi admin đồng bộ GitHub.
     (function () {
       var v = Math.floor(Date.now() / 60000);
-      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261231b"><\/script>');
+      document.write('<script src="config.js?v=' + v + '"><\/script><script src="app.js?v=20261231c"><\/script>');
     })();
   </script>
 </body>

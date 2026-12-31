@@ -3377,6 +3377,7 @@
   }
 
   $("exportMatrixExcelBtn")?.addEventListener("click", exportSatisfactionMatrixExcel);
+  $("exportMatrixExcelTopBtn")?.addEventListener("click", exportSatisfactionMatrixExcel);
   $("exportMatrixCsvBtn")?.addEventListener("click", exportSatisfactionMatrixCsv);
 
   $("openAdminBtn")?.addEventListener("click", openAdminModal);
