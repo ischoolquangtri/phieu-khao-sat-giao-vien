@@ -2809,3 +2809,29 @@ body {
   background: #ffeaad;
 }
 
+.satisfaction-matrix-table tfoot .mx-summary-label {
+  background: #ffe699;
+  font-weight: 700;
+  text-align: center;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.satisfaction-matrix-table tfoot .mx-summary-overall {
+  background: #ffe699;
+  font-weight: 700;
+  text-align: center;
+  position: sticky;
+  left: 258px;
+  z-index: 2;
+  box-shadow: 2px 0 0 #1e293b;
+}
+
+.satisfaction-matrix-table tfoot .mx-summary-cell {
+  background: #ffe699;
+  font-weight: 700;
+  text-align: center;
+}
+
+

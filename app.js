@@ -3126,17 +3126,38 @@
       });
     });
 
-    return { classes, rows: matrixRows };
+    // 5. Tính dòng trung bình theo từng cột lớp và trung bình toàn bảng
+    const ratedByClass = new Map();
+    let overallSum = 0;
+    let overallCount = 0;
+    matrixRows.forEach((r) => {
+      if (r.pct === null) return;
+      const cur = ratedByClass.get(r.classKey) || { sum: 0, count: 0 };
+      cur.sum += r.pct;
+      cur.count += 1;
+      ratedByClass.set(r.classKey, cur);
+      overallSum += r.pct;
+      overallCount += 1;
+    });
+    classes.forEach((cls) => {
+      const stats = ratedByClass.get(cls.key);
+      cls.avgPct = stats && stats.count > 0 ? stats.sum / stats.count : null;
+      cls.ratedTeachers = stats ? stats.count : 0;
+    });
+    const overallAvgPct = overallCount > 0 ? overallSum / overallCount : null;
+
+    return { classes, rows: matrixRows, overallAvgPct };
   }
 
   function renderSatisfactionMatrix(filteredRows, scopeLabel) {
     const body = $("satisfactionMatrixBody");
     if (!body) return;
-    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    const { classes, rows, overallAvgPct } = buildSatisfactionMatrix(filteredRows);
     const noteEl = $("satisfactionMatrixNote");
     if (noteEl) {
       const ratedCount = rows.filter((r) => r.pct !== null).length;
-      noteEl.textContent = `${scopeLabel || "Toàn trường"} • ${rows.length} lượt phân công (${ratedCount} đã có điểm) • ${classes.length} lớp • Tỷ lệ hài lòng = Điểm TB × 10%`;
+      const overallText = overallAvgPct !== null ? ` • TB toàn bảng: ${overallAvgPct.toFixed(2)}%` : "";
+      noteEl.textContent = `${scopeLabel || "Toàn trường"} • ${rows.length} lượt phân công (${ratedCount} đã có điểm) • ${classes.length} lớp${overallText}`;
     }
 
     if (classes.length === 0 || rows.length === 0) {
@@ -3168,6 +3189,20 @@
       })
       .join("");
 
+    const summaryCells = classes
+      .map((c) => {
+        if (c.avgPct !== null) {
+          return `<td class="mx-cell mx-summary-cell" title="Trung bình lớp ${escapeHtml(c.name)} (${c.ratedTeachers} GV có điểm)">${c.avgPct.toFixed(2)}%</td>`;
+        }
+        return `<td class="mx-cell mx-summary-cell"></td>`;
+      })
+      .join("");
+
+    const overallCell =
+      overallAvgPct !== null
+        ? `<td class="mx-class-name mx-summary-overall" title="Trung bình toàn bảng">${overallAvgPct.toFixed(2)}%</td>`
+        : `<td class="mx-class-name mx-summary-overall" title="Trung bình toàn bảng">—</td>`;
+
     body.innerHTML = `
       <div class="matrix-table-wrap">
         <table class="satisfaction-matrix-table">
@@ -3184,6 +3219,13 @@
             </tr>
           </thead>
           <tbody>${bodyRows}</tbody>
+          <tfoot>
+            <tr>
+              <td class="mx-summary-label mx-sticky-group" colspan="2">Trung bình</td>
+              ${overallCell}
+              ${summaryCells}
+            </tr>
+          </tfoot>
         </table>
       </div>`;
   }
@@ -3200,7 +3242,7 @@
 
   function exportSatisfactionMatrixExcel() {
     const { filteredRows, scopeLabel } = getFilteredStatsContext(latestStatsRows);
-    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    const { classes, rows, overallAvgPct } = buildSatisfactionMatrix(filteredRows);
     if (classes.length === 0 || rows.length === 0) {
       showToast("Chưa có dữ liệu để xuất Excel.");
       return;
@@ -3231,6 +3273,21 @@
             <td style="border:1px solid #000;background:#ffffff;font-family:'Times New Roman',serif;font-size:11pt;text-align:left;vertical-align:middle;padding:4px 8px;white-space:nowrap;">${escapeHtml(r.classShort)}</td>
             ${dataCells}
           </tr>`;
+      })
+      .join("");
+
+    const overallAvgCell =
+      overallAvgPct !== null
+        ? `<td x:num="${(overallAvgPct / 100).toFixed(4)}" style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:5px 8px;">${overallAvgPct.toFixed(2)}%</td>`
+        : `<td style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:5px 8px;">—</td>`;
+
+    const summaryCells = classes
+      .map((c) => {
+        if (c.avgPct !== null) {
+          const decimalVal = (c.avgPct / 100).toFixed(4);
+          return `<td x:num="${decimalVal}" style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;mso-number-format:'0.00%';padding:5px 8px;">${c.avgPct.toFixed(2)}%</td>`;
+        }
+        return `<td style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;padding:5px 8px;"></td>`;
       })
       .join("");
 
@@ -3265,6 +3322,13 @@
   <tbody>
     ${bodyRows}
   </tbody>
+  <tfoot>
+    <tr style="height:25px;">
+      <td colspan="2" style="border:1px solid #000;background:#ffe699;font-family:'Times New Roman',serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;padding:5px 8px;">Trung bình</td>
+      ${overallAvgCell}
+      ${summaryCells}
+    </tr>
+  </tfoot>
 </table>
 </body>
 </html>`;
@@ -3280,7 +3344,7 @@
 
   function exportSatisfactionMatrixCsv() {
     const { filteredRows, scopeLabel } = getFilteredStatsContext(latestStatsRows);
-    const { classes, rows } = buildSatisfactionMatrix(filteredRows);
+    const { classes, rows, overallAvgPct } = buildSatisfactionMatrix(filteredRows);
     if (classes.length === 0 || rows.length === 0) {
       showToast("Chưa có dữ liệu để xuất CSV.");
       return;
@@ -3297,6 +3361,13 @@
       ];
       lines.push(line.map(escapeCsv).join(","));
     });
+    const summaryLine = [
+      "",
+      "Trung bình",
+      overallAvgPct !== null ? `${overallAvgPct.toFixed(2)}%` : "",
+      ...classes.map((c) => (c.avgPct !== null ? `${c.avgPct.toFixed(2)}%` : ""))
+    ];
+    lines.push(summaryLine.map(escapeCsv).join(","));
     const slug = makeSafeSlug(scopeLabel);
     downloadTextFile(
       `bang-tong-hop-do-hai-long-${slug}-${new Date().toISOString().slice(0, 10)}.csv`,
